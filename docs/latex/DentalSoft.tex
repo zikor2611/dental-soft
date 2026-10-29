@@ -1,0 +1,1482 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[a4paper,top=2.4cm,bottom=2.4cm,left=2.1cm,right=2.1cm,
+            headheight=18pt,footskip=1.2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.1}
+
+\usepackage[table,dvipsnames]{xcolor}
+\definecolor{teal}{HTML}{1B6E7A}
+\definecolor{tealdark}{HTML}{12515B}
+\definecolor{tealmed}{HTML}{1F7C8A}
+\definecolor{teallight}{HTML}{E4F0F2}
+\definecolor{tealtint}{HTML}{F2F9FA}
+\definecolor{amber}{HTML}{F2A65A}
+\definecolor{ink}{HTML}{0F172A}
+\definecolor{inkgray}{HTML}{475569}
+\definecolor{inklight}{HTML}{64748B}
+\definecolor{okgreen}{HTML}{15803D}
+\definecolor{okbg}{HTML}{DCFCE7}
+\definecolor{warnbrown}{HTML}{B45309}
+\definecolor{warnbg}{HTML}{FEF3C7}
+\definecolor{dangerred}{HTML}{B91C1C}
+\definecolor{dangerbg}{HTML}{FEE2E2}
+\definecolor{infoblue}{HTML}{1D4ED8}
+\definecolor{infobg}{HTML}{DBEAFE}
+\definecolor{bggray}{HTML}{F6F8FA}
+\definecolor{linegray}{HTML}{E2E8F0}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{pdflscape}
+\usepackage{pgfgantt}
+\usepackage{tikz}
+\usepackage{multirow}
+\usepackage{textcomp}
+\usepackage[normalem]{ulem}
+\newcommand{\euro}{\texteuro}
+\usepackage{makecell}
+\usepackage[hidelinks,linktoc=all,pdftitle={DentalSoft - Cahier des charges},
+            pdfauthor={Groupe DentalSoft}]{hyperref}
+
+\setlist{itemsep=2pt,topsep=4pt}
+
+% --- Titres ---
+\titleformat{\section}{\Large\bfseries\color{tealdark}}{\thesection.}{.6em}{}
+\titlespacing*{\section}{0pt}{20pt}{8pt}
+\titleformat{\subsection}{\large\bfseries\color{teal}}{\thesubsection}{.5em}{}
+\titlespacing*{\subsection}{0pt}{14pt}{5pt}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{inkgray}}{\thesubsubsection}{.5em}{}
+\titlespacing*{\subsubsection}{0pt}{10pt}{3pt}
+
+% --- En-tête / pied ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\footnotesize\color{inklight}Cahier de Charges --Dental Soft .}
+\fancyhead[R]{\footnotesize\color{inklight}\nouppercase{\leftmark}}
+\fancyfoot[C]{\footnotesize\color{inklight}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\footnotesize\color{inklight}\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% --- Encadrés ---
+\newtcolorbox{encadre}[1][]{colback=tealtint,colframe=teal,boxrule=0.8pt,arc=2pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,fonttitle=\bfseries\color{white},#1}
+\newtcolorbox{alerte}[1]{colback=#1bg,colframe=#1,boxrule=0.8pt,arc=2pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt}
+
+% --- Commandes utiles ---
+\newcommand{\BF}[1]{\texttt{BF-#1}}
+\newcommand{\BNF}[1]{\texttt{BNF-#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\figmax}{0.97\textwidth}
+\renewcommand{\arraystretch}{1.25}
+
+% tableau d'exigences : en-tête teal
+\newcommand{\hdr}[1]{\color{white}\bfseries #1}
+\colorlet{warn}{warnbrown}\colorlet{info}{infoblue}\colorlet{danger}{dangerred}\colorlet{ok}{okgreen}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\captionsetup{font=small,labelfont={bf,color=tealdark},labelsep=period,justification=centering}
+
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,shapes.misc,
+                backgrounds,fit,decorations.pathreplacing}
+
+\lstdefinestyle{sqlstyle}{language=SQL,basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\bfseries\color{tealdark},commentstyle=\itshape\color{inklight},
+  stringstyle=\color{warnbrown},backgroundcolor=\color{bggray},frame=single,
+  rulecolor=\color{linegray},breaklines=true,showstringspaces=false,
+  columns=fullflexible,aboveskip=8pt,belowskip=8pt,literate={é}{{'e}}1 {è}{{\`e}}1 {à}{{\`a}}1 {ê}{{\^e}}1 {ç}{{\c c}}1 {ù}{{\`u}}1 {ô}{{\^o}}1 {É}{{'E}}1 {—}{{--}}2 {’}{{'}}1 {→}{{->}}2 {î}{{\^i}}1 {û}{{\^u}}1 {°}{{\textdegree}}1 {Œ}{{OE}}1 {œ}{{oe}}1 {Ê}{{\^E}}1 {À}{{\`A}}1}
+\lstdefinestyle{treestyle}{basicstyle=\ttfamily\scriptsize,backgroundcolor=\color{bggray},
+  frame=single,rulecolor=\color{linegray},breaklines=true,showstringspaces=false,
+  columns=fullflexible,aboveskip=8pt,belowskip=8pt,
+  literate={├}{{|--}}3 {└}{{`--}}3 {│}{{|}}1 {─}{{-}}1 {→}{{->}}2 {é}{{'e}}1 {è}{{\`e}}1}
+
+\setlength{\headheight}{21.29997pt}
+\begin{document}
+\thispagestyle{empty}
+\begin{titlepage}
+\begin{center}
+\vspace*{1cm}
+\begin{tikzpicture}[scale=0.105]
+\shade[left color=tealmed, right color=tealdark]
+  (12,19.1)
+  .. controls (12,23.0) and (15.6,24.6) .. (20,24.6)
+  .. controls (24.4,24.6) and (28,23.0) .. (28,19.1)
+  .. controls (28,15.2) and (27.1,12.0) .. (26.4,8.8)
+  .. controls (25.7,5.4) and (25.2,0.0) .. (22.8,0.0)
+  .. controls (20.7,0.0) and (20.2,4.5) .. (19.5,8.0)
+  .. controls (18.9,10.9) and (17.7,12.3) .. (16,12.5)
+  .. controls (14.3,12.3) and (13.1,10.9) .. (12.5,8.0)
+  .. controls (11.8,4.5) and (11.3,0.0) .. (9.2,0.0)
+  .. controls (6.8,0.0) and (6.3,5.4) .. (5.6,8.8)
+  .. controls (4.9,12.0) and (4.0,15.2) .. (4.0,19.1) -- cycle;
+\draw[amber, line width=6.3pt, line cap=round]
+  (9.6,15.2) .. controls (12.6,18.4) and (18.6,18.4) .. (22.4,15.2);
+\fill[amber] (9.6,15.2) circle (1.8);
+\fill[amber] (22.4,15.2) circle (1.8);
+\node[anchor=west, font=\fontsize{30}{34}\selectfont\bfseries,
+      text=tealdark] at (36,12) {Dental{\fontfamily{phv}\selectfont\mdseries\color{tealmed}Soft}};
+\end{tikzpicture}
+
+\vspace{1.4cm}
+{\Huge\bfseries\color{tealdark} Cahier des charges\par}
+\vspace{0.3cm}
+{\Large\color{teal} Application de gestion de cabinet dentaire\par}
+\vspace{0.5cm}
+{\large\color{amber}\itshape « Du rendez-vous au règlement, sans rupture. »\par}
+
+\vspace{1.6cm}
+{\color{linegray}\rule{\textwidth}{0.8pt}}\\[0.4cm]
+{\large\color{ink} Spécification fonctionnelle et technique $\cdot$ Diagrammes UML\\[2pt]
+ Charte graphique $\cdot$ Maquettes $\cdot$ Plan de travail\par}
+\vspace{0.4cm}
+{\color{linegray}\rule{\textwidth}{0.8pt}}
+
+\vspace{1.8cm}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5cm}>{\raggedleft\arraybackslash}p{6.5cm}@{}}
+\color{inkgray} Année universitaire & \color{ink} 2026--2027 \\
+\color{inkgray} Réalisé par & \color{ink} EL AZMI ZAKARIAE / EL KRICHE MEHDI \\
+\color{inkgray} Encadrant & \color{ink} OMAR MIDAOUI \\
+\color{inkgray} Établissement / filière & \color{ink} EMSI HASSAN / 4IIR 19 \\
+\color{inkgray} Version & \color{ink} 1.0 --- octobre 2026 \\
+\end{tabular}
+\vfill
+{\footnotesize\color{inklight} Document de travail --- \par}
+\end{center}
+\end{titlepage}
+\setcounter{page}{1}
+
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\section{Presentation Generale du Project}
+
+\subsection{Contexte}
+DentalSoft est une application web de gestion d'un \textbf{cabinet dentaire de petite à moyenne taille} (un à quelques praticiens, un secrétariat, un administrateur). Elle remplace un fonctionnement fondé sur l'agenda papier, les fiches patients dispersées et la facturation manuelle.
+
+Un cabinet enchaîne des activités fortement liées : accueil, prise de rendez-vous, constitution du dossier, réalisation des actes, prescription, facturation et suivi des paiements. Ces activités partagent les mêmes données (identité du patient, historique clinique, créneaux du praticien). Gérées sur des supports séparés, elles produisent vite des incohérences : double réservation, dossier incomplet au moment de l'acte, facture déconnectée des soins réalisés.
+
+\textbf{Positionnement.} DentalSoft n'est pas un système hospitalier (pas de DPI hospitalier, d'imagerie DICOM ni de télétransmission généralisée). C'est un \textbf{outil métier de cabinet} centré sur quatre piliers : patient, planning, dossier clinique, facturation simple.
+
+\subsection{Problématique}
+Sans outil intégré, le cabinet rencontre cinq difficultés récurrentes :
+\begin{enumerate}
+ \item \textbf{Planning fragile} : chevauchements, oublis, charge du praticien mal visible.
+ \item \textbf{Dossier patient fragmenté} : identité, antécédents, allergies et actes ne sont pas au même endroit (risque clinique et perte de temps).
+ \item \textbf{Rupture entre soin et facturation} : une facture reconstituée de mémoire entraîne oublis, montants erronés et absence de suivi des impayés.
+ \item \textbf{Droits d'accès flous} : secrétariat, praticien et administration n'ont pas les mêmes besoins.
+ \item \textbf{Traçabilité insuffisante} : en cas de litige (RDV annulé, paiement contesté), l'historique est difficile à reconstituer.
+\end{enumerate}
+
+\subsection{Solution proposée}
+Une \textbf{application web unique}, authentifiée et organisée par rôles, qui :
+\begin{itemize}
+ \item centralise le dossier administratif et clinique du patient ;
+ \item gère le planning avec contrôle des conflits de créneaux par praticien ;
+ \item permet la saisie des consultations et des actes (catalogue tarifaire, dent en notation FDI) ;
+ \item produit une facture liée à la consultation et enregistre les paiements ;
+ \item journalise les actions sensibles (connexion, modification de RDV, émission de facture).
+\end{itemize}
+Usage prévu : intranet / réseau local du cabinet, depuis un navigateur ; pas d'application mobile native en V1.
+
+\subsection{Objectifs et indicateurs de réussite}
+\begin{longtable}{@{}C{1cm}L{6cm}L{7.6cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Code} & \hdr{Objectif} & \hdr{Indicateur de réussite (V1)}\\ \midrule \endhead
+O1 & Fiabiliser la prise de rendez-vous & Aucun chevauchement pour un même praticien ; statuts de RDV explicites\\
+O2 & Disposer d'un dossier patient unique & Fiche consultable en quelques clics ; historique RDV et consultations visible\\
+O3 & Relier soin et facturation & Toute facture émise référence une consultation et un patient\\
+O4 & Contrôler les accès & Trois rôles distincts ; actions métier refusées hors rôle\\
+O5 & Accélérer le travail quotidien & Parcours secrétaire (accueil $\to$ patient $\to$ RDV) et dentiste (planning $\to$ consultation $\to$ actes) sans rupture d'outil\\
+\bottomrule
+\end{longtable}
+
+\subsection{Périmètre}
+\subsubsection{Inclus en V1}
+\begin{itemize}
+ \item Authentification et gestion des comptes ; gestion des patients (création, modification, recherche, dossier).
+ \item Rendez-vous (création, modification, annulation, honoré / absent) et planning jour / semaine par praticien.
+ \item Consultations : motif, diagnostic, observations, prescription textuelle.
+ \item Catalogue d'actes et lignes d'actes (dent, quantité, prix).
+ \item Factures et paiements (espèces, carte, chèque, virement).
+ \item Tableau de bord : RDV du jour, patients récents, factures impayées.
+\end{itemize}
+\subsubsection{Exclus de la V1}
+\begin{alerte}{warn}
+Portail patient (RDV en ligne) ; rappels SMS / e-mail automatiques ; imagerie (radio, DICOM) ; télétransmission assurance / tiers payant ; multi-cabinets et comptabilité générale ; stock de consommables ; module RH ; application mobile native ; intelligence artificielle.
+\end{alerte}
+\textbf{Règle de priorité.} Si le temps manque, on sacrifie d'abord les statistiques avancées du tableau de bord, jamais le triplet \emph{patient -- RDV -- consultation}, l'intégrité des paiements, ni les contrôles d'accès aux données cliniques.
+
+\subsection{Acteurs et rôles}
+Le \textbf{patient} est un acteur métier \emph{non connecté} : il n'a pas de compte en V1 (inscription, mot de passe et RGPD spécifique n'apporteraient rien au scénario cabinet).
+\begin{longtable}{@{}L{3.2cm}L{3.3cm}L{5cm}L{4.1cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Acteur} & \hdr{Type} & \hdr{Description} & \hdr{Accès principal}\\ \midrule \endhead
+Administrateur & Utilisateur système & Gère les comptes, rôles, paramètres et catalogue ; n'effectue pas d'actes cliniques & Administration et accès métier explicitement autorisés\\
+Dentiste (praticien) & Utilisateur système & Réalise les soins et documente ses consultations & Dossier clinique, son planning, actes et facturation des consultations autorisées\\
+Secrétaire & Utilisateur système & Accueille, gère les fiches et le planning, émet les factures et encaisse & Identité patient, RDV, factures et paiements ; pas de rédaction clinique\\
+Patient & Acteur métier & Bénéficiaire des soins & Aucun accès direct\\
+\bottomrule
+\end{longtable}
+
+\subsubsection{Matrice des droits}
+\begin{longtable}{@{}L{7cm}C{2.9cm}C{2.9cm}C{2.9cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Fonction} & \hdr{Admin} & \hdr{Dentiste} & \hdr{Secrétaire}\\ \midrule \endhead
+Gérer les utilisateurs & Oui & Non & Non\\
+Gérer le catalogue d'actes & Oui & Lecture seule & Lecture seule\\
+CRUD patients (hors suppression physique) & Oui & Oui, selon besoin de soins & Oui\\
+Créer / modifier / annuler un RDV & Oui & Oui (son planning) & Oui\\
+Saisir une consultation et des actes & Non par défaut & Oui, pour ses consultations & Non\\
+Émettre une facture depuis une consultation autorisée & Oui, sans modifier le contenu clinique & Oui, pour sa consultation & Oui, sans modifier le contenu clinique\\
+Enregistrer un paiement & Oui & Non en V1 & Oui\\
+Annuler une facture & Oui, avec motif obligatoire & Non en V1 & Non en V1\\
+Consulter les données cliniques & Seulement si nécessaire et autorisé ; accès journalisé & Oui, selon périmètre de soins & Accès limité aux informations nécessaires à l'accueil\\
+Tableau de bord & Administration et indicateurs autorisés & Vue de son activité & Vue accueil et encaissements\\
+\bottomrule
+\end{longtable}
+Un dentiste ne peut créer ou modifier que les consultations relevant de son périmètre. Le secrétaire accède aux seules données nécessaires à l'accueil, au planning et à la facturation ; l'accès au contenu clinique détaillé lui est interdit par défaut. L'administrateur gère les comptes et la configuration, mais ne peut ni créer ni modifier un diagnostic ou des actes cliniques. Tout accès exceptionnel aux données de santé doit être justifié, limité et journalisé. Les contrôles sont appliqués côté serveur pour chaque requête, y compris lorsqu'un utilisateur connaît l'identifiant d'une ressource.
+
+\section{Cahier des charges fonctionnel}
+Les besoins sont formulés de façon \textbf{testable} et priorisés selon la méthode MoSCoW (\emph{Must}, \emph{Should}, \emph{Could}).
+
+\subsection{Besoins fonctionnels}
+\subsubsection{Authentification et administration}
+\begin{longtable}{@{}L{1.6cm}L{10cm}C{1.5cm}L{2.2cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{ID} & \hdr{Besoin} & \hdr{Prio.} & \hdr{Acteur}\\ \midrule \endhead
+\BF{01} & S'authentifier par e-mail et mot de passe & Must & Tous\\
+\BF{02} & Se déconnecter ; session expirée après inactivité & Must & Tous\\
+\BF{03} & Créer, modifier, désactiver un utilisateur (pas de suppression physique s'il a produit des données) & Must & Admin\\
+\BF{04} & Attribuer un rôle unique : Admin, Dentiste ou Secrétaire & Must & Admin\\
+\BF{05} & Empêcher la connexion d'un compte désactivé & Must & Système\\
+\bottomrule
+\end{longtable}
+
+\subsubsection{Patients}
+\begin{longtable}{@{}L{1.6cm}L{10cm}C{1.5cm}L{2.2cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{ID} & \hdr{Besoin} & \hdr{Prio.} & \hdr{Acteur}\\ \midrule \endhead
+\BF{10} & Créer une fiche patient (identité, contact, CIN optionnelle, antécédents, allergies) & Must & Sec., Den., Adm.\\
+\BF{11} & Modifier une fiche patient & Must & Sec., Den., Adm.\\
+\BF{12} & Rechercher un patient (nom, prénom, téléphone, CIN) & Must & Sec., Den., Adm.\\
+\BF{13} & Consulter le dossier : identité, RDV, consultations, factures & Must & Sec., Den., Adm.\\
+\BF{14} & Interdire deux patients actifs avec la même CIN lorsqu'elle est renseignée & Must & Système\\
+\BF{15} & Archiver un patient (inactif) sans perdre l'historique & Should & Admin, Sec.\\
+\bottomrule
+\end{longtable}
+
+\subsubsection{Rendez-vous et planning}
+\begin{longtable}{@{}L{1.6cm}L{10cm}C{1.5cm}L{2.2cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{ID} & \hdr{Besoin} & \hdr{Prio.} & \hdr{Acteur}\\ \midrule \endhead
+\BF{20} & Créer un RDV : patient, praticien, début, fin, motif & Must & Sec., Den., Adm.\\
+\BF{21} & Refuser un créneau qui chevauche un RDV \emph{non annulé} du même praticien & Must & Système\\
+\BF{22} & Modifier (reporter) un RDV & Must & Sec., Den., Adm.\\
+\BF{23} & Annuler un RDV avec motif d'annulation & Must & Sec., Den., Adm.\\
+\BF{24} & Marquer un RDV honoré ou absent & Must & Sec., Den.\\
+\BF{25} & Afficher le planning d'un praticien (jour / semaine) & Must & Sec., Den., Adm.\\
+\BF{26} & Filtrer les RDV par statut & Should & Sec., Den.\\
+\bottomrule
+\end{longtable}
+\textbf{Statuts :} \code{PLANIFIE}, \code{CONFIRME}, \code{HONORE}, \code{ABSENT}, \code{ANNULE}. Un RDV \code{ANNULE} ne bloque plus le créneau.
+
+\subsubsection{Consultation et actes}
+\begin{longtable}{@{}L{1.6cm}L{10cm}C{1.5cm}L{2.2cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{ID} & \hdr{Besoin} & \hdr{Prio.} & \hdr{Acteur}\\ \midrule \endhead
+\BF{30} & Ouvrir une consultation à partir d'un RDV \code{HONORE} (lien 1--1) & Must & Den., Adm.\\
+\BF{31} & Saisir motif, diagnostic, observations, prescription (texte) & Must & Dentiste\\
+\BF{32} & Ajouter des lignes d'actes : acte du catalogue, dent (FDI, optionnelle), quantité, prix & Must & Dentiste\\
+\BF{33} & Recalculer le montant prévisionnel de la consultation & Must & Système\\
+\BF{34} & Consulter l'historique clinique d'un patient (chronologique) & Must & Den., Adm.\\
+\BF{35} & Administrer le catalogue d'actes (code, libellé, catégorie, prix, durée, actif) & Must & Admin\\
+\bottomrule
+\end{longtable}
+La dent est stockée en \textbf{notation FDI} (11--18, 21--28, 31--38, 41--48, temporaires 51--85) : une simple valeur par ligne d'acte, pas un schéma 3D.
+
+\subsubsection{Facturation et paiements}
+\begin{longtable}{@{}L{1.6cm}L{10cm}C{1.5cm}L{2.2cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{ID} & \hdr{Besoin} & \hdr{Prio.} & \hdr{Acteur}\\ \midrule \endhead
+\BF{40} & Générer une facture depuis une consultation (lignes d'actes $\to$ lignes de facture figées) & Must & Den., Sec., Adm.\\
+\BF{41} & Numéro de facture unique et séquentiel & Must & Système\\
+\BF{42} & Une consultation donne \emph{au plus une} facture non annulée & Must & Système\\
+\BF{43} & Enregistrer un ou plusieurs paiements strictement positifs, partiels ou soldant la facture ; refuser tout dépassement du solde & Must & Sec., Adm.\\
+\BF{44} & Calculer le solde et l'état (impayée, partiellement payée, payée) à partir des paiements validés & Must & Système\\
+\BF{45} & Annuler une facture avec motif obligatoire, contrôle des paiements déjà reçus et piste d'audit, sans supprimer l'historique & Must & Admin\\
+\BF{47} & Enregistrer et tracer un remboursement ou une régularisation après annulation, sans effacer le paiement initial & Must & Admin\\
+\BF{46} & Imprimer / exporter la facture (PDF ou vue imprimable) & Should & Sec., Adm.\\
+\bottomrule
+\end{longtable}
+Les prix sont \textbf{copiés} sur la ligne de facture à l'émission : modifier le catalogue ensuite ne réécrit pas les factures émises. Le total est calculé côté serveur à partir des lignes figées, avec quantité entière positive et prix décimal à deux chiffres. Lors de l'enregistrement d'un paiement, le service verrouille la facture, relit les paiements validés, contrôle le solde et insère le paiement dans la même transaction ; sans ce verrouillage, deux paiements simultanés peuvent dépasser le total. Le solde est égal au total moins les paiements validés, sous réserve des opérations de remboursement explicitement tracées. Les paiements supérieurs au solde, nuls ou négatifs sont refusés. En cas d'annulation d'une facture déjà payée en tout ou partie, l'annulation seule ne constitue pas un remboursement : le dossier doit rester en anomalie contrôlée jusqu'à la régularisation enregistrée. Les règles de TVA, mentions obligatoires et numérotation légale doivent être validées avec l'encadrant et selon les obligations applicables au Maroc avant toute utilisation réelle.
+
+\subsubsection{Tableau de bord}
+\begin{longtable}{@{}L{1.6cm}L{10cm}C{1.5cm}L{2.2cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{ID} & \hdr{Besoin} & \hdr{Prio.} & \hdr{Acteur}\\ \midrule \endhead
+\BF{50} & RDV du jour du praticien connecté (tous pour la secrétaire) & Must & Tous\\
+\BF{51} & Signaler les factures dont le solde est $>0$ & Should & Sec., Adm.\\
+\BF{52} & Compter les patients créés récemment & Could & Admin\\
+\bottomrule
+\end{longtable}
+
+\subsection{Règles de gestion}\label{sec:regles}
+\begin{longtable}{@{}L{1.4cm}L{14cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{ID} & \hdr{Règle}\\ \midrule \endhead
+RG1 & \code{RendezVous.fin} $>$ \code{RendezVous.debut}.\\
+RG2 & Deux RDV d'un même praticien non annulés ne se chevauchent pas (intervalle $[\text{début},\text{fin})$).\\
+RG3 & Une consultation référence exactement un RDV au statut \code{HONORE}, et le patient ainsi que le praticien de la consultation doivent correspondre à ceux du RDV. Le lien RDV--consultation est unique.\\
+RG4 & Au plus une facture active par consultation. L'unicité est garantie par la base de données, pas uniquement par un contrôle d'interface. Une facture annulée reste conservée et peut être remplacée ; ses paiements ne sont pas supprimés et doivent être rapprochés par une opération de remboursement ou d'annulation traçable.\\
+RG5 & La somme des paiements validés d'une facture active ne peut pas dépasser son total. Tout montant est strictement positif ; quantité d'une ligne d'acte $\ge 1$. Les montants sont calculés en décimal à deux chiffres, jamais en virgule flottante.\\
+RG6 & E-mail utilisateur normalisé et unique ; numéro de facture unique (\code{FA-AAAA-NNNNNN}) ; CIN normalisée unique parmi les patients actifs lorsqu'elle est renseignée.\\
+RG7 & Les dates sont stockées de façon cohérente ; un RDV a une durée strictement positive. Les intervalles sont semi-ouverts $[\text{début},\text{fin})$ : deux RDV consécutifs peuvent partager une borne sans se chevaucher.\\
+RG8 & Toute opération d'émission de facture, d'enregistrement de paiement, d'annulation ou de réservation est atomique : en cas d'échec, aucune écriture partielle ne doit subsister.\\
+RG9 & Une facture émise est immuable sur ses lignes et ses prix. Une correction passe par l'annulation motivée et une nouvelle facture, sans suppression de l'historique.\\
+\bottomrule
+\end{longtable}
+
+\subsection{Besoins non fonctionnels}
+\subsubsection{Sécurité}
+\begin{longtable}{@{}L{1.8cm}L{12.6cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{ID} & \hdr{Exigence}\\ \midrule \endhead
+\BNF{S1} & Mots de passe stockés \textbf{uniquement hachés} (BCrypt / Argon2), jamais en clair. (Must)\\
+\BNF{S2} & Contrôle d'accès \textbf{côté serveur} sur chaque action, pas seulement le masquage de menu. (Must)\\
+\BNF{S3} & Protection CSRF ; cookies de session \code{HttpOnly}. (Must)\\
+\BNF{S4} & Données de santé sensibles : accès authentifié uniquement, aucune URL publique de dossier. (Must)\\
+\BNF{S5} & Journal des actions sensibles (échec de connexion, consultation de dossier, RDV, facture, paiement et annulation), sans enregistrer de secrets ni de contenu clinique détaillé. (Must)\\
+\BNF{S6} & Validation des entrées (taille, format, type). (Must)\\
+\bottomrule
+\end{longtable}
+\emph{Hors engagement :} homologation HDS, chiffrement de disque imposé, PKI interne. La V1 vise des fondamentaux corrects, pas une certification.
+
+\subsubsection{Confidentialité et protection des données}
+\begin{longtable}{@{}L{1.8cm}L{12.6cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{ID} & \hdr{Exigence}\\ \midrule \endhead
+\BNF{S7} & Collecter uniquement les données nécessaires au fonctionnement du cabinet ; distinguer les données administratives des données cliniques et limiter les accès selon le rôle. (Must)\\
+\BNF{S8} & Utiliser HTTPS en tout environnement partagé ou de production ; protéger les secrets hors du dépôt ; ne jamais journaliser mots de passe, jetons ou contenu clinique détaillé. (Must)\\
+\BNF{S9} & Prévoir des sauvegardes chiffrées ou stockées dans un emplacement protégé, une procédure de restauration testée et une durée de conservation documentée. (Must)\\
+\BNF{S10} & Journaliser les accès et opérations sensibles (consultation d'un dossier, modification clinique, facture, paiement, annulation) avec utilisateur, date, action et identifiant de ressource, sans recopier le contenu médical dans le journal. Protéger le journal contre la modification par les utilisateurs ordinaires. (Must)\\
+\BNF{S11} & Définir une procédure de création/désactivation des comptes, de révocation des sessions et de traitement des incidents de sécurité. (Must)\\
+\BNF{S12} & Avant mise en production, faire valider les obligations marocaines applicables à la protection des données personnelles et aux données de santé, notamment la loi 09-08 et les formalités CNDP pertinentes, par l'encadrant ou le responsable du cabinet. Le cahier des charges ne vaut pas attestation de conformité juridique. (Must)\\
+\bottomrule
+\end{longtable}
+
+\subsubsection{Ergonomie}
+\begin{longtable}{@{}L{1.8cm}L{12.6cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{ID} & \hdr{Exigence}\\ \midrule \endhead
+\BNF{E1} & Interface en français, libellés métier (patient, rendez-vous, acte, facture).\\
+\BNF{E2} & Parcours secrétaire : recherche patient $\to$ fiche $\to$ nouveau RDV sans ressaisie d'identité.\\
+\BNF{E3} & Messages d'erreur explicites (créneau occupé, CIN déjà utilisée\dots).\\
+\BNF{E4} & Champs obligatoires visibles ; date et heure par sélecteur.\\
+\BNF{E5} & Responsive minimal : cible = écran de bureau ($\ge$ 1440$\times$900) ; mobile hors V1.\\
+\bottomrule
+\end{longtable}
+
+\subsubsection{Performance et fiabilité}
+\begin{longtable}{@{}L{1.8cm}L{9.2cm}L{3.4cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{ID} & \hdr{Exigence} & \hdr{Cible}\\ \midrule \endhead
+\BNF{P1} & Temps de réponse des écrans courants (liste patients, planning jour) & $<$ 2 s sur ${\sim}$1\,000 patients, ${\sim}$5\,000 RDV\\
+\BNF{P2} & Recherche patient indexée, jamais de scan complet non paginé & ---\\
+\BNF{P3} & Pagination des listes & 20 éléments / page\\
+\BNF{F1} & Intégrité référentielle (clés étrangères), pas de RDV orphelin & ---\\
+\BNF{F2} & Transactions : création RDV + contrôle de conflit ; émission facture + figeage des lignes & ---\\
+\BNF{F3} & Sauvegarde : dump MySQL documenté (procédure manuelle V1) & ---\\
+\BNF{F4} & Erreur serveur : message générique + log technique, jamais de stack trace dans l'UI & ---\\
+\bottomrule
+\end{longtable}
+Les cibles de performance sont des \emph{objectifs de conception} à vérifier sur machine de développement.
+
+\subsection{Contraintes}
+\subsubsection{Contraintes pédagogiques}
+Livrable de spécification avant ou en parallèle de l'implémentation ; groupe de 4 à 6 étudiants (périmètre calibré en conséquence) ; diagrammes UML aux conventions standard ; architecture 3 tiers \emph{et} MVC expliquée comme deux grilles de lecture ; organisation agile documentée (chapitre~\ref{sec:plan}).
+
+\subsubsection{Contraintes techniques}
+\begin{longtable}{@{}L{3cm}L{3.8cm}L{7.6cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Contrainte} & \hdr{Choix} & \hdr{Justification}\\ \midrule \endhead
+Langage & Java 21 LTS & Version de référence pour le projet pédagogique ; le JDK du poste et le Maven Wrapper doivent être alignés et consignés dans le dépôt.\\
+Framework & Spring Boot 3.5.x & Choisir une version corrective précise compatible avec Java 21, la fixer dans \code{pom.xml} et vérifier le build sur un poste de TP avant le sprint 1. Ne pas mélanger les versions majeures ni laisser une version flottante.\\
+Interface & Web MVC (Thymeleaf) & Meilleur alignement 3 tiers + MVC qu'une API + SPA.\\
+Persistance & Spring Data JPA + MySQL 8 & Données relationnelles (patients, RDV, factures).\\
+Sécurité & Spring Security & Rôles, session, CSRF.\\
+Build & Maven (wrapper) & Standard du starter.\\
+Déploiement V1 & Exécution locale + MySQL local & Docker facultatif.\\
+\bottomrule
+\end{longtable}
+\begin{alerte}{info}
+\textbf{État initial à confirmer.} D'après l'inspection précédente du fichier Maven, le projet ne contient pas encore l'ensemble des dépendances Web MVC, validation, JPA/MySQL et Spring Security requises. Cette observation doit être revalidée sur le dépôt courant. Le présent document décrit le système \emph{cible} et ne prétend pas que ces contrôles sont déjà implémentés.
+\end{alerte}
+
+\subsubsection{Contraintes d'environnement}
+Postes de secrétariat et de cabinet avec navigateur récent (Chrome, Edge, Firefox) ; base unique, pas de mode hors ligne ; fuseau horaire unique.
+
+\subsection{Décisions de conception tranchées}
+\begin{longtable}{@{}L{3.3cm}L{3.8cm}L{7.3cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Sujet} & \hdr{Décision} & \hdr{Pourquoi pas l'alternative}\\ \midrule \endhead
+SPA vs Thymeleaf & Thymeleaf MVC & Le sujet demande d'articuler 3 tiers et MVC ; une SPA déplace la vue hors du serveur.\\
+Patient connecté & Non en V1 & Un portail patient est un second produit.\\
+RDV sans patient & Interdit & Évite les créneaux fantômes impossibles à facturer.\\
+Facture sans consultation & Interdite & Garantit la traçabilité soin $\to$ paiement.\\
+Multi-praticiens & Oui & Le conflit de créneau est calculé \emph{par praticien}.\\
+Stock, radio, SMS & Hors V1 & Charge non tenable, hors du cœur évalué.\\
+\bottomrule
+\end{longtable}
+
+\section{Architecture et conception technique}
+
+\subsection{Architecture fonctionnelle}
+L'application est découpée en \textbf{modules métier} (et non en « pages ») : chacun a une responsabilité, des données et des interfaces explicites. Le couplage est volontairement \emph{en étoile autour du patient}, avec une séquence imposée \textbf{RDV $\to$ Consultation $\to$ Facture}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  mod/.style={draw=tealdark,fill=teallight,rounded corners=3pt,line width=0.9pt,
+              minimum width=3.5cm,minimum height=1.05cm,align=center,font=\small\bfseries,text=tealdark},
+  ui/.style={draw=teal,fill=tealdark,rounded corners=3pt,text=white,minimum width=14cm,
+             minimum height=0.9cm,font=\small\bfseries},
+  dep/.style={-{Latex[length=2.4mm]},draw=inkgray,line width=0.8pt}]
+\node[ui] (ui) at (0,4.6) {Interface web (vues Thymeleaf)};
+\node[mod] (auth) at (-5.2,2.4) {Authentification\\et comptes};
+\node[mod] (pat)  at (-5.2,0)  {Patients};
+\node[mod] (rdv)  at (-1.7,0)  {Rendez-vous\\et planning};
+\node[mod] (cli)  at (1.8,0)   {Consultations\\et actes};
+\node[mod] (fac)  at (5.2,0)   {Facturation\\et paiements};
+\node[mod,fill=amber!25,draw=warnbrown] (dash) at (5.2,2.4) {Tableau de bord\\(lecture seule)};
+\foreach \n in {auth,pat,rdv,cli,fac,dash}{\draw[dep,draw=inklight,dashed] (ui.south -| \n.north) -- (\n.north);}
+\draw[dep] (rdv) -- (pat);
+\draw[dep] (cli) -- (rdv);
+\draw[dep] (fac) -- (cli);
+\draw[dep] (cli.south) -- ++(0,-0.7) -| (pat.south);
+\draw[dep] (fac.south) -- ++(0,-1.15) -| ([xshift=3mm]pat.south);
+\draw[dep,draw=warnbrown] (dash.south) -- (fac.north);
+\draw[dep,draw=warnbrown] (dash.west) -- ++(-1.5,0) |- ([yshift=2mm]rdv.north west) ;
+\end{tikzpicture}
+\caption{Modules fonctionnels et dépendances (une flèche \og A $\to$ B \fg{} signifie que A utilise B).}
+\end{figure}
+
+\begin{longtable}{@{}L{3.6cm}L{6.4cm}L{4.4cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Module} & \hdr{Responsabilité} & \hdr{Ne fait pas}\\ \midrule \endhead
+Authentification et comptes & Login, session, rôles, CRUD utilisateurs, activation & Logique clinique\\
+Patients & Identité, contacts, antécédents, recherche, archivage & Planning\\
+Rendez-vous et planning & Créneaux, statuts, conflits de calendrier & Diagnostic, actes\\
+Consultations et actes & Compte-rendu, catalogue, lignes d'actes, dent FDI & Encaissement\\
+Facturation et paiements & Numérotation, figeage des montants, soldes & Soin clinique\\
+Tableau de bord & Agrégats du jour, alertes impayés & Écriture métier\\
+\bottomrule
+\end{longtable}
+
+\subsection{Architecture technique : trois tiers}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=tealdark,fill=white,rounded corners=2pt,minimum width=2.9cm,minimum height=0.85cm,align=center,font=\footnotesize},
+  tier/.style={draw=teal,line width=1pt,rounded corners=4pt,fill=tealtint},
+  lab/.style={font=\small\bfseries,text=tealdark,anchor=north west},
+  flow/.style={-{Latex[length=2.2mm]},draw=ink,line width=0.8pt}]
+\begin{scope}[on background layer]
+ \node[tier,fit={(-7.9,-0.6) (-3.6,2.9)}] (t1) {};
+ \node[tier,fit={(-3.2,-0.6) (3.4,5.4)}] (t2) {};
+ \node[tier,fit={(3.8,-0.6) (7.9,2.9)}] (t3) {};
+\end{scope}
+\node[lab] at (-7.8,2.85) {Tier 1 --- Présentation};
+\node[lab] at (-3.1,5.35) {Tier 2 --- Application Spring Boot};
+\node[lab] at (3.9,2.85) {Tier 3 --- Données};
+\node[box] (nav) at (-5.75,1.7) {Navigateur};
+\node[box] (vue) at (-5.75,0.3) {Vues Thymeleaf\\(HTML/CSS)};
+\node[box] (ctl) at (-1.7,3.6) {Controllers MVC};
+\node[box,fill=amber!20] (sec) at (1.6,3.6) {Spring Security};
+\node[box] (srv) at (-1.7,1.9) {Services métier\\(@Transactional)};
+\node[box] (rep) at (-1.7,0.2) {Repositories JPA};
+\node[box] (ent) at (1.6,0.2) {Entités JPA};
+\node[box,cylinder,shape aspect=0.4,cylinder uses custom fill,cylinder body fill=teallight,cylinder end fill=teallight,draw=tealdark,minimum width=2.4cm,minimum height=1.6cm] (db) at (5.85,1.1) {MySQL 8};
+\draw[flow] (nav) -- node[above,font=\tiny,sloped]{HTTP} (ctl);
+\draw[flow] (ctl) -- (srv);
+\draw[flow] (srv) -- (rep);
+\draw[flow] (rep) -- node[above,font=\tiny]{JDBC} (db);
+\draw[flow,dashed] (ctl) -- (sec);
+\draw[flow,dashed] (rep) -- (ent);
+\draw[flow,dashed] (ctl.west) -- ++(-0.3,0) |- ([yshift=1mm]vue.east) node[pos=0.25,left,font=\tiny,align=right]{nom de vue\\+ Model};
+\end{tikzpicture}
+\caption{Architecture trois tiers : où s'exécute le code ?}
+\end{figure}
+
+\begin{longtable}{@{}L{3.2cm}L{3cm}L{3.9cm}L{4.3cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Tier} & \hdr{Localisation} & \hdr{Composants} & \hdr{Responsabilité}\\ \midrule \endhead
+1. Présentation & Navigateur & HTML/CSS, formulaires, JS léger & Affichage, saisie, navigation\\
+2. Application & Serveur Spring Boot & Controllers, Services, Security, validation & Règles métier, autorisations, orchestration\\
+3. Données & SGBD MySQL & Tables, contraintes, index & Persistance, intégrité\\
+\bottomrule
+\end{longtable}
+
+\subsection{Articulation 3 tiers / MVC}
+Les trois tiers répondent à la question \emph{« où s'exécute le code ? »}. Le MVC répond à une autre : \emph{« comment le code du serveur d'application est-il organisé ? »}. Ce ne sont pas des synonymes.
+\begin{longtable}{@{}L{2.6cm}L{8.6cm}L{3.2cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Pièce MVC} & \hdr{Dans DentalSoft} & \hdr{Tier}\\ \midrule \endhead
+\textbf{Model} & Entités JPA, DTO de formulaire, objets métier transmis à la vue & Tier 2 (objets) + 3 (tables)\\
+\textbf{View} & Templates Thymeleaf (\code{src/main/resources/templates}) & Produites au tier 2, rendues au tier 1\\
+\textbf{Controller} & Classes \code{@Controller} : reçoivent HTTP, appellent les services, remplissent le \code{Model}, renvoient le nom de vue & Tier 2\\
+\bottomrule
+\end{longtable}
+
+\textbf{Circulation d'une requête typique} (\code{POST /rendez-vous}) :
+\begin{enumerate}
+ \item Le navigateur (tier 1) envoie la requête.
+ \item Le \emph{Controller} authentifie via Spring Security et valide le formulaire (DTO).
+ \item Le \emph{Service} verrouille le périmètre du praticien, vérifie les conflits puis écrit le RDV dans une transaction. Toutes les créations et modifications doivent suivre ce protocole ; une simple vérification préalable sans verrou est vulnérable aux requêtes concurrentes.
+ \item Le \emph{Repository} écrit dans MySQL (tier 3).
+ \item Le Controller renvoie une \emph{View} Thymeleaf (confirmation ou planning).
+ \item Le HTML est affiché dans le navigateur (tier 1).
+\end{enumerate}
+Les règles métier restent dans les \textbf{services} : ni dans les contrôleurs, ni dans Thymeleaf, ni dans des scripts SQL (règles dupliquées et difficiles à tester).
+
+\paragraph{Garantie contre les doubles réservations.} MySQL ne fournit pas de contrainte d'exclusion native pour les intervalles de rendez-vous. La création et le déplacement d'un RDV sont donc réalisés dans une transaction : verrouillage pessimiste de la ligne du praticien (ou d'une ligne de verrou dédiée), recherche d'un RDV non annulé vérifiant \code{debut < nouveauFin AND fin > nouveauDebut}, puis insertion ou mise à jour. Le verrou doit être pris par tous les chemins d'écriture avant la recherche de conflit. Ajouter un index sur \code{(praticien\_id, debut, fin, statut)} pour limiter le coût de la recherche, sans le présenter comme une garantie d'absence de conflit. Un test d'intégration avec deux transactions concurrentes doit prouver qu'une seule réservation réussit.
+
+\paragraph{Intégrité consultation--rendez-vous.} La consultation conserve le \code{rendez\_vous\_id} unique et non nul. Le service vérifie dans la même transaction que le RDV est \code{HONORE}, que le patient et le praticien correspondent, et que le RDV n'a pas déjà de consultation. Ces contrôles doivent être doublés par des clés étrangères et contraintes d'unicité en base. Si le schéma ne peut pas exprimer l'égalité entre patient/praticien des deux tables par une contrainte composite, cette vérification reste explicitement une règle transactionnelle de service, couverte par un test d'intégration ; il ne faut pas prétendre qu'une simple clé étrangère sur l'identifiant du RDV suffit à tout garantir.
+
+\subsection{Technologies retenues}
+\begin{longtable}{@{}L{3.2cm}L{5.2cm}L{6cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Couche} & \hdr{Technologie} & \hdr{Rôle}\\ \midrule \endhead
+Langage & Java 21 LTS (voir §\ref{sec:contraintes-note}) & Typage, écosystème Spring ; version à fixer dans le build.\\
+Framework & Spring Boot & Conteneur, configuration, exécutable\\
+Web MVC & \code{spring-boot-starter-web} + Thymeleaf & Controllers et vues\\
+Validation & Bean Validation (\code{@Valid}, \code{@NotNull}) & \BNF{S6}\\
+Sécurité & Spring Security & \BF{01}--\BF{05}, \BNF{S*}\\
+Persistance & Spring Data JPA / Hibernate & Mapping objet-relationnel\\
+SGBD & MySQL 8 & Données\\
+Build / tests & Maven Wrapper ; \code{spring-boot-starter-test} & Builds reproductibles ; tests de services\\
+\bottomrule
+\end{longtable}
+\emph{Non retenus en V1} : Spring Cloud, Kafka, Redis, Elasticsearch, React/Angular (coût d'intégration sans bénéfice pour le périmètre).
+\label{sec:contraintes-note}
+
+\subsection{Organisation du code}
+\begin{lstlisting}[style=treestyle]
+com.dentalsoft
+├── DentalSoftApplication.java
+├── config          → SecurityConfig, configuration JPA / MVC
+├── security        → UserDetailsService, hash mot de passe
+├── domain          → entités JPA + énumérations
+├── repository      → interfaces Spring Data
+├── service         → règles métier (une classe principale par module)
+├── web             → @Controller, form DTO, advice d'erreurs
+│   ├── patient  ├── rdv  ├── consultation  ├── facture  └── admin
+└── exception       → CreneauOccupeException, etc.
+
+src/main/resources
+├── application.properties
+├── templates/      → vues Thymeleaf
+└── static/         → CSS, images (charte graphique)
+\end{lstlisting}
+\textbf{Règles de discipline :} \code{web} ne parle pas directement à \code{repository} ; \code{service} ne renvoie pas de \code{ModelAndView} ; un DTO de formulaire n'est pas une entité (le hash du mot de passe n'est jamais renvoyé à la vue) ; transactions \code{@Transactional} au niveau service pour RDV et facture ; identifiants JDBC hors dépôt public (profil \code{local}).
+
+\section{Conception UML}
+
+\subsection{Diagramme de cas d'utilisation}
+\textbf{Système :} DentalSoft. \textbf{Acteurs :} Administrateur, Dentiste, Secrétaire --- tous trois spécialisent l'acteur abstrait \emph{Utilisateur} (authentification, recherche, dossier, planning, tableau de bord). Le patient, non connecté, n'apparaît pas.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.95cm,y=0.95cm,
+  uc/.style={ellipse,draw=teal,fill=teallight,line width=0.7pt,minimum width=2.9cm,minimum height=0.95cm,align=center,font=\scriptsize,inner sep=1pt},
+  assoc/.style={draw=inkgray!55,line width=0.5pt},
+  inc/.style={-{Straight Barb[length=2.2mm,width=2.6mm]},draw=teal,dashed,line width=0.6pt},
+  gen/.style={-{Triangle[open,length=3mm,width=3mm]},draw=tealdark,line width=0.9pt},
+  lbl/.style={font=\tiny\itshape,text=tealdark,fill=white,inner sep=1pt},
+  pers/.pic={\draw[draw=inkgray,line width=0.9pt] (0,0.9) circle (0.22) (0,0.68)--(0,0.1) (-0.32,0.45)--(0.32,0.45) (0,0.1)--(-0.26,-0.4) (0,0.1)--(0.26,-0.4);}]
+% frontière
+\draw[tealdark,line width=1pt,rounded corners=3pt] (3.9,-0.2) rectangle (14.3,15.1);
+\node[font=\small\bfseries,text=tealdark,fill=white] at (9.1,15.1) {Système : DentalSoft};
+% cas partagés
+\node[uc] (uc01) at (6.0,13.8) {S'authentifier};
+\node[uc] (uc24) at (9.1,13.8) {Consulter\\le planning};
+\node[uc] (uc50) at (12.2,13.8) {Consulter le\\tableau de bord};
+\node[uc] (uc11) at (7.4,12.2) {Rechercher\\un patient};
+\node[uc] (uc12) at (10.8,12.2) {Consulter le\\dossier patient};
+% colonne centrale
+\node[uc] (uc10) at (9.1,10.5) {Gérer les patients};
+\node[uc] (uc20) at (9.1,8.9) {Planifier\\un rendez-vous};
+\node[uc] (uc21) at (9.1,7.3) {Modifier ou\\reporter un RDV};
+\node[uc] (uc22) at (9.1,5.7) {Annuler un RDV};
+\node[uc] (uc23) at (9.1,4.1) {Marquer honoré\\ou absent};
+\node[uc] (uc40) at (9.1,2.5) {Émettre\\une facture};
+% gauche
+\node[uc] (uc41) at (5.9,1.0) {Enregistrer\\un paiement};
+\node[uc] (uc02) at (5.9,4.0) {Gérer les\\utilisateurs};
+\node[uc] (uc03) at (5.9,2.5) {Gérer le catalogue\\d'actes};
+% droite
+\node[uc] (uc30) at (12.4,2.6) {Saisir une\\consultation};
+\node[uc] (uc31) at (12.4,1.0) {Ajouter\\des actes};
+% acteurs
+\pic at (9.1,16.6) {pers}; \node[font=\scriptsize\bfseries,right=3pt] at (9.35,17.0) {Utilisateur};
+\pic at (1.9,8.6) {pers}; \node[font=\scriptsize\bfseries,below] at (1.9,8.1) {Secrétaire};
+\pic at (0.6,2.6) {pers}; \node[font=\scriptsize\bfseries,below] at (0.6,2.1) {Administrateur};
+\pic at (16.9,6.6) {pers}; \node[font=\scriptsize\bfseries,below] at (16.9,6.1) {Dentiste};
+% généralisations
+\draw[gen] (1.9,9.6) -- (1.9,16.6) -- (8.7,16.6);
+\draw[gen] (0.6,3.6) -- (0.6,16.9) -- (8.7,16.9);
+\draw[gen] (16.9,7.6) -- (16.9,16.6) -- (9.5,16.6);
+% Utilisateur -> partagés
+\foreach \u in {uc01,uc24,uc50,uc11,uc12}{\draw[assoc] (9.1,16.4) -- (\u.north);}
+% secrétaire
+\foreach \u/\y in {uc10/9.1,uc20/8.95,uc21/8.8,uc22/8.65,uc23/8.5}{\draw[assoc] (2.2,9.0) -- (\u.west);}
+\draw[assoc] (2.2,9.0) to[out=-60,in=180] (uc40.west);
+\draw[assoc] (2.2,8.9) to[out=-70,in=170] (uc41.north west);
+% admin
+\draw[assoc] (0.9,2.8) -- (uc02.west);
+\draw[assoc] (0.9,2.7) -- (uc03.west);
+\draw[assoc] (0.9,2.6) to[out=-30,in=180] (uc41.west);
+\draw[assoc] (0.9,2.9) to[out=40,in=180] (uc10.west);
+% dentiste
+\foreach \u in {uc10,uc20,uc21,uc22,uc23,uc40,uc31,uc30}{\draw[assoc] (16.6,6.9) -- (\u.east);}
+% include / extend
+\draw[inc] (uc20.west) to[out=180,in=-90] node[lbl,pos=0.5]{«include»} (6.9,11.7);
+\draw[inc] (uc21.north west) to[out=110,in=-60] node[lbl,pos=0.45]{«extend»} (8.5,8.4);
+\draw[inc] (uc41.east) to[out=0,in=-150] node[lbl,pos=0.5]{«extend»} (uc40.south west);
+\draw[inc] (uc40.east) -- node[lbl,pos=0.5]{«include»} (uc30.west);
+\draw[inc] (uc30.north west) to[out=110,in=-40] node[lbl,pos=0.5]{«include»} (uc23.south east);
+\draw[inc] (uc30.east) -- (13.75,2.6) |- node[lbl,pos=0.15]{«include»} (uc12.east);
+\end{tikzpicture}
+\caption{Diagramme de cas d'utilisation de DentalSoft (les trois profils héritent de \emph{Utilisateur}).}
+\label{fig:uc}
+\end{figure}
+
+
+\subsubsection{Relations \textit{include} / \textit{extend}}
+\begin{longtable}{@{}L{4.6cm}L{10cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Relation} & \hdr{Signification}\\ \midrule \endhead
+UC20 \textbf{include} UC11 & On ne crée pas un RDV sans identifier le patient\\
+UC30 \textbf{include} UC23 & La consultation V1 part d'un RDV honoré\\
+UC30 \textbf{include} UC12 & Le dentiste s'appuie sur le dossier (allergies, antécédents)\\
+UC40 \textbf{include} UC30 & La facture s'appuie sur les actes de la consultation\\
+UC21 \textbf{extend} UC20 & Le report réutilise les mêmes règles de créneau\\
+UC41 \textbf{extend} UC40 & Le paiement n'existe que si une facture existe\\
+\bottomrule
+\end{longtable}
+
+\subsubsection{Fiches des cas d'utilisation principaux}
+\paragraph{UC20 --- Planifier un rendez-vous}
+\begin{longtable}{@{}L{3cm}L{11.6cm}@{}}
+\toprule Acteurs & Secrétaire (principal), Dentiste\\
+Préconditions & Utilisateur authentifié ; patient existant ; praticien actif\\
+Scénario nominal & 1.~Recherche du patient 2.~Choix du praticien et du créneau 3.~Saisie du motif 4.~Vérification d'absence de chevauchement 5.~Enregistrement en \code{PLANIFIE} 6.~Affichage au planning\\
+Alternatives & Créneau occupé $\to$ message, saisie conservée. Patient introuvable $\to$ création de fiche (UC10) puis retour.\\
+Postcondition & Un RDV persistant, visible au planning du praticien\\
+\bottomrule
+\end{longtable}
+\paragraph{UC30 --- Saisir une consultation}
+\begin{longtable}{@{}L{3cm}L{11.6cm}@{}}
+\toprule Acteurs & Dentiste\\
+Préconditions & RDV du praticien au statut \code{HONORE} ; pas de consultation déjà liée\\
+Scénario nominal & 1.~Ouverture depuis le planning 2.~Lecture allergies / antécédents 3.~Saisie clinique 4.~Ajout d'actes 5.~Enregistrement\\
+Alternatives & RDV non honoré $\to$ refus. Consultation existante $\to$ ouverture en modification.\\
+Postcondition & Consultation 1--1 avec le RDV ; lignes d'actes persistées\\
+\bottomrule
+\end{longtable}
+\paragraph{UC40 --- Émettre une facture}
+\begin{longtable}{@{}L{3cm}L{11.6cm}@{}}
+\toprule Acteurs & Secrétaire, Dentiste\\
+Préconditions & Consultation avec au moins un acte ; aucune facture non annulée déjà liée\\
+Scénario nominal & 1.~Calcul du total 2.~Figeage des lignes 3.~Attribution du numéro 4.~Statut \code{EMISE}\\
+Alternatives & Consultation sans acte $\to$ refus. Facture déjà émise $\to$ affichage de l'existante.\\
+Postcondition & Facture consultable ; catalogue d'actes inchangé\\
+\bottomrule
+\end{longtable}
+
+\subsection{Diagramme de classes}
+Modèle conceptuel d'analyse, aligné sur les entités JPA. Les classes \code{*Controller} et \code{*Service} suivent un motif unique (un service par agrégat) et ne sont pas toutes dessinées.
+
+
+\centering
+\begin{figure}[H]
+
+\includegraphics[width=0.93\linewidth,height=0.78\textheight,keepaspectratio]{02-diagramme-classes.png}
+\caption{Diagramme de classes de DentalSoft (10 entités, 5 énumérations).}
+\label{fig:classes}
+\end{figure}
+
+
+\subsubsection{Énumérations}
+\begin{longtable}{@{}L{3.4cm}L{11cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Enum} & \hdr{Valeurs}\\ \midrule \endhead
+\code{Role} & \code{ADMIN}, \code{DENTISTE}, \code{SECRETAIRE}\\
+\code{Sexe} & \code{F}, \code{M}, \code{AUTRE}, \code{NON\_RENSEIGNE}\\
+\code{StatutRdv} & \code{PLANIFIE}, \code{CONFIRME}, \code{HONORE}, \code{ABSENT}, \code{ANNULE}\\
+\code{StatutFacture} & \code{EMISE}, \code{PARTIELLEMENT\_PAYEE}, \code{PAYEE}, \code{ANNULEE}\\
+\code{ModePaiement} & \code{ESPECES}, \code{CARTE}, \code{CHEQUE}, \code{VIREMENT}\\
+\bottomrule
+\end{longtable}
+Services associés : \code{AuthService}, \code{UtilisateurService}, \code{PatientService}, \code{RendezVousService}, \code{ConsultationService}, \code{FactureService}, \code{CatalogueActeService}, \code{DashboardService}.
+
+\subsubsection{Cycles de vie : statuts du rendez-vous et de la facture}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  st/.style={draw=tealdark,fill=teallight,rounded corners=6pt,minimum width=2.3cm,minimum height=0.8cm,font=\scriptsize\bfseries,align=center},
+  stko/.style={draw=dangerred,fill=dangerbg,rounded corners=6pt,minimum width=2.3cm,minimum height=0.8cm,font=\scriptsize\bfseries,align=center},
+  stok/.style={draw=okgreen,fill=okbg,rounded corners=6pt,minimum width=2.3cm,minimum height=0.8cm,font=\scriptsize\bfseries,align=center},
+  tr/.style={-{Latex[length=2mm]},draw=inkgray,line width=0.7pt},
+  tl/.style={font=\tiny,fill=white,inner sep=1pt}]
+\node[font=\small\bfseries,text=tealdark] at (-1.2,2.3) {Rendez-vous};
+\fill[tealdark] (-5.4,0) circle (0.14);
+\node[st] (pl) at (-3.6,0) {PLANIFIE};
+\node[st] (co) at (0,0) {CONFIRME};
+\node[stok] (ho) at (3.8,1.1) {HONORE};
+\node[st,fill=warnbg,draw=warnbrown] (ab) at (3.8,-1.1) {ABSENT};
+\node[stko] (an) at (-1.8,-1.9) {ANNULE};
+\draw[tr] (-5.4,0)--(pl);
+\draw[tr] (pl)--node[tl,above]{confirmer}(co);
+\draw[tr] (co)--node[tl,above,sloped]{BF-24}(ho);
+\draw[tr] (co)--node[tl,below,sloped]{BF-24}(ab);
+\draw[tr] (pl) to[out=60,in=120] node[tl]{BF-24} (ho.north west);
+\draw[tr] (pl)--node[tl,left]{BF-23}(an);
+\draw[tr] (co)--node[tl,right]{BF-23}(an);
+\end{tikzpicture}\\[6pt]
+\begin{tikzpicture}[
+  st/.style={draw=tealdark,fill=teallight,rounded corners=6pt,minimum width=2.6cm,minimum height=0.8cm,font=\scriptsize\bfseries,align=center},
+  tr/.style={-{Latex[length=2mm]},draw=inkgray,line width=0.7pt},
+  tl/.style={font=\tiny,fill=white,inner sep=1pt}]
+\node[font=\small\bfseries,text=tealdark] at (3.5,1.5) {Facture};
+\fill[tealdark] (-2.4,0) circle (0.14);
+\node[st] (em) at (0,0) {EMISE};
+\node[st,fill=warnbg,draw=warnbrown] (pp) at (4.4,0) {PARTIELLEMENT\_PAYEE};
+\node[st,fill=okbg,draw=okgreen] (pa) at (8.8,0) {PAYEE};
+\node[st,fill=dangerbg,draw=dangerred] (an) at (4.4,-1.6) {ANNULEE};
+\draw[tr] (-2.4,0)--(em);
+\draw[tr] (em)--node[tl,above]{paiement partiel}(pp);
+\draw[tr] (pp)--node[tl,above]{solde = 0}(pa);
+\draw[tr] (em) to[out=60,in=120] node[tl]{paiement total} (pa.north west);
+\draw[tr] (em)--node[tl,sloped,below]{BF-45}(an);
+\draw[tr] (pp)--node[tl,right]{BF-45}(an);
+\end{tikzpicture}
+\caption{Diagrammes d'états des statuts de rendez-vous et de facture.}
+\end{figure}
+
+\subsubsection{Contraintes de classes}
+RG1 à RG9 (§\ref{sec:regles}) se traduisent en contraintes : \code{fin > debut} ; non-chevauchement des RDV d'un praticien (statut $\ne$ \code{ANNULE}) ; \code{Consultation} $\leftrightarrow$ \code{RendezVous} en 1--1 ; une seule facture non annulée par consultation ; $\sum$ \code{Paiement.montant} $\le$ \code{Facture.montantTotal} ; \code{LigneActe.quantite} $\ge 1$ ; unicité de \code{email}, \code{numero}, et de la \code{cin} parmi les actifs.
+
+\subsection{Diagrammes de séquence}
+Deux scénarios représentatifs, cohérents avec les tiers et le MVC.
+
+\subsubsection{Séquence A --- Planifier un rendez-vous (UC20)}
+Chemin : vue \code{rdv/formulaire} $\to$ \code{RendezVousController} $\to$ \code{RendezVousService} $\to$ repositories $\to$ MySQL.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth,height=0.78\textheight,keepaspectratio]{./03-sequence-planifier-rdv.png}
+\caption{Séquence A : planification d'un rendez-vous avec contrôle de conflit.}
+\label{fig:seqA}
+\end{figure}
+
+La règle de conflit vit dans le \textbf{service}, à l'intérieur d'une transaction, pas dans la vue.
+
+\subsubsection{Séquence B --- Émettre une facture (UC40)}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\figmax]{./04-sequence-emettre-facture.png}
+\caption{Séquence B : émission d'une facture après consultation.}
+\label{fig:seqB}
+\end{figure}
+La \textbf{copie des lignes} est volontaire : modifier un prix du catalogue n'altère pas les factures passées.
+
+\section{Base de données}
+
+\subsection{Modèle logique}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth,height=0.78\textheight,keepaspectratio]{./05-schema-bdd.png}
+\caption{Schéma relationnel (tables, clés primaires et étrangères).}
+\label{fig:bdd}
+\end{figure}
+
+\subsection{Contraintes principales}
+\begin{longtable}{@{}L{2.8cm}L{11.8cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Table} & \hdr{Contrainte}\\ \midrule \endhead
+\code{utilisateur} & PK \code{id} ; UNIQUE \code{email} ; \code{role} dans l'énumération ; \code{actif} NOT NULL\\
+\code{patient} & \code{nom}, \code{prenom} NOT NULL ; UNIQUE \code{cin\_active} (= \code{cin} si actif, sinon NULL : \BF{14} sur les actifs, \BF{15} pour l'archivage) ; index simple sur \code{cin}\\
+\code{rendez\_vous} & FK \code{patient\_id}, \code{praticien\_id}, \code{cree\_par\_id} ; CHECK \code{fin > debut}\\
+\code{consultation} & \code{rendez\_vous\_id} NOT NULL UNIQUE ; FK vers RDV, patient et praticien ; le service vérifie dans la même transaction que patient/praticien correspondent au RDV\\
+\code{acte} & UNIQUE \code{code}\\
+\code{ligne\_acte} & FK consultation ON DELETE RESTRICT ; FK acte RESTRICT ; CHECK \code{quantite >= 1} ; conservation de l'historique clinique\\
+\code{facture} & UNIQUE \code{numero} ; \code{consultation\_id} NOT NULL ; UNIQUE \code{consultation\_active\_id} (= \code{consultation\_id} si statut $\ne$ \code{ANNULEE}, sinon NULL) : applique \BF{42} en base tout en conservant plusieurs factures annulées (\BF{45})\\
+\code{ligne\_facture} & FK facture ON DELETE RESTRICT ; \textbf{pas de FK vers \code{acte}} (figeage des prix) ; aucune suppression physique d'une facture émise\\
+\code{paiement} & FK facture RESTRICT ; CHECK \code{montant > 0} ; verrouillage de la facture et contrôle du solde dans la même transaction pour éviter les dépassements concurrents\\
+\code{journal\_audit} & FK utilisateur SET NULL\\
+\bottomrule
+\end{longtable}
+\textbf{Index :} \code{patient(nom,prenom)}, \code{patient(telephone)}, \code{patient(cin)}, \code{rendez\_vous(praticien\_id,debut)}, \code{rendez\_vous(patient\_id,debut)}, \code{facture(statut)}, \code{facture(patient\_id)}. Pour l'intégrité consultation--RDV, vérifier dans le service transactionnel l'égalité du patient et du praticien des deux enregistrements ; ajouter des clés étrangères composites si le schéma et les contraintes uniques le permettent.
+
+\begin{alerte}{warn}
+\textbf{Intégrité du planning.} Un CHECK SQL ne peut pas interdire les chevauchements. La création et le déplacement d'un RDV doivent, dans une transaction, verrouiller la ligne du praticien (ou une ligne de verrou dédiée), rechercher les RDV actifs qui intersectent le créneau demandé, puis écrire le RDV. Tous les chemins d'écriture doivent prendre le même verrou avant de vérifier le conflit. Le verrouillage MySQL fonctionne aussi entre plusieurs instances applicatives utilisant la même base, à condition qu'elles respectent toutes ce protocole. Une vérification sans verrou n'est pas suffisante.
+\end{alerte}
+
+\subsection{Dictionnaire de données (extrait)}
+\begin{longtable}{@{}L{3.2cm}L{2.8cm}L{3cm}L{5.4cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Attribut} & \hdr{Table} & \hdr{Type} & \hdr{Règle}\\ \midrule \endhead
+\code{email} & utilisateur & VARCHAR(180) & Login ; unique ; format e-mail\\
+\code{mot\_de\_passe\_hash} & utilisateur & VARCHAR(100) & Hash ; jamais affiché\\
+\code{cin} & patient & VARCHAR(20) & Optionnel ; unique si présent et actif\\
+\code{dent\_fdi} & ligne\_acte & VARCHAR(2) & Ex. 16, 21 ; nullable (acte global)\\
+\code{numero} & facture & VARCHAR(20) & Ex. \code{FA-2026-000123}\\
+\code{prix\_unitaire} & ligne\_facture & DECIMAL(10,2) & Copie à l'émission\\
+\bottomrule
+\end{longtable}
+Le script complet de création du schéma figure en annexe~\ref{annexe:sql}.
+
+\section{Charte graphique}
+Cette partie fixe l'\textbf{identité visuelle} (logo, slogan) et le \textbf{thème} (couleurs, polices, composants). Chaque choix est relié à un besoin du cahier des charges. Le thème est implémenté \emph{une seule fois} dans \code{maquettes/assets/app.css}, réutilisable comme feuille de styles Thymeleaf.
+
+\subsection{Logo et slogan}
+Le logo associe un \textbf{symbole} (galet dentaire : couronne et deux racines, traversé d'un tracé ambre) et un \textbf{logotype} « DentalSoft » (graisse 700 puis 400). Il est livré en SVG vectoriel.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{./00-identite.png}
+\caption{Logo DentalSoft : version principale, déclinaisons (fond clair, fond sombre, monochrome) et test de lisibilité en petite taille.}
+\label{fig:logo}
+\end{figure}
+
+\begin{longtable}{@{}L{3.6cm}L{4.4cm}L{6.4cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Élément} & \hdr{Signification} & \hdr{Lien avec la conception}\\ \midrule \endhead
+Couronne + deux racines & Le soin bucco-dentaire & Outil métier de cabinet (périmètre)\\
+Tracé ambre dans la couronne & Parcours patient non interrompu, du RDV au règlement & Chaîne \code{RENDEZ\_VOUS} $\to$ \code{CONSULTATION} $\to$ \code{FACTURE} $\to$ \code{PAIEMENT}\\
+Dégradé teal & Sobriété clinique & ---\\
+\bottomrule
+\end{longtable}
+
+\paragraph{Déclinaisons et interdits.} Principale (fond clair) ; monochrome blanche (barre latérale, bandeau de connexion) ; monochrome noire (impression N\&B). Interdit : déformer, recolorer hors déclinaisons, poser sur fond chargé, ajouter ombre ou contour. Taille minimale : 72~px de large.
+
+\begin{encadre}[title={Slogan}]
+\centering\Large\itshape « Du rendez-vous au règlement, sans rupture. »
+\end{encadre}
+\begin{longtable}{@{}L{4cm}L{6.4cm}L{4cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Segment} & \hdr{Promesse} & \hdr{Exigences}\\ \midrule \endhead
+« du rendez-vous » & Prise de RDV fiable, sans double réservation & \BF{20}, \BF{21}, \BF{25}\\
+« au règlement » & Facture liée aux soins réalisés et à ses paiements & \BF{40}, \BF{43}, \BF{44}\\
+« sans rupture » & Dossier unique, aucune ressaisie d'identité & \BF{12}, \BF{13}, \BNF{E2}\\
+\bottomrule
+\end{longtable}
+Le slogan accompagne le logo sur l'écran de connexion uniquement ; la continuité qu'il promet est portée par des clés étrangères, pas seulement par l'interface.
+
+\subsection{Palette de couleurs}
+\newcommand{\sw}[1]{\colorbox[HTML]{#1}{\rule{0pt}{2.4ex}\hspace{1.1cm}}}
+\subsubsection{Couleurs de marque et sémantiques}
+\begin{longtable}{@{}C{1.5cm}L{3.9cm}L{2.2cm}L{2.7cm}L{4cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Aperçu} & \hdr{Rôle} & \hdr{Valeur} & \hdr{Jeton} & \hdr{Usage}\\ \midrule \endhead
+\sw{1F7C8A} & Principale claire & \code{\#1F7C8A} & \code{--primary} & Boutons, liens, focus\\
+\sw{1B6E7A} & Principale & \code{\#1B6E7A} & (dégradé) & Corps du symbole\\
+\sw{12515B} & Principale foncée & \code{\#12515B} & \code{--primary-dark} & Barre latérale, survols\\
+\sw{E4F0F2} & Principale teintée & \code{\#E4F0F2} & \code{--primary-light} & Fonds de rappel\\
+\sw{F2F9FA} & Très pâle & \code{\#F2F9FA} & \code{--primary-tint} & Survol de ligne\\
+\sw{F2A65A} & Accent (ambre) & \code{\#F2A65A} & \code{--accent} & Points d'attention : impayés, absences\\
+\sw{15803D} & Succès & \code{\#15803D} / \code{\#DCFCE7} & \code{--ok} & Confirmé, honoré, payé\\
+\sw{B45309} & Attention & \code{\#B45309} / \code{\#FEF3C7} & \code{--warn} & Absent, solde partiel\\
+\sw{B91C1C} & Erreur & \code{\#B91C1C} / \code{\#FEE2E2} & \code{--danger} & Refus système, annulation\\
+\sw{1D4ED8} & Information & \code{\#1D4ED8} / \code{\#DBEAFE} & \code{--info} & Rappel de règle\\
+\bottomrule
+\end{longtable}
+\subsubsection{Neutres}
+\begin{longtable}{@{}C{1.5cm}L{5cm}L{2.5cm}L{4cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Aperçu} & \hdr{Rôle} & \hdr{Valeur} & \hdr{Jeton}\\ \midrule \endhead
+\sw{0F172A} & Texte principal & \code{\#0F172A} & \code{--ink}\\
+\sw{475569} & Texte secondaire & \code{\#475569} & \code{--ink-2}\\
+\sw{64748B} & Texte tertiaire / aides & \code{\#64748B} & \code{--ink-3}\\
+\sw{E2E8F0} & Filets & \code{\#E2E8F0} & \code{--line}\\
+\sw{F6F8FA} & Fond d'écran & \code{\#F6F8FA} & \code{--bg}\\
+\bottomrule
+\end{longtable}
+
+\subsubsection{Statuts de rendez-vous}
+Une couleur unique par statut, identique sur planning, liste du jour, dossier patient et facture : \colorbox{linegray}{\strut\ PLANIFIÉ\ } gris ardoise ; \colorbox{infobg}{\color{infoblue}\strut\ CONFIRMÉ\ } bleu ; \colorbox{okbg}{\color{okgreen}\strut\ HONORÉ\ } vert ; \colorbox{warnbg}{\color{warnbrown}\strut\ ABSENT\ } ambre ; \colorbox{dangerbg}{\color{dangerred}\strut\ \sout{ANNULÉ}\ } rouge, texte barré.
+
+\paragraph{Règles d'usage.}
+\begin{enumerate}
+ \item Aucune information n'est portée par la couleur seule : chaque état a un libellé (impression N\&B, daltonisme).
+ \item L'ambre signale un manque à gagner (impayé, absence), jamais une action : une action primaire est toujours teal.
+ \item Le rouge est réservé au refus système et à la destruction ; pas d'aplat rouge, l'action destructive est un bouton à contour rouge.
+\end{enumerate}
+
+\subsection{Typographie}
+\begin{longtable}{@{}L{4.4cm}L{3.8cm}L{6.2cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Fonte} & \hdr{Rôle} & \hdr{Justification}\\ \midrule \endhead
+\textbf{Inter} (repli Segoe UI, system-ui, Arial) & Toute l'interface & Conçue pour les interfaces, aucune dépendance de téléchargement sur le poste\\
+\textbf{Cascadia Mono / Consolas} & Numéros de facture, montants, heures, codes FDI & Chiffres tabulaires : colonnes de montants alignées\\
+\bottomrule
+\end{longtable}
+\begin{longtable}{@{}L{3.6cm}L{4.6cm}L{6.2cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Niveau} & \hdr{Taille / graisse} & \hdr{Exemple}\\ \midrule \endhead
+Titre d'écran & 20 px / 650 & « Tableau de bord »\\
+Titre de carte & 16 px / 650 & « Rendez-vous du jour »\\
+Corps, tableaux & 14 px / interligne 1,5 & « Carie profonde dent 26 (FDI) »\\
+Libellé de champ & 12,5 px / 600 / gris & « Motif de consultation * »\\
+En-tête de colonne & 11 px / majuscules / +0,07 em & « PATIENT », « MONTANT »\\
+\bottomrule
+\end{longtable}
+Règles : astérisque rouge \emph{à côté du libellé} (\BNF{E4}) ; erreur affichée sous le champ fautif, en rouge gras (\BNF{E3}) ; toute valeur numérique alignée en monospace à chiffres tabulaires.
+
+\subsection{Composants}
+\begin{longtable}{@{}L{3.4cm}L{7.4cm}L{3.6cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Composant} & \hdr{Règle} & \hdr{Rattachement}\\ \midrule \endhead
+Bouton primaire & Aplat teal, texte blanc, \textbf{un seul par écran} & Guider vers l'action dominante\\
+Bouton secondaire & Fond blanc, filet gris & Retour, annulation\\
+Bouton destructif & Contour rouge, jamais en aplat & \BF{45}\\
+Champ de saisie & Fond blanc, filet gris, rayon 8 px, focus double contour teal & Repérage du champ actif\\
+Champ en erreur & Filet rouge + message dessous & \BNF{E3}\\
+Badge de statut & Pastille arrondie + point + libellé & \BF{26}\\
+Tableau & En-tête gris majuscules, filets fins, survol teal pâle & Listes longues\\
+Alerte & Bandeau plein, pictogramme, accroche en gras (4 variantes : ok, danger, warn, info) & \BNF{E3}, \BF{21}, \BF{51}\\
+État vide & Pictogramme + phrase + bouton d'action & Éviter la page blanche\\
+Onglets & Filet teal 2 px sous l'onglet actif & \BF{13}\\
+\bottomrule
+\end{longtable}
+
+\subsection{Jetons de conception}
+\begin{longtable}{@{}L{5cm}L{9.4cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Jeton} & \hdr{Valeur}\\ \midrule \endhead
+Rayons & champs 8 px ; cartes 12 px ; pastilles 999 px\\
+Pas d'espacement & 4 px (puis 8, 12, 16, 20, 24, 40)\\
+Ombre des cartes & \code{0 1px 2px} + \code{0 1px 3px}, opacité 6--8\,\%\\
+Barre latérale / supérieure & 232 px fixe / 56 px fixe\\
+Pagination & 20 éléments par page (\BNF{P3})\\
+Marge du contenu & 24 px, colonnes fluides\\
+\bottomrule
+\end{longtable}
+
+\begin{figure}[H]
+\centering
+%\includegraphics[height=0.8\textheight,keepaspectratio]{figures/maquettes/09-charte.png}
+\caption{Charte graphique complète : palette, typographie, composants et jetons.}
+\label{fig:charte}
+\end{figure}
+
+\section{Maquettes des écrans}\label{sec:maquettes}
+\subsection{Méthode et jeu de démonstration}
+Les maquettes sont des pages \textbf{HTML + CSS réelles}, rendues en image par un navigateur sans fenêtre (échelle 2, soit 2880 px pour un écran de 1440 px) et appliquant exactement \code{app.css}. Ce qu'elles montrent est donc réalisable tel quel en Thymeleaf. Elles restent \emph{statiques} : aucun envoi de formulaire n'est simulé et les états (erreur, impayé, vide) sont figés pour illustration.
+
+Un jeu de données unique traverse les huit écrans pour suivre le même patient :
+\begin{longtable}{@{}L{4.2cm}L{10.2cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Donnée} & \hdr{Valeur}\\ \midrule \endhead
+Praticiens & Dr Nguyen (chirurgie-dentiste), Dr Rossi (implantologie)\\
+Utilisateur connecté & Marie Lambert --- Secrétaire\\
+Patient de référence & Sophie Marchand, dossier n° 1042, CIN 84 221 907\\
+Allergies / antécédents & Pénicilline, latex ; hypertension traitée, tabagisme arrêté\\
+Consultation du 30/10/2026 & Dr Nguyen --- carie profonde dent 26 (FDI)\\
+Actes & Détartrage 60,00 + composite 85,00 + anesthésie 25,00 \euro{}\\
+Facture & FA-2026-000125 --- total 170,00, encaissé 100,00, solde 70,00 \euro{}\\
+\bottomrule
+\end{longtable}
+
+\clearpage
+\subsection{Écran 1 --- Connexion}
+Écran coupé en deux : volet de marque (logo, slogan, rôles admis) et formulaire. Aucune navigation, l'utilisateur n'est pas encore authentifié.
+\emph{Exigences couvertes :} UC01 ; \BF{01}, \BF{05}, \BNF{S5}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\figmax]{./01-connexion.png}
+\caption{Maquette : Connexion.}
+\label{fig:m-connexion}
+\end{figure}
+
+\begin{longtable}{@{}L{3.6cm}L{8.2cm}L{2.6cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Zone} & \hdr{Contenu} & \hdr{Exigence}\\ \midrule \endhead
+E-mail, mot de passe & Champs obligatoires, aide « 8 caractères minimum » & \BF{01}\\
+Rester connecté / oublié & Case à cocher et lien & \BF{02}\\
+Mentions de bas de page & Compte désactivé refusé ; 5 échecs consécutifs journalisés & \BF{05}, \BNF{S5}\\
+Volet gauche & « Usage intranet --- réseau local du cabinet » & \BNF{S4}\\
+\bottomrule
+\end{longtable}
+
+\clearpage
+\subsection{Écran 2 --- Tableau de bord}
+Écran d'arrivée : « que dois-je traiter aujourd'hui ? ». L'alerte d'impayés est volontairement la première chose visible.
+\emph{Exigences couvertes :} UC50 ; \BF{50}, \BF{51}, \BF{52}, \BF{30}.
+
+\begin{figure}[H]
+\centering
+%\includegraphics[width=\figmax]{figures/maquettes/02-tableau-de-bord.png}
+\caption{Maquette : Tableau de bord.}
+\label{fig:m-dashboard}
+\end{figure}
+
+\begin{longtable}{@{}L{3.6cm}L{8.2cm}L{2.6cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Zone} & \hdr{Contenu} & \hdr{Exigence}\\ \midrule \endhead
+Bandeau d'alerte ambre & 3 factures avec solde dû, 1\,240,00 \euro{} & \BF{51}\\
+4 indicateurs & RDV du jour, en attente de saisie, impayés, patients du mois & \BF{50}, \BF{30}, \BF{52}\\
+RDV du jour & Heure, patient, praticien, motif, statut ; bouton « Consultation » & \BF{50}, \BF{30}\\
+Factures à régulariser & 3 lignes avec montant du solde & \BF{51}\\
+Patients récents & 3 dernières créations, état actif / archivé & \BF{52}, \BF{15}\\
+\bottomrule
+\end{longtable}
+
+\clearpage
+\subsection{Écran 3 --- Liste des patients}
+Recherche explicite (bouton « Rechercher »), filtres d'état et pagination. La fiche archivée reste visible, estompée.
+\emph{Exigences couvertes :} UC11 ; \BF{12}--\BF{15}, \BNF{P2}, \BNF{P3}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\figmax]{./03-patients.png}
+\caption{Maquette : Liste des patients.}
+\label{fig:m-patients}
+\end{figure}
+
+\begin{longtable}{@{}L{3.6cm}L{8.2cm}L{2.6cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Zone} & \hdr{Contenu} & \hdr{Exigence}\\ \midrule \endhead
+Champ de recherche & Nom, prénom, téléphone ou CIN, insensible à la casse & \BF{12}\\
+Filtres d'état & Tous / Actifs / Archivés & \BF{15}\\
+Colonnes & Patient, naissance, téléphone, CIN, dernier RDV, état & \BF{12}, \BF{13}\\
+Pagination & Page 1 sur 52, 20 fiches par page & \BNF{P3}\\
+Alerte bleue & Archiver ne supprime jamais & \BF{15}, \BF{03}\\
+\bottomrule
+\end{longtable}
+
+\clearpage
+\subsection{Écran 4 --- Dossier patient}
+L'alerte d'allergies est rouge et placée au-dessus des onglets : toujours visible, quelle que soit la vue.
+\emph{Exigences couvertes :} UC12 ; \BF{13}, \BF{34}, \BNF{S4}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\figmax]{./04-patient-fiche.png}
+\caption{Maquette : Dossier patient.}
+\label{fig:m-fiche}
+\end{figure}
+
+\begin{longtable}{@{}L{3.6cm}L{8.2cm}L{2.6cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Zone} & \hdr{Contenu} & \hdr{Exigence}\\ \midrule \endhead
+En-tête & Nom, état, n° de dossier, âge, CIN, date d'ouverture & \BF{13}\\
+Actions & Modifier / Archiver / Nouveau rendez-vous & \BF{11}, \BF{15}, \BF{20}\\
+Onglets & Dossier, RDV, consultations, factures, paiements & \BF{13}\\
+Historique clinique & Frise chronologique avec statut de facturation & \BF{34}\\
+Prochains RDV & Dont un RDV annulé et son motif & \BF{23}, \BF{26}\\
+\bottomrule
+\end{longtable}
+
+\clearpage
+\subsection{Écran 5 --- Planning hebdomadaire}
+Grille lundi--vendredi, créneaux de 30 min, couleur par statut. Le RDV annulé du mardi 09:00 libère le créneau.
+\emph{Exigences couvertes :} UC24 ; \BF{25}, \BF{26}, \BF{21}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\figmax]{./05-planning.png}
+\caption{Maquette : Planning hebdomadaire.}
+\label{fig:m-planning}
+\end{figure}
+
+\begin{longtable}{@{}L{3.6cm}L{8.2cm}L{2.6cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Zone} & \hdr{Contenu} & \hdr{Exigence}\\ \midrule \endhead
+Navigation de période & Semaine / jour, précédent / suivant & \BF{25}\\
+Filtres praticien et statut & Tous / Dr Nguyen / Dr Rossi ; 5 statuts & \BF{25}, \BF{26}\\
+Grille & 08:00--17:00, pause de midi grisée & \BF{25}\\
+Alerte bleue & Règle de conflit rappelée & \BF{21}\\
+\bottomrule
+\end{longtable}
+
+\clearpage
+\subsection{Écran 6 --- Nouveau rendez-vous (refus de conflit)}
+Maquette en cas d'\emph{échec} : chevauchement détecté, saisie conservée, occupation du praticien affichée à côté.
+\emph{Exigences couvertes :} UC20 ; \BF{20}, \BF{21}, \BNF{E3}, \BNF{E4}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\figmax]{./06-rdv-nouveau.png}
+\caption{Maquette : Nouveau rendez-vous (refus de conflit).}
+\label{fig:m-rdv}
+\end{figure}
+
+\begin{longtable}{@{}L{3.6cm}L{8.2cm}L{2.6cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Zone} & \hdr{Contenu} & \hdr{Exigence}\\ \midrule \endhead
+Alerte rouge & Nomme l'obstacle et son auteur (10:00--10:45, K. Haddad) & \BNF{E3}\\
+Patient & Pré-rempli ; lien « Créer la fiche d'abord » & \BF{12}, \BF{10}\\
+Début / Fin & Champs en erreur + message sous le champ & \BF{21}\\
+Durée & Calculée, non modifiable & \BF{20}\\
+Cartes latérales & Créneau demandé ; occupation du praticien & \BF{21}\\
+\bottomrule
+\end{longtable}
+
+\clearpage
+\subsection{Écran 7 --- Consultation}
+L'odontogramme suit la convention FDI : le patient fait face à l'observateur, sa droite est à gauche de l'écran (arcade basse : 48 à 41 puis 31 à 38). La dent n'est qu'une valeur \code{VARCHAR(2)} par ligne d'acte.
+\emph{Exigences couvertes :} UC30, UC31 ; \BF{30}--\BF{33}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\figmax]{./07-consultation.png}
+\caption{Maquette : Consultation.}
+\label{fig:m-consultation}
+\end{figure}
+
+\begin{longtable}{@{}L{3.6cm}L{8.2cm}L{2.6cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Zone} & \hdr{Contenu} & \hdr{Exigence}\\ \midrule \endhead
+Alerte d'allergies & Rappel avant toute saisie clinique & \BF{30}\\
+Compte-rendu & Motif, diagnostic, observations, prescription & \BF{31}\\
+Odontogramme & 32 dents FDI, 16 et 26 sélectionnées & \BF{32}\\
+Lignes d'actes & Acte, dent, quantité, prix, montant & \BF{32}\\
+Total & 170,00 \euro{}, recalculé à chaque ligne & \BF{33}\\
+Action principale & « Émettre la facture » & \BF{40}\\
+\bottomrule
+\end{longtable}
+
+\clearpage
+\subsection{Écran 8 --- Facture}
+Le total (170,00 \euro{}) est identique à celui de la consultation : matérialisation du figeage des lignes. Une facture erronée s'\emph{annule} sans être supprimée.
+\emph{Exigences couvertes :} UC40, UC41 ; \BF{40}--\BF{46}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\figmax]{./08-facture.png}
+\caption{Maquette : Facture.}
+\label{fig:m-facture}
+\end{figure}
+
+\begin{longtable}{@{}L{3.6cm}L{8.2cm}L{2.6cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Zone} & \hdr{Contenu} & \hdr{Exigence}\\ \midrule \endhead
+En-tête & Logo, cabinet, numéro, date, échéance, statut & \BF{41}\\
+Lignes & Désignation, dent, quantité, prix figé & \BF{40}\\
+Totaux & Total 170,00 / encaissé 100,00 / solde 70,00 \euro{} & \BF{44}\\
+Paiements & Date, mode, référence, montant ; $\sum \le$ total & \BF{43}\\
+Actions & Paiement (primaire), Imprimer / PDF, Annuler & \BF{43}, \BF{46}, \BF{45}\\
+Alertes & Solde attendu ; une seule facture non annulée & \BF{44}, \BF{42}\\
+\bottomrule
+\end{longtable}
+
+\subsection{Écrans non maquettés en V1}
+Gestion des utilisateurs (UC02), catalogue d'actes (UC03, \BF{35}) et journal d'audit (\BNF{S5}) : tables CRUD classiques, le thème s'y applique sans décision nouvelle. Les huit écrans couvrent l'intégralité des parcours métier et les cas d'échec problématiques.
+
+\subsection{Navigation}
+\subsubsection{Coquille commune}
+\begin{longtable}{@{}L{3cm}L{2.4cm}L{5.4cm}L{3.6cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Zone} & \hdr{Taille} & \hdr{Contenu} & \hdr{Invariant}\\ \midrule \endhead
+Barre latérale & 232 px fixe & Logo, navigation groupée, utilisateur et rôle & Élément courant surligné\\
+Barre supérieure & 56 px fixe & Fil d'Ariane, \textbf{recherche patient permanente}, badge de rôle & Recherche accessible partout (\BNF{E2})\\
+Contenu & Fluide, marge 24 px & Titre + aide, puis cartes & Un seul bouton primaire\\
+\bottomrule
+\end{longtable}
+
+\subsubsection{Plan du site}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+ pg/.style={draw=tealdark,fill=teallight,rounded corners=3pt,font=\scriptsize,align=center,minimum width=3.2cm,minimum height=0.95cm},
+ pgx/.style={draw=amber!80!black,fill=warnbg,rounded corners=3pt,font=\scriptsize,align=center,minimum width=3.2cm,minimum height=0.95cm},
+ ar/.style={-{Latex[length=2mm]},draw=inkgray,line width=0.7pt},
+ al/.style={font=\tiny,fill=white,inner sep=1pt}]
+\node[pg] (login) at (0,0) {\code{/login}\\Connexion (UC01)};
+\node[pg] (home) at (4.2,0) {\code{/}\\Tableau de bord (UC50)};
+\node[pg] (pat) at (0,-2) {\code{/patients}\\Liste (UC11)};
+\node[pg] (fic) at (0,-4) {\code{/patients/\{id\}}\\Dossier (UC12)};
+\node[pgx] (new) at (-4.2,-2) {\code{/patients/nouveau}\\Créer (UC10)};
+\node[pg] (plan) at (4.2,-2) {\code{/planning}\\Planning (UC24)};
+\node[pg] (rdvn) at (4.2,-4) {\code{/rendez-vous/nouveau}\\Nouveau RDV (UC20)};
+\node[pg] (rdve) at (8.4,-2) {\code{/rendez-vous/\{id\}}\\Modifier / annuler\\(UC21, UC22)};
+\node[pg] (cons) at (8.4,-4) {\code{/consultations/\{id\}}\\Consultation (UC30)};
+\node[pg] (fac) at (8.4,-6) {\code{/factures/\{id\}}\\Facture (UC40)};
+\node[pg] (pay) at (4.2,-6) {\code{.../paiements}\\Paiement (UC41)};
+\node[pgx] (adm) at (8.4,0) {\code{/admin}\\Utilisateurs, catalogue\\(UC02, UC03)};
+\draw[ar] (login)--(home);
+\draw[ar] (home)--(pat);
+\draw[ar] (home)--(plan);
+\draw[ar] (pat)--(fic);
+\draw[ar,dashed] (pat)--node[al,below]{fiche absente}(new);
+\draw[ar] (fic)--(rdvn);
+\draw[ar] (plan)--(rdvn);
+\draw[ar] (plan)--(rdve);
+\draw[ar] (rdve)--node[al,right]{RDV honoré}(cons);
+\draw[ar] (cons)--node[al,right]{émettre}(fac);
+\draw[ar] (fac)--(pay);
+\draw[ar,dashed] (home)--node[al,above]{Admin}(adm);
+\draw[ar] (fic.south) |- ([yshift=-3mm]fac.south west) -- (fac.south west);
+\end{tikzpicture}
+\caption{Plan du site de DentalSoft (pages en jaune : écrans non maquettés).}
+\end{figure}
+
+\begingroup\scriptsize
+\begin{longtable}{@{}L{4.2cm}L{2.9cm}L{6.3cm}L{1.4cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Route} & \hdr{Vue Thymeleaf} & \hdr{Contrôleur} & \hdr{Rôles}\\ \midrule \endhead
+\code{GET /login} & \code{login} & Spring Security & Tous\\
+\code{GET /} & \code{dashboard} & \code{web.admin.TableauDeBordController} & Tous\\
+\code{GET /patients}, \code{/patients/\{id\}} & \code{patients/*} & \code{web.patient.PatientController} & S, D, A\\
+\code{GET /planning} & \code{rdv/planning} & \code{web.rdv.RendezVousController} & S, D, A\\
+\code{GET, POST /rendez-vous/nouveau} & \code{rdv/formulaire} & \code{web.rdv.RendezVousController} & S, D, A\\
+\code{GET /consultations/\{id\}} & \code{consultation/saisie} & \code{web.consultation.ConsultationController} & D, A\\
+\code{GET, POST /factures/\{id\}} & \code{facture/detail} & \code{web.facture.FactureController} & S, A (D seulement sur sa consultation)\\
+\code{GET /admin/**} & \code{admin/*} & \code{web.admin.*} & A\\
+\bottomrule
+\end{longtable}\endgroup
+\emph{S = Secrétaire, D = Dentiste, A = Admin.} Le masquage de menu n'est pas une autorisation : un secrétaire qui saisit l'URL d'une consultation doit être \emph{refusé} côté serveur (\BNF{S2}).
+
+\subsubsection{Parcours représentatif (\BNF{E2})}
+\begin{longtable}{@{}C{0.7cm}L{4.3cm}L{4.6cm}L{4.8cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{\#} & \hdr{Écran} & \hdr{Action} & \hdr{Transmis sans ressaisie}\\ \midrule \endhead
+1 & Tableau de bord & « + Nouveau rendez-vous » & ---\\
+2 & Patients & Recherche « mar » $\to$ ouvrir le dossier & Terme de recherche conservé\\
+3 & Dossier patient & « + Nouveau rendez-vous » & Patient pré-rempli\\
+4 & Nouveau RDV & Créneau refusé $\to$ corrigé $\to$ enregistré & Formulaire conservé\\
+5 & Planning & RDV visible en « Planifié » & Statut initial appliqué\\
+\bottomrule
+\end{longtable}
+Parcours clinique : \emph{planning $\to$ RDV honoré $\to$ consultation $\to$ émission de facture $\to$ paiement}, chaque flèche correspondant à une contrainte du modèle (\code{consultation.rendez\_vous\_id} UNIQUE, \code{facture.consultation\_active\_id} UNIQUE).
+
+\subsubsection{Règles de cohérence et boutons primaires}
+\begin{longtable}{@{}L{4.2cm}L{3cm}L{7.2cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Écran} & \hdr{Bouton primaire} & \hdr{Justification}\\ \midrule \endhead
+Connexion & Se connecter & Action unique\\
+Tableau de bord, dossier, planning & + Nouveau rendez-vous & Action la plus fréquente du secrétariat\\
+Patients & Rechercher & La recherche précède la création (\BNF{E2})\\
+Nouveau rendez-vous & Enregistrer en « Planifié » & Validation du formulaire\\
+Consultation & Émettre la facture & Étape suivante du parcours (\BF{40})\\
+Facture & + Enregistrer un paiement & Action dominante\\
+\bottomrule
+\end{longtable}
+Autres invariants : un seul \code{app.css} ; badges de statut identiques partout ; pagination de 20 ; montants en monospace ; fil d'Ariane sur les écrans de niveau 2 et 3 ; alerte en haut d'écran pour tout refus ; dates JJ/MM/AAAA et heures 24~h \emph{imposées par l'application} (un champ \code{type="date"} suit la locale du navigateur et pourrait afficher 11/04 pour le 4 novembre).
+
+\subsubsection{Accessibilité et compatibilité}
+\begin{longtable}{@{}L{3cm}L{11.4cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Point} & \hdr{Décision}\\ \midrule \endhead
+Contraste & Texte principal \code{\#0F172A} sur blanc, très supérieur à 4,5:1 ; gris tertiaire réservé aux aides\\
+Couleur & Aucun état porté par la seule couleur\\
+Clavier & Focus visible (double contour teal)\\
+Cibles & Boutons 38 px (32 px en ligne), champs 37 px\\
+Navigateurs & Chrome, Edge, Firefox récents (12 mois)\\
+Résolution & 1440$\times$900 et plus ; responsive hors V1 (\BNF{E5})\\
+\bottomrule
+\end{longtable}
+
+\section{Plan de travail}\label{sec:plan}
+Ce plan organise la réalisation de la V1 par un groupe de \textbf{4 à 6 étudiants}. Les \textbf{dates calendaires} ne sont pas encore arrêtées (dépendent du calendrier de l'établissement) : le plan est exprimé en \textbf{semaines relatives} (semaine 1, semaine 2, \dots) à ancrer sur la date de début réelle. Les charges sont des \emph{estimations prévisionnelles}, à recalibrer à l'issue du premier sprint.
+
+\subsection{Organisation de l'équipe}
+Rôles proposés (un étudiant peut en cumuler deux ; les noms sont à compléter) :
+\begin{longtable}{@{}L{3.4cm}L{6.4cm}L{4.6cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Rôle} & \hdr{Responsabilités} & \hdr{Membre}\\ \midrule \endhead
+Chef de projet / Scrum Master & Planning, animation des cérémonies, suivi des risques, lien avec l'encadrant & [À compléter]\\
+Product Owner & Priorisation du backlog (MoSCoW), validation des incréments, cohérence avec le cahier des charges & [À compléter]\\
+Développeur back-end (1) & Domaine, JPA, services, règles métier (RDV, facture) & [À compléter]\\
+Développeur back-end (2) & Sécurité, utilisateurs, consultation, catalogue & [À compléter]\\
+Développeur front / UI & Vues Thymeleaf, \code{app.css}, fidélité aux maquettes & [À compléter]\\
+Qualité / base de données & Schéma MySQL, jeu de démo, tests, recette, documentation & [À compléter]\\
+\bottomrule
+\end{longtable}
+Avec 4 étudiants, les rôles Scrum Master/PO et front/qualité sont fusionnés.
+
+\subsubsection{Matrice RACI}
+\emph{R = réalise, A = approuve, C = consulté, I = informé.}
+\begin{longtable}{@{}L{5.6cm}C{1.5cm}C{1.5cm}C{1.5cm}C{1.5cm}C{1.5cm}C{1.5cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Activité} & \hdr{CP} & \hdr{PO} & \hdr{BE1} & \hdr{BE2} & \hdr{UI} & \hdr{QA}\\ \midrule \endhead
+Backlog et priorités & C & A/R & I & I & C & C\\
+Modèle de données et schéma SQL & A & C & R & C & I & R\\
+Services métier (RDV, facture) & A & C & R & R & I & C\\
+Sécurité et rôles & A & C & C & R & I & C\\
+Vues et charte graphique & C & A & I & I & R & C\\
+Tests et recette & A & C & C & C & C & R\\
+Documentation et soutenance & A/R & C & C & C & C & R\\
+\bottomrule
+\end{longtable}
+
+\subsection{Méthode : Scrum, sprints de deux semaines}
+\begin{itemize}
+ \item \textbf{Sprint} de 2 semaines ; planification (1~h), mêlée quotidienne de 15~min (ou asynchrone), revue et rétrospective en fin de sprint.
+ \item \textbf{Backlog} dérivé des besoins \BF{xx} : chaque user story référence son identifiant et sa priorité MoSCoW. Les \emph{Must} entrent avant les \emph{Should} et \emph{Could}.
+ \item \textbf{Définition de « terminé »} : fonctionnalité conforme à l'exigence, contrôle d'accès serveur vérifié, tests de service passants, relue par un pair, fusionnée sur la branche principale, présente dans la démo.
+ \item \textbf{Git} : un seul dépôt (Classroom), branches par fonctionnalité, revue de code avant fusion.
+\end{itemize}
+
+\subsection{Découpage du travail (WBS)}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+ root/.style={draw=tealdark,fill=tealdark,text=white,rounded corners=3pt,font=\small\bfseries,minimum width=3.2cm,minimum height=0.9cm},
+ lot/.style={draw=tealdark,fill=teallight,rounded corners=3pt,font=\scriptsize\bfseries,align=center,minimum width=2.15cm,minimum height=1cm},
+ tk/.style={font=\tiny,align=left,anchor=north west,text width=2.1cm},
+ ln/.style={draw=inkgray,line width=0.7pt}]
+\node[root] (r) at (0,0) {DentalSoft V1};
+\foreach \i/\t in {0/{L0\\Cadrage et\\spécification},1/{L1\\Socle technique\\et sécurité},2/{L2\\Patients},3/{L3\\Rendez-vous\\et planning},4/{L4\\Consultation\\et actes},5/{L5\\Facturation\\et paiements},6/{L6\\Tableau de bord\\et finitions},7/{L7\\Recette et\\livraison}}{
+  \node[lot] (l\i) at ({-7.55+\i*2.16},-1.6) {\t};
+  \draw[ln] (r.south) -- ++(0,-0.35) -| (l\i.north);
+}
+\node[tk] at ([xshift=-1.05cm,yshift=-0.1cm]l0.south) {Cahier des charges\\UML, maquettes\\Plan de travail};
+\node[tk] at ([xshift=-1.05cm,yshift=-0.1cm]l1.south) {Dépendances Maven\\MySQL + JPA\\Spring Security\\Gabarit + CSS\\Comptes (\BF{01}--\BF{05})};
+\node[tk] at ([xshift=-1.05cm,yshift=-0.1cm]l2.south) {CRUD patient\\Recherche, index\\CIN unique\\Archivage\\Dossier (\BF{10}--\BF{15})};
+\node[tk] at ([xshift=-1.05cm,yshift=-0.1cm]l3.south) {Création RDV\\Anti-chevauchement\\Statuts, annulation\\Planning j/semaine\\(\BF{20}--\BF{26})};
+\node[tk] at ([xshift=-1.05cm,yshift=-0.1cm]l4.south) {Consultation 1--1\\Catalogue d'actes\\Lignes, dent FDI\\Historique\\(\BF{30}--\BF{35})};
+\node[tk] at ([xshift=-1.05cm,yshift=-0.1cm]l5.south) {Facture figée\\Numérotation\\Paiements, solde\\Annulation, PDF\\(\BF{40}--\BF{46})};
+\node[tk] at ([xshift=-1.05cm,yshift=-0.1cm]l6.south) {Indicateurs\\Journal d'audit\\Performance\\Sécurité, erreurs\\(\BF{50}--\BF{52})};
+\node[tk] at ([xshift=-1.05cm,yshift=-0.1cm]l7.south) {Tests système\\Jeu de démo\\Doc. technique\\Soutenance};
+\end{tikzpicture}
+\caption{Structure de découpage du travail (lots L0 à L7).}
+\end{figure}
+
+\subsection{Backlog priorisé et affectation aux sprints}
+\begin{longtable}{@{}L{1.5cm}L{3.3cm}L{4.6cm}C{1.7cm}C{1.4cm}C{1.8cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Sprint} & \hdr{Épopée} & \hdr{Exigences} & \hdr{Priorité} & \hdr{Points} & \hdr{Charge (j/h)}\\ \midrule \endhead
+Sp1 & Socle et comptes & \BF{01}--\BF{05}, \BNF{S1}--\BNF{S3}, \BNF{F1} & Must & 21 & 14\\
+Sp2 & Patients & \BF{10}--\BF{14} ; \BF{15} & Must / Should & 21 & 14\\
+Sp3 & Rendez-vous et planning & \BF{20}--\BF{25} ; \BF{26} & Must / Should & 26 & 18\\
+Sp4 & Consultation et catalogue & \BF{30}--\BF{35} & Must & 26 & 18\\
+Sp5 & Facturation et paiements & \BF{40}--\BF{45}, \BF{47} ; \BF{46} & Must / Should & 26 & 18\\
+Sp6 & Tableau de bord, audit, finitions & \BF{50}, \BF{51}, \BF{52}, \BNF{S5}, \BNF{P1}--\BNF{P3} & Must / Should / Could & 18 & 12\\
+Sp7 & Recette, doc., soutenance & Tous & --- & 10 & 8\\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Total prévisionnel}} & \textbf{148} & \textbf{102}\\
+\bottomrule
+\end{longtable}
+\emph{Charge en jours-homme, hypothèse de 4 à 6 personnes à temps partiel ; points de complexité relatifs.} Règle de sacrifice : en cas de retard, on coupe d'abord \BF{52}, les statistiques du tableau de bord, puis \BF{46}, jamais le triplet patient--RDV--consultation.
+
+\subsection{Planning des sprints}
+\begin{longtable}{@{}L{1.4cm}L{2.2cm}L{5.4cm}L{5.4cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Sprint} & \hdr{Période} & \hdr{Objectif} & \hdr{Incrément livrable (démo)}\\ \midrule \endhead
+Sp0 & Sem. 1--2 & Cadrage, spécification, UML, charte, maquettes & Dossier de spécification validé\\
+Sp1 & Sem. 3--4 & Socle technique et authentification & Connexion par rôle, gestion des utilisateurs, gabarit commun\\
+Sp2 & Sem. 5--6 & Gestion des patients & Création, recherche, dossier, archivage\\
+Sp3 & Sem. 7--8 & Rendez-vous et planning & Planning semaine, refus de chevauchement, statuts\\
+Sp4 & Sem. 9--10 & Consultation et actes & Saisie clinique, catalogue, total recalculé\\
+Sp5 & Sem. 11--12 & Facturation et paiements & Facture figée, paiements partiels, solde\\
+Sp6 & Sem. 13--14 & Tableau de bord et finitions & Alertes impayés, audit, performance\\
+Sp7 & Sem. 15--16 & Recette et livraison & Version finale, démo, soutenance\\
+\bottomrule
+\end{longtable}
+
+
+\subsection{Diagramme de Gantt}
+\begin{figure}[H]
+\centering
+\resizebox{0.97\linewidth}{!}{%
+\begin{ganttchart}[
+  hgrid, vgrid={*{1}{draw=linegray}},
+  x unit=0.78cm, y unit title=0.6cm, y unit chart=0.62cm,
+  title/.append style={draw=tealdark,fill=tealdark,text=white,font=\scriptsize\bfseries},
+  title label font=\scriptsize\bfseries\color{white},
+  bar/.append style={fill=teal,draw=tealdark},
+  bar label font=\scriptsize, bar label node/.append style={left=3pt},
+  group/.append style={fill=amber,draw=warnbrown},
+  group label font=\scriptsize\bfseries,
+  milestone/.append style={fill=dangerred,draw=dangerred},
+  milestone label font=\scriptsize\bfseries,
+  progress label text={}
+  ]{1}{16}
+\gantttitle{Semaines relatives (1 à 16)}{16}\\
+\gantttitlelist{1,...,16}{1}\\
+\ganttgroup{L0 Cadrage et spécification}{1}{2}\\
+\ganttbar{Dossier : CDC, UML, charte, maquettes}{1}{2}\\
+\ganttgroup{L1 Socle technique et sécurité}{3}{4}\\
+\ganttbar{Maven, JPA, MySQL, Security}{3}{4}\\
+\ganttbar{Comptes et rôles (BF-01 à 05)}{3}{4}\\
+\ganttgroup{L2 Patients}{5}{6}\\
+\ganttbar{CRUD, recherche, archivage}{5}{6}\\
+\ganttgroup{L3 Rendez-vous et planning}{7}{8}\\
+\ganttbar{RDV et anti-chevauchement}{7}{8}\\
+\ganttbar{Planning jour / semaine}{7}{8}\\
+\ganttgroup{L4 Consultation et actes}{9}{10}\\
+\ganttbar{Consultation, catalogue, odontogramme}{9}{10}\\
+\ganttgroup{L5 Facturation et paiements}{11}{12}\\
+\ganttbar{Facture figée, paiements, solde}{11}{12}\\
+\ganttgroup{L6 Tableau de bord et finitions}{13}{14}\\
+\ganttbar{Indicateurs, audit, performance}{13}{14}\\
+\ganttgroup{L7 Recette et livraison}{15}{16}\\
+\ganttbar{Tests système, documentation}{15}{16}\\
+\ganttmilestone{Soutenance}{16}
+\end{ganttchart}}
+\caption{Diagramme de Gantt prévisionnel de la V1 (16 semaines).}
+\label{fig:gantt}
+\end{figure}
+
+\subsection{Livrables}
+\begin{longtable}{@{}L{4.4cm}L{6.6cm}L{3.4cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Livrable} & \hdr{Contenu} & \hdr{Échéance}\\ \midrule \endhead
+Dossier de spécification & Cahier des charges, architecture, UML, base de données, charte, maquettes & Sem. 2\\
+Incrément de sprint & Application exécutable (\code{mvn spring-boot:run}) + notes de version & Fin de chaque sprint\\
+Script SQL et jeu de démo & \code{schema-mysql.sql}, $\sim$1\,000 patients et 5\,000 RDV fictifs & Sem. 4 puis 14\\
+Dépôt Git & Code, historique, README d'installation & Continu\\
+Rapport de tests & Cas de test, couverture des \emph{Must}, résultats de recette & Sem. 15\\
+Documentation technique et utilisateur & Procédure de sauvegarde (\BNF{F3}), guide des rôles & Sem. 16\\
+Soutenance et démonstration & Parcours secrétaire et parcours dentiste de bout en bout & Sem. 16\\
+\bottomrule
+\end{longtable}
+
+\subsection{Stratégie de test et recette}
+\begin{longtable}{@{}L{3.4cm}L{7cm}L{4cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Niveau} & \hdr{Cible} & \hdr{Outil}\\ \midrule \endhead
+Unitaire (services) & Calculs décimaux, quantités positives, solde, règles d'état, validation des entrées & JUnit 5, Mockito\\
+Intégration & Contraintes MySQL : e-mail/CIN, unicité RDV--consultation et facture active, clés étrangères, rollback en cas d'échec & \code{@DataJpaTest} et base MySQL de test\\
+Concurrence & Deux transactions tentent de réserver le même créneau ; deux émissions de facture ou paiements simultanés ; une seule opération incompatible doit réussir & Tests d'intégration multi-transactionnels\\
+Facturation & Paiement exact, paiement partiel, refus de dépassement, montant nul/négatif refusé, annulation d'une facture payée et régularisation traçable & JUnit 5 + tests d'intégration\\
+Sécurité & Accès refusé hors rôle sur chaque route, CSRF, compte désactivé, accès inter-praticiens, absence de secrets dans les journaux & Spring Security Test\\
+Système / recette & Scénarios UC20, UC30, UC40, paiement et annulation de bout en bout ; vérification des messages d'erreur & Check-list documentée\\
+Performance & Écrans courants $<$ 2 s sur le jeu de démo (\BNF{P1}) & Mesure sur poste de développement\\
+\bottomrule
+\end{longtable}
+Chaque besoin \emph{Must} doit être couvert par au moins un cas de test cité dans le rapport (voir matrice de traçabilité en annexe).
+
+\subsection{Gestion des risques}
+\begin{longtable}{@{}C{0.9cm}L{4.4cm}C{1.4cm}C{1.4cm}L{6.3cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{ID} & \hdr{Risque} & \hdr{Prob.} & \hdr{Impact} & \hdr{Parade}\\ \midrule \endhead
+R1 & Version Java (25 vs 21) incompatible avec le poste de TP ou Spring Boot & Moyenne & Élevé & Trancher dès Sp1 ; vérifier le build sur un poste de salle\\
+R2 & Dérive de périmètre (portail patient, SMS, radio) & Élevée & Élevé & Périmètre figé (§1.5) ; toute demande passe par le PO\\
+R3 & Chevauchements de RDV en concurrence & Moyenne & Élevé & Verrouillage pessimiste commun à tous les chemins d'écriture, transaction et test d'intégration concurrent ; aucune garantie fondée uniquement sur une vérification applicative non verrouillée\\
+R4 & Retard cumulé sur les sprints & Moyenne & Moyen & Règle de sacrifice \BF{52}, \BF{46} ; revue de charge à chaque rétrospective\\
+R5 & Indisponibilité d'un membre & Moyenne & Moyen & Binômes par domaine, code relu par un pair\\
+R6 & Fuite de secrets (mot de passe JDBC) dans le dépôt & Moyenne & Élevé & Profil \code{local} non versionné, \code{.gitignore}\\
+R7 & Écart entre maquettes et vues réelles & Moyenne & Faible & \code{app.css} partagé ; revue UI par le PO à chaque sprint\\
+R8 & Données de démo irréalistes & Faible & Faible & Générateur de données unique, versionné\\
+\bottomrule
+\end{longtable}
+
+\subsection{Outils et communication}
+Git + Classroom (dépôt unique) ; Maven Wrapper ; MySQL 8 local ; IntelliJ IDEA ou Eclipse ; tableau Kanban (backlog, en cours, en revue, terminé) ; messagerie d'équipe ; point hebdomadaire avec l'encadrant ; compte rendu écrit après chaque revue de sprint.
+
+\appendix
+\section{Matrice de traçabilité}
+\begin{longtable}{@{}L{2.8cm}L{2.2cm}L{4.4cm}L{2cm}L{2.2cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Besoins} & \hdr{Cas d'usage} & \hdr{Écran (maquette)} & \hdr{Module} & \hdr{Sprint}\\ \midrule \endhead
+\BF{01}--\BF{05} & UC01, UC02 & Connexion (fig.~\ref{fig:m-connexion}) & Auth & Sp1\\
+\BF{10}--\BF{15} & UC10--UC12 & Patients, dossier (fig.~\ref{fig:m-patients}, \ref{fig:m-fiche}) & Patients & Sp2\\
+\BF{20}--\BF{26} & UC20--UC24 & Planning, nouveau RDV (fig.~\ref{fig:m-planning}, \ref{fig:m-rdv}) & RDV & Sp3\\
+\BF{30}--\BF{35} & UC03, UC30, UC31 & Consultation (fig.~\ref{fig:m-consultation}) & Consultation & Sp4\\
+\BF{40}--\BF{46} & UC40, UC41 & Facture (fig.~\ref{fig:m-facture}) & Facturation & Sp5\\
+\BF{50}--\BF{52} & UC50 & Tableau de bord (fig.~\ref{fig:m-dashboard}) & Dashboard & Sp6\\
+\BNF{S1}--\BNF{S6} & transverse & Connexion & Sécurité & Sp1, Sp6\\
+\BNF{E1}--\BNF{E5} & transverse & Tous & UI & Sp1--Sp6\\
+\BNF{P1}--\BNF{P3} & transverse & Patients, planning & Tous & Sp2, Sp6\\
+\BNF{F1}--\BNF{F4} & transverse & --- & Données & Sp1, Sp5\\
+\bottomrule
+\end{longtable}
+
+\section{Glossaire}
+\begin{longtable}{@{}L{3.4cm}L{11cm}@{}}
+\toprule\rowcolor{tealdark} \hdr{Terme} & \hdr{Définition}\\ \midrule \endhead
+FDI & Notation dentaire internationale à deux chiffres (quadrant, dent), ex. 26\\
+CIN & Carte d'identité nationale ; identifiant optionnel du patient\\
+Acte & Soin facturable du catalogue (détartrage, composite\dots)\\
+MoSCoW & Priorisation Must / Should / Could / Won't\\
+3 tiers & Découpage physique : présentation, application, données\\
+MVC & Découpage logique du tier application : modèle, vue, contrôleur\\
+DTO & Objet de transfert, distinct de l'entité JPA\\
+\bottomrule
+\end{longtable}
+
+\section{Points encore ouverts}
+\begin{itemize}
+ \item Noms des membres du groupe et dates réelles des sprints ; l'encadrant et l'établissement sont renseignés sur la page de garde.
+ \item Version corrective exacte de Spring Boot 3.5.x à figer dans \code{pom.xml} et build à vérifier sur le poste de TP.
+ \item Jeu de données de démonstration réel (aucun cabinet partenaire défini).
+ \item Mentions obligatoires de facture, traitement de la TVA le cas échéant et procédure de remboursement : à valider selon les règles marocaines applicables avant usage réel ; la maquette n'est pas une facture juridiquement validée.
+ \item Audit d'accessibilité formel (RGAA/WCAG), thème sombre, maquettes mobiles, favicon et variantes du logo.
+ \item Écrans non maquettés : utilisateurs, catalogue d'actes, journal d'audit.
+\end{itemize}
+
+\section{Script de création de la base MySQL}\label{annexe:sql}
+\lstinputlisting[style=sqlstyle,basicstyle=\ttfamily\tiny]{schema-mysql.sql}
+
+\end{document}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>DentalSoft — Patients</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-nav="pat" data-crumb="Patients">
+<div id="shell"></div>
+
+<div id="page">
+
+  <div class="page-head">
+    <div class="grow">
+      <h1>Patients</h1>
+      <p class="hint">1 043 fiches — recherche indexée par nom, téléphone ou CIN (BF-12, BNF-P2).</p>
+    </div>
+    <!-- secondaire : l'action dominante de cet écran est la recherche (voir ci-dessous) -->
+    <button class="btn btn-ghost">+ Nouveau patient</button>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <!-- BNF-E4 : champs obligatoires visibles, recherche explicite -->
+      <div class="row" style="gap:10px;align-items:flex-end">
+        <div class="grow">
+          <label class="label" for="q">Rechercher</label>
+          <input class="input" id="q" type="text" value="mar">
+          <p class="field-hint">Nom, prénom, téléphone ou CIN — insensible à la casse.</p>
+        </div>
+        <div class="field" style="width:190px;margin-bottom:0">
+          <label class="label" for="dv">Dernier rendez-vous</label>
+          <select class="select" id="dv">
+            <option>Peu importe</option>
+            <option>30 derniers jours</option>
+            <option>Sans rendez-vous</option>
+          </select>
+        </div>
+        <!-- action dominante de CET écran (BNF-E2 : la recherche précède presque toujours
+             la création) → bouton primaire unique de l'écran -->
+        <button class="btn btn-primary" style="height:37px">Rechercher</button>
+        <button class="btn btn-ghost" style="height:37px">Réinitialiser</button>
+      </div>
+
+      <div class="filters" style="margin-top:16px">
+        <span class="chip is-on">Tous (3)</span>
+        <span class="chip">Actifs (2)</span>
+        <span class="chip">Archivés (1)</span>
+        <span class="muted" style="font-size:12.5px;margin-left:6px">3 résultats pour « mar »</span>
+      </div>
+    </div>
+
+    <!-- BF-13 : la liste ouvre le dossier -->
+    <div class="card-body tight">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>Patient</th><th>Naissance</th><th>Téléphone</th><th>CIN</th>
+            <th>Dernier RDV</th><th>État</th><th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="cell-primary">Marchand, Sophie</div>
+              <div class="cell-secondary">Dossier n° 1042 · s.marchand@mail.fr</div>
+            </td>
+            <td class="num">14/03/1988</td>
+            <td class="num">06 12 44 78 09</td>
+            <td class="num">84 221 907</td>
+            <td class="num">30/10/2026</td>
+            <td><span class="badge b-plain" style="background:var(--ok-bg);color:var(--ok)">Actif</span></td>
+            <td class="right">
+              <a class="btn btn-ghost btn-sm" href="patient-fiche.html">Ouvrir le dossier</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="cell-primary">Marquant, Julien</div>
+              <div class="cell-secondary">Dossier n° 877 · sans e-mail</div>
+            </td>
+            <td class="num">02/11/1975</td>
+            <td class="num">07 88 01 56 32</td>
+            <td class="num">—</td>
+            <td class="num">12/09/2026</td>
+            <td><span class="badge b-plain" style="background:var(--ok-bg);color:var(--ok)">Actif</span></td>
+            <td class="right"><a class="btn btn-ghost btn-sm" href="patient-fiche.html">Ouvrir le dossier</a></td>
+          </tr>
+          <tr style="opacity:.72">
+            <td>
+              <div class="cell-primary">Martin, Claire</div>
+              <div class="cell-secondary">Dossier n° 604 · archivée le 03/06/2026</div>
+            </td>
+            <td class="num">27/07/1962</td>
+            <td class="num">04 91 22 76 15</td>
+            <td class="num">11 554 382</td>
+            <td class="num">28/05/2026</td>
+            <td><span class="badge b-plain" style="background:var(--slate-bg);color:var(--ink-2)">Archivé</span></td>
+            <td class="right"><a class="btn btn-ghost btn-sm" href="patient-fiche.html">Ouvrir le dossier</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- BNF-P3 : pages de 20 -->
+      <div class="pager">
+        <span class="muted" style="font-size:12.5px">Page 1 sur 52 · 20 fiches par page</span>
+        <span class="grow"></span>
+        <span class="pg">‹</span>
+        <span class="pg is-on">1</span>
+        <span class="pg">2</span>
+        <span class="pg">3</span>
+        <span class="muted">…</span>
+        <span class="pg">52</span>
+        <span class="pg">›</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BF-15 : archiver ne supprime rien -->
+  <div class="alert alert-info">
+    <span style="font-size:15px">ℹ</span>
+    <div><b>Archiver une fiche ne la supprime jamais.</b> L’historique (RDV, consultations, factures)
+      reste consultable et la CIN devient réutilisable pour un nouveau dossier actif (BF-14 / BF-15).
+      La suppression physique est interdite dès qu’un compte a produit des données (BF-03).</div>
+  </div>
+
+</div>
+
+<script src="assets/_shell.js"></script>
+</body>
+</html>

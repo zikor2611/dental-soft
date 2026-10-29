@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head('Comptes du personnel')}"></head>
+<body>
+<div class="shell">
+  <div th:replace="~{fragments/shell :: sidebar('admin')}"></div>
+  <div class="main">
+    <div th:replace="~{fragments/shell :: topbar('Administration — Comptes')}"></div>
+
+    <div class="content" style="max-width:1100px">
+
+      <div class="page-head">
+        <div class="grow">
+          <h1>Comptes du personnel</h1>
+          <p class="hint">Créer, modifier, désactiver (BF-03) — un rôle unique
+            par compte (BF-04). Aucune suppression physique : l’historique des
+            données produites est conservé.</p>
+        </div>
+        <a class="btn btn-primary" th:href="@{/admin/utilisateurs/nouveau}">+ Nouveau compte</a>
+      </div>
+
+      <div class="alert" th:if="${message != null}" th:text="${message}">Message</div>
+      <div class="alert alert-warn" th:if="${erreur != null}" th:text="${erreur}">Erreur</div>
+
+      <div class="card">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Adresse e-mail</th>
+              <th>Rôle</th>
+              <th>Spécialité</th>
+              <th>État</th>
+              <th style="text-align:right">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="u : ${utilisateurs}">
+              <td>
+                <div class="cell-primary" th:text="${u.prenom + ' ' + u.nom}">Prénom Nom</div>
+              </td>
+              <td th:text="${u.email}">email@exemple.fr</td>
+              <td th:text="${u.roleLibelle}">Rôle</td>
+              <td th:text="${u.specialite != null ? u.specialite : '—'}">—</td>
+              <td>
+                <span class="badge b-honore" th:if="${u.actif}">Actif</span>
+                <span class="badge b-annule" th:unless="${u.actif}">Désactivé</span>
+              </td>
+              <td style="text-align:right;white-space:nowrap">
+                <a class="btn btn-ghost btn-sm"
+                   th:href="@{/admin/utilisateurs/{id}(id=${u.id})}">Modifier</a>
+                <form th:action="@{/admin/utilisateurs/{id}/desactiver(id=${u.id})}"
+                      method="post" style="display:inline">
+                  <button class="btn btn-ghost btn-sm" type="submit"
+                          th:if="${u.actif}"
+                          th:title="${utilisateurCourant != null and u.id == utilisateurCourant.id}
+                                    ? 'Vous ne pouvez pas désactiver votre propre compte' : null"
+                          th:disabled="${utilisateurCourant != null and u.id == utilisateurCourant.id}">
+                    Désactiver
+                  </button>
+                </form>
+                <form th:action="@{/admin/utilisateurs/{id}/reactiver(id=${u.id})}"
+                      method="post" style="display:inline">
+                  <button class="btn btn-ghost btn-sm" type="submit"
+                          th:unless="${u.actif}">Réactiver</button>
+                </form>
+              </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(utilisateurs)}">
+              <td colspan="6" class="cell-secondary">Aucun compte enregistré.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

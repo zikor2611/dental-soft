@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head(${titrePage})}"></head>
+<body>
+<div class="shell">
+  <div th:replace="~{fragments/shell :: sidebar('admin')}"></div>
+  <div class="main">
+    <div th:replace="~{fragments/shell :: topbar(${fil})}"></div>
+
+    <div class="content" style="max-width:720px">
+
+      <div class="page-head">
+        <div class="grow">
+          <h1 th:text="${titrePage}">Titre</h1>
+          <p class="hint" th:if="${!creation and cible != null}"
+             th:text="${cible.email + ' — ' + cible.roleLibelle}">email — rôle</p>
+        </div>
+      </div>
+
+      <div class="alert alert-warn" th:if="${erreurGeneral != null}"
+           th:text="${erreurGeneral}">Erreur</div>
+
+      <div class="card">
+        <div class="card-body">
+          <form th:action="${creation} ? @{/admin/utilisateurs} : @{/admin/utilisateurs/{id}(id=${cible.id})}"
+                method="post">
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <div class="field">
+                <label class="label" for="prenom">Prénom <span class="req">*</span></label>
+                <input class="input" id="prenom" th:field="*{prenom}" type="text" maxlength="80"
+                       th:classappend="${#fields.hasErrors('prenom')} ? ' is-error'">
+                <p class="field-hint" th:if="${#fields.hasErrors('prenom')}" th:errors="*{prenom}">Erreur</p>
+              </div>
+              <div class="field">
+                <label class="label" for="nom">Nom <span class="req">*</span></label>
+                <input class="input" id="nom" th:field="*{nom}" type="text" maxlength="80"
+                       th:classappend="${#fields.hasErrors('nom')} ? ' is-error'">
+                <p class="field-hint" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}">Erreur</p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="email">Adresse e-mail <span class="req">*</span></label>
+              <input class="input" id="email" th:field="*{email}" type="email" maxlength="180"
+                     autocomplete="off"
+                     th:classappend="${#fields.hasErrors('email')} ? ' is-error'">
+              <p class="field-hint" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Erreur</p>
+              <p class="field-hint" th:unless="${#fields.hasErrors('email')}">
+                Normalisée en minuscules, unique (RG6).</p>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <div class="field">
+                <label class="label" for="telephone">Téléphone</label>
+                <input class="input" id="telephone" th:field="*{telephone}" type="text" maxlength="30">
+              </div>
+              <div class="field">
+                <label class="label" for="specialite">Spécialité <span style="font-weight:400">(dentiste)</span></label>
+                <input class="input" id="specialite" th:field="*{specialite}" type="text" maxlength="80">
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="role">Rôle <span class="req">*</span></label>
+              <select class="select" id="role" th:field="*{role}"
+                      th:classappend="${#fields.hasErrors('role')} ? ' is-error'">
+                <option th:each="r : ${roles}" th:value="${r}" th:text="${r.libelle}">Rôle</option>
+              </select>
+              <p class="field-hint" th:if="${#fields.hasErrors('role')}" th:errors="*{role}">Erreur</p>
+              <p class="field-hint" th:unless="${#fields.hasErrors('role')}">
+                Un seul rôle par compte, attribué par l’administrateur (BF-04).</p>
+            </div>
+
+            <div class="field">
+              <label class="label" for="motDePasse">
+                Mot de passe <span class="req" th:if="${creation}">*</span>
+              </label>
+              <input class="input" id="motDePasse" th:field="*{motDePasse}" type="password"
+                     autocomplete="new-password">
+              <p class="field-hint" th:if="${creation}">
+                8 caractères minimum (BF-01) — stocké sous forme de hash BCrypt (BNF-S1).</p>
+              <p class="field-hint" th:unless="${creation}">
+                Laisser vide pour conserver le mot de passe actuel ; sinon 8 caractères minimum.</p>
+            </div>
+
+            <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px">
+              <a class="btn btn-ghost" th:href="@{/admin/utilisateurs}">Annuler</a>
+              <button class="btn btn-primary" type="submit"
+                      th:text="${creation} ? 'Créer le compte' : 'Enregistrer'">Enregistrer</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

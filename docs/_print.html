@@ -1,0 +1,1559 @@
+﻿<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Dossier de specification - DentalSoft</title>
+<style>
+body{font-family:"Segoe UI",Calibri,Arial,sans-serif;font-size:10.5pt;line-height:1.45;color:#0F172A;margin:2cm}
+h1{font-size:19pt;color:#12515B;border-bottom:2px solid #1B6E7A;padding-bottom:5pt;margin:22pt 0 10pt}
+h2{font-size:14pt;color:#12515B;margin:18pt 0 8pt}
+h3{font-size:12pt;color:#1B6E7A;margin:14pt 0 6pt}
+h4{font-size:11pt;color:#475569;margin:12pt 0 5pt}
+p{margin:6pt 0}
+table{border-collapse:collapse;width:100%;margin:8pt 0;font-size:9.5pt}
+th{background:#F2F9FA;color:#12515B;text-align:left;font-weight:650}
+th,td{border:1px solid #D8E3E6;padding:5pt 7pt;vertical-align:top}
+tbody tr:nth-child(even) td{background:#FAFCFC}
+code{font-family:Consolas,"Cascadia Mono",monospace;font-size:9.5pt;background:#F1F5F7;padding:0 3pt;color:#12515B}
+pre{font-family:Consolas,"Cascadia Mono",monospace;font-size:9pt;background:#F6F8FA;border:1px solid #E2E8F0;
+    border-left:4px solid #1B6E7A;padding:9pt 11pt;white-space:pre-wrap;line-height:1.3}
+blockquote{border-left:4px solid #F2A65A;background:#FFFBF4;margin:9pt 0;padding:6pt 12pt}
+blockquote p{margin:3pt 0}
+img{max-width:100%;border:1px solid #E2E8F0;margin:6pt 0}
+hr{border:0;border-top:1px solid #D8E3E6;margin:16pt 0}
+b{color:#0F172A}
+</style></head><body><style>
+@page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+html,body { margin:0; padding:0; }
+body { font-size:10pt; line-height:1.42; }
+img { max-width:100%; display:block; margin:8pt auto; }
+h1 { break-before: page; }
+h1:first-of-type { break-before: avoid; }
+h2,h3,h4 { break-after: avoid; }
+table,tr,blockquote,pre,.kpi { break-inside: avoid; }
+thead { display: table-header-group; }
+p,li { orphans:3; widows:3; }
+.cover { text-align:center; padding-top:70mm; page-break-after: always; }
+.cover .t  { font-family:"Segoe UI",sans-serif; font-size:34pt; font-weight:700; color:#12515B; letter-spacing:-.5pt; }
+.cover .st { font-size:14pt; color:#1B6E7A; margin-top:10mm; }
+.cover .sl { font-size:12.5pt; color:#F2A65A; font-style:italic; margin-top:6mm; }
+.cover .meta { margin-top:45mm; font-size:10pt; color:#475569; }
+.cover .meta table { width:70%; margin:0 auto; font-size:10pt; }
+.foot { position:fixed; bottom:0; left:0; right:0; font-size:8pt; color:#64748B;
+        border-top:1px solid #E2E8F0; padding-top:2mm; text-align:center; }
+</style>
+<div class="cover">
+  <div class="t">DentalSoft</div>
+  <div class="st">Dossier de specification</div>
+  <div class="sl">Application de gestion de cabinet dentaire</div>
+  <div class="meta">
+    <table>
+      <tr><td>Type de livrable</td><td>Dossier de specification (chapitres 1, 2 et 3)</td></tr>
+      <tr><td>Annee</td><td>2026-2027</td></tr>
+      <tr><td>Groupe</td><td>[A completer : 4 a 6 etudiants]</td></tr>
+      <tr><td>Encadrant</td><td>[A completer]</td></tr>
+      <tr><td>Etablissement / filiere</td><td>[A completer]</td></tr>
+    </table>
+  </div>
+</div>
+<div class="foot">DentalSoft - Dossier de specification - chapitres 1, 2 et 3</div><h1>Dossier de spécification — DentalSoft</h1>
+<p><b>Application de gestion de cabinet dentaire</b></p>
+<table>
+<thead>
+<th>Élément</th><th>Valeur</th></thead>
+<tbody>
+<tr><td>Projet</td><td>DentalSoft</td></tr>
+<tr><td>Type de livrable</td><td>Dossier de spécification (Chapitres 1, 2 et 3)</td></tr>
+<tr><td>Année</td><td>2026–2027</td></tr>
+<tr><td>Groupe</td><td><i>[À compléter : 4 à 6 étudiants, noms et identifiants]</i></td></tr>
+<tr><td>Encadrant</td><td><i>[À compléter]</i></td></tr>
+<tr><td>Établissement / filière</td><td><i>[À compléter]</i></td></tr>
+</tbody></table>
+<blockquote>
+<p>Le chapitre 4 (organisation agile) sera ajouté dans une version ultérieure du dossier.</p>
+</blockquote>
+<hr>
+<h1>Chapitre 1 — Cahier des charges</h1>
+<h2>1.1 Présentation générale du projet et contexte</h2>
+<p>DentalSoft est une application web de gestion d’un <b>cabinet dentaire de taille petite à moyenne</b> (un à quelques praticiens, une secrétariat, un administrateur). Elle vise à remplacer un fonctionnement encore largement fondé sur l’agenda papier, les fiches patients dispersées et la facturation manuelle.</p>
+<p><b>Contexte d’usage.</b> Un cabinet dentaire enchaîne des activités fortement liées : accueil, prise de rendez-vous, constitution du dossier patient, réalisation des actes, prescription, facturation et suivi des paiements. Ces activités partagent les mêmes données (identité du patient, historique clinique, créneaux du praticien). Lorsqu’elles sont gérées dans des supports séparés, les incohérences apparaissent vite : double réservation, dossier incomplet au moment de l’acte, facture déconnectée des soins réellement réalisés.</p>
+<p><b>Positionnement.</b> DentalSoft n’est pas un système hospitalier (DPI hospitalier, imagerie DICOM, télétransmission généralisée). C’est un <b>outil métier de cabinet</b>, centré sur quatre piliers : patient, planning, dossier clinique, facturation simple.</p>
+<p><b>Nom du produit.</b> DentalSoft. L’identité visuelle (logo, slogan, charte) est renvoyée au chapitre 3.</p>
+<h2>1.2 Problématique et solution proposée</h2>
+<h3>Problématique</h3>
+<p>Sans outil intégré, le cabinet rencontre des difficultés récurrentes :</p>
+<ol>
+<li><b>Planning fragile.</b> Les rendez-vous notés sur papier ou dans un agenda non partagé provoquent des chevauchements, des oublis et une mauvaise visibilité de la charge du praticien.</li>
+<li><b>Dossier patient fragmenté.</b> Identité, antécédents, allergies et historique des actes ne sont pas toujours au même endroit. Le risque opérationnel (geste sans information clinique utile) et le risque administratif (recherche longue) en découlent.</li>
+<li><b>Rupture entre soin et facturation.</b> Si l’acte n’est pas tracé de façon structurée, la facture se reconstitue de mémoire. Cela favorise les oublis, les montants erronés et l’absence de suivi des impayés.</li>
+<li><b>Droits d’accès flous.</b> Secrétariat, praticien et administration n’ont pas les mêmes besoins. Un fichier partagé ou un tableur unique ne permet pas de séparer clairement les responsabilités.</li>
+<li><b>Traçabilité insuffisante.</b> En cas de litige (rendez-vous annulé, paiement contesté), l’historique est difficile à reconstituer.</li>
+</ol>
+<h3>Solution proposée</h3>
+<p>DentalSoft propose une <b>application web unique</b>, authentifiée, organisée par rôles, qui :</p>
+<ul>
+<li>centralise le <b>dossier administratif et clinique</b> du patient ;</li>
+<li>gère le <b>planning des rendez-vous</b> avec contrôle des conflits de créneaux pour un même praticien ;</li>
+<li>permet la <b>saisie des consultations et des actes</b> (catalogue tarifaire, dent concernée en notation FDI) ;</li>
+<li>produit une <b>facture</b> liée à la consultation et enregistre les <b>paiements</b> ;</li>
+<li>journalise les actions sensibles (connexion, modification de rendez-vous, émission de facture).</li>
+</ul>
+<p>La solution est conçue pour un usage <b>intranet / réseau local du cabinet</b>, accessible depuis un navigateur, sans application mobile native dans le périmètre V1.</p>
+<h2>1.3 Objectifs et périmètre du projet</h2>
+<h3>Objectifs</h3>
+<table>
+<thead>
+<th>Code</th><th>Objectif</th><th>Indicateur de réussite (V1)</th></thead>
+<tbody>
+<tr><td>O1</td><td>Fiabiliser la prise de rendez-vous</td><td>Aucun chevauchement de créneaux pour un même praticien ; statuts de RDV explicites</td></tr>
+<tr><td>O2</td><td>Disposer d’un dossier patient unique</td><td>Fiche patient consultable en moins de quelques clics ; historique des RDV et consultations visible</td></tr>
+<tr><td>O3</td><td>Relier soin et facturation</td><td>Toute facture émise référence une consultation et un patient</td></tr>
+<tr><td>O4</td><td>Contrôler les accès</td><td>Trois rôles distincts ; actions métier refusées hors rôle</td></tr>
+<tr><td>O5</td><td>Rendre le travail quotidien plus rapide</td><td>Parcours secrétaire (accueil → patient → RDV) et parcours dentiste (planning → consultation → actes) sans rupture d’outil</td></tr>
+</tbody></table>
+<h3>Périmètre fonctionnel — inclus (V1)</h3>
+<ul>
+<li>Authentification et gestion des comptes utilisateurs.</li>
+<li>Gestion des patients (création, modification, recherche, consultation du dossier).</li>
+<li>Gestion des rendez-vous (création, modification, annulation, honoré / absent).</li>
+<li>Planning journalier / hebdomadaire par praticien.</li>
+<li>Consultations : motif, diagnostic, observations, prescription textuelle.</li>
+<li>Catalogue d’actes dentaires et lignes d’actes (dent, quantité, prix).</li>
+<li>Factures et paiements (espèces, carte, chèque, virement).</li>
+<li>Tableau de bord : RDV du jour, patients récents, factures impayées (indicateurs simples).</li>
+</ul>
+<h3>Périmètre — hors V1 (explicitement exclu)</h3>
+<p>Ces éléments sont souvent demandés « pour faire riche ». Ils alourdissent le projet sans être nécessaires à un livrable académique cohérent. Ils sont <b>exclus</b> :</p>
+<ul>
+<li>Portail patient (prise de RDV en ligne par le patient).</li>
+<li>SMS / e-mail de rappel automatique (peut être une évolution).</li>
+<li>Imagerie dentaire (radio, DICOM).</li>
+<li>Télétransmission assurance / tiers payant / normes de facturation nationales complexes.</li>
+<li>Multi-cabinets, multi-sociétés, comptabilité générale.</li>
+<li>Gestion de stock de consommables.</li>
+<li>Module RH (congés, paie).</li>
+<li>Application mobile native.</li>
+<li>Intelligence artificielle (aide au diagnostic, etc.).</li>
+</ul>
+<p><b>Règle de priorité.</b> Si le temps manque, on sacrifie d’abord les statistiques avancées du tableau de bord, pas le triplet patient–RDV–consultation.</p>
+<h2>1.4 Acteurs et rôles des utilisateurs</h2>
+<p>Le <b>patient</b> est un acteur métier : il est l’objet des soins. Il <b>n’a pas de compte</b> dans la V1. Le représenter comme utilisateur connecté serait un faux besoin : cela impose inscription, mot de passe, RGPD spécifique, et n’apporte rien au scénario « cabinet ».</p>
+<table>
+<thead>
+<th>Acteur</th><th>Type</th><th>Description</th><th>Accès principal</th></thead>
+<tbody>
+<tr><td>Administrateur</td><td>Utilisateur système</td><td>Paramètre l’application, gère les comptes, le catalogue d’actes</td><td>Tout, surtout administration</td></tr>
+<tr><td>Dentiste (praticien)</td><td>Utilisateur système</td><td>Réalise les soins, tient le dossier clinique, consulte son planning</td><td>Dossier clinique, planning, actes, facturation associée</td></tr>
+<tr><td>Secrétaire</td><td>Utilisateur système</td><td>Accueille, gère les fiches patients et le planning, encaisse</td><td>Patients, RDV, factures/paiements</td></tr>
+<tr><td>Patient</td><td>Acteur métier, non connecté</td><td>Bénéficiaire des soins</td><td>Aucun accès direct V1</td></tr>
+</tbody></table>
+<h3>Matrice des droits (V1)</h3>
+<table>
+<thead>
+<th>Fonction</th><th>Admin</th><th>Dentiste</th><th>Secrétaire</th></thead>
+<tbody>
+<tr><td>Gérer les utilisateurs</td><td>Oui</td><td>Non</td><td>Non</td></tr>
+<tr><td>Gérer le catalogue d’actes</td><td>Oui</td><td>Consultation</td><td>Consultation</td></tr>
+<tr><td>CRUD patients</td><td>Oui</td><td>Oui</td><td>Oui</td></tr>
+<tr><td>Créer / modifier / annuler un RDV</td><td>Oui</td><td>Oui (son planning)</td><td>Oui</td></tr>
+<tr><td>Saisir une consultation et des actes</td><td>Oui</td><td>Oui</td><td>Non</td></tr>
+<tr><td>Émettre une facture</td><td>Oui</td><td>Oui</td><td>Oui</td></tr>
+<tr><td>Enregistrer un paiement</td><td>Oui</td><td>Consultation</td><td>Oui</td></tr>
+<tr><td>Tableau de bord</td><td>Oui</td><td>Vue praticien</td><td>Vue accueil</td></tr>
+</tbody></table>
+<p>Un dentiste ne voit en écriture clinique <b>que ses</b> consultations. Il peut consulter la fiche patient complète (antécédents, allergies) car c’est une information de sécurité des soins. L’administrateur n’est pas un « super-dentiste » : il a les droits techniques ; en pratique clinique, le dentiste reste responsable du contenu médical.</p>
+<h2>1.5 Analyse des besoins fonctionnels</h2>
+<p>Les besoins sont formulés de façon <b>testable</b>. Priorité MoSCoW.</p>
+<h3>Authentification et administration</h3>
+<table>
+<thead>
+<th>ID</th><th>Besoin</th><th>Priorité</th><th>Acteur</th></thead>
+<tbody>
+<tr><td>BF-01</td><td>S’authentifier par e-mail et mot de passe</td><td>Must</td><td>Tous</td></tr>
+<tr><td>BF-02</td><td>Se déconnecter ; session expirée après inactivité</td><td>Must</td><td>Tous</td></tr>
+<tr><td>BF-03</td><td>Créer, modifier, désactiver un utilisateur (pas de suppression physique si l’utilisateur a déjà produit des données)</td><td>Must</td><td>Admin</td></tr>
+<tr><td>BF-04</td><td>Attribuer un rôle unique parmi Admin, Dentiste, Secrétaire</td><td>Must</td><td>Admin</td></tr>
+<tr><td>BF-05</td><td>Empêcher la connexion d’un compte désactivé</td><td>Must</td><td>Système</td></tr>
+</tbody></table>
+<h3>Patients</h3>
+<table>
+<thead>
+<th>ID</th><th>Besoin</th><th>Priorité</th><th>Acteur</th></thead>
+<tbody>
+<tr><td>BF-10</td><td>Créer une fiche patient (identité, contact, CIN optionnelle, antécédents, allergies)</td><td>Must</td><td>Secrétaire, Dentiste, Admin</td></tr>
+<tr><td>BF-11</td><td>Modifier une fiche patient</td><td>Must</td><td>Secrétaire, Dentiste, Admin</td></tr>
+<tr><td>BF-12</td><td>Rechercher un patient (nom, prénom, téléphone, CIN)</td><td>Must</td><td>Secrétaire, Dentiste, Admin</td></tr>
+<tr><td>BF-13</td><td>Consulter le dossier : identité, RDV, consultations, factures</td><td>Must</td><td>Secrétaire, Dentiste, Admin</td></tr>
+<tr><td>BF-14</td><td>Interdire deux patients actifs avec la même CIN lorsque la CIN est renseignée</td><td>Must</td><td>Système</td></tr>
+<tr><td>BF-15</td><td>Archiver un patient (inactif) sans perdre l’historique</td><td>Should</td><td>Admin, Secrétaire</td></tr>
+</tbody></table>
+<h3>Rendez-vous et planning</h3>
+<table>
+<thead>
+<th>ID</th><th>Besoin</th><th>Priorité</th><th>Acteur</th></thead>
+<tbody>
+<tr><td>BF-20</td><td>Créer un RDV : patient, praticien, début, fin, motif</td><td>Must</td><td>Secrétaire, Dentiste, Admin</td></tr>
+<tr><td>BF-21</td><td>Refuser un créneau qui chevauche un autre RDV <b>non annulé</b> du même praticien</td><td>Must</td><td>Système</td></tr>
+<tr><td>BF-22</td><td>Modifier un RDV (report)</td><td>Must</td><td>Secrétaire, Dentiste, Admin</td></tr>
+<tr><td>BF-23</td><td>Annuler un RDV avec motif d’annulation</td><td>Must</td><td>Secrétaire, Dentiste, Admin</td></tr>
+<tr><td>BF-24</td><td>Marquer un RDV honoré ou absent</td><td>Must</td><td>Secrétaire, Dentiste</td></tr>
+<tr><td>BF-25</td><td>Afficher le planning d’un praticien (jour / semaine)</td><td>Must</td><td>Secrétaire, Dentiste, Admin</td></tr>
+<tr><td>BF-26</td><td>Filtrer les RDV par statut</td><td>Should</td><td>Secrétaire, Dentiste</td></tr>
+</tbody></table>
+<p><b>Statuts de rendez-vous :</b> <code>PLANIFIE</code>, <code>CONFIRME</code>, <code>HONORE</code>, <code>ABSENT</code>, <code>ANNULE</code>. Un RDV <code>ANNULE</code> ne bloque plus le créneau.</p>
+<h3>Consultation et actes</h3>
+<table>
+<thead>
+<th>ID</th><th>Besoin</th><th>Priorité</th><th>Acteur</th></thead>
+<tbody>
+<tr><td>BF-30</td><td>Ouvrir une consultation à partir d’un RDV <code>HONORE</code> (lien 1–1)</td><td>Must</td><td>Dentiste, Admin</td></tr>
+<tr><td>BF-31</td><td>Saisir motif, diagnostic, observations, prescription (texte)</td><td>Must</td><td>Dentiste</td></tr>
+<tr><td>BF-32</td><td>Ajouter des lignes d’actes : acte du catalogue, dent (FDI, optionnelle), quantité, prix</td><td>Must</td><td>Dentiste</td></tr>
+<tr><td>BF-33</td><td>Recalculer le montant prévisionnel de la consultation</td><td>Must</td><td>Système</td></tr>
+<tr><td>BF-34</td><td>Consulter l’historique clinique d’un patient, chronologique</td><td>Must</td><td>Dentiste, Admin</td></tr>
+<tr><td>BF-35</td><td>Administrer le catalogue d’actes (code, libellé, catégorie, prix, durée estimée, actif)</td><td>Must</td><td>Admin</td></tr>
+</tbody></table>
+<p>La dent est stockée en <b>notation FDI</b> (11–18, 21–28, 31–38, 41–48, et dents temporaires 51–85 si besoin). Ce n’est pas un schéma 3D. Un schéma dentaire graphique pourra apparaître en maquette (chapitre 3) mais le modèle de données reste une valeur par ligne d’acte.</p>
+<h3>Facturation et paiements</h3>
+<table>
+<thead>
+<th>ID</th><th>Besoin</th><th>Priorité</th><th>Acteur</th></thead>
+<tbody>
+<tr><td>BF-40</td><td>Générer une facture à partir d’une consultation (lignes d’actes → lignes de facture figées)</td><td>Must</td><td>Dentiste, Secrétaire, Admin</td></tr>
+<tr><td>BF-41</td><td>Attribuer un numéro de facture unique et séquentiel</td><td>Must</td><td>Système</td></tr>
+<tr><td>BF-42</td><td>Une consultation donne <b>au plus une</b> facture non annulée</td><td>Must</td><td>Système</td></tr>
+<tr><td>BF-43</td><td>Enregistrer un ou plusieurs paiements partiels</td><td>Must</td><td>Secrétaire, Admin</td></tr>
+<tr><td>BF-44</td><td>Calculer le solde : payée, partiellement payée, impayée</td><td>Must</td><td>Système</td></tr>
+<tr><td>BF-45</td><td>Annuler une facture (avoir / statut annulé) sans supprimer l’historique</td><td>Should</td><td>Admin</td></tr>
+<tr><td>BF-46</td><td>Imprimer / exporter la facture (PDF ou vue imprimable)</td><td>Should</td><td>Secrétaire, Admin</td></tr>
+</tbody></table>
+<p>Les prix sont <b>copiés</b> sur la ligne de facture au moment de l’émission. Modifier le catalogue ensuite ne réécrit pas les factures déjà émises.</p>
+<h3>Tableau de bord</h3>
+<table>
+<thead>
+<th>ID</th><th>Besoin</th><th>Priorité</th><th>Acteur</th></thead>
+<tbody>
+<tr><td>BF-50</td><td>Afficher les RDV du jour pour le praticien connecté (ou tous pour la secrétaire)</td><td>Must</td><td>Tous</td></tr>
+<tr><td>BF-51</td><td>Signaler les factures avec solde &gt; 0</td><td>Should</td><td>Secrétaire, Admin</td></tr>
+<tr><td>BF-52</td><td>Compter les patients créés récemment</td><td>Could</td><td>Admin</td></tr>
+</tbody></table>
+<h2>1.6 Besoins non fonctionnels</h2>
+<h3>Sécurité</h3>
+<table>
+<thead>
+<th>ID</th><th>Exigence</th><th>Niveau</th></thead>
+<tbody>
+<tr><td>BNF-S1</td><td>Mots de passe stockés <b>uniquement hachés</b> (algorithme adapté type BCrypt / Argon2). Jamais en clair, jamais réversible.</td><td>Must</td></tr>
+<tr><td>BNF-S2</td><td>Contrôle d’accès <b>côté serveur</b> sur chaque action (pas seulement masquage de menu).</td><td>Must</td></tr>
+<tr><td>BNF-S3</td><td>Protection CSRF sur les formulaires ; sessions HTTP sécurisées (cookie HttpOnly).</td><td>Must</td></tr>
+<tr><td>BNF-S4</td><td>Les données de santé sont des données sensibles : accès authentifié uniquement ; pas d’URL publique de dossier patient.</td><td>Must</td></tr>
+<tr><td>BNF-S5</td><td>Journal applicatif des actions sensibles (connexion échouée, création/annulation RDV, émission/annulation facture).</td><td>Should</td></tr>
+<tr><td>BNF-S6</td><td>Validation des entrées (taille, format, types) pour limiter injections et données incohérentes.</td><td>Must</td></tr>
+</tbody></table>
+<p><b>Ce que ce dossier ne promet pas.</b> Une homologation HDS, un chiffrement de disque imposé, une PKI interne. Ce serait hors réalisme d’un projet étudiant. La V1 vise des <b>fondamentaux corrects</b>, pas une certification.</p>
+<h3>Ergonomie</h3>
+<table>
+<thead>
+<th>ID</th><th>Exigence</th></thead>
+<tbody>
+<tr><td>BNF-E1</td><td>Interface en français. Libellés métier (patient, rendez-vous, acte, facture), pas du jargon technique.</td></tr>
+<tr><td>BNF-E2</td><td>Parcours secrétaire : recherche patient → fiche → nouveau RDV en enchaînement, sans ressaisie d’identité.</td></tr>
+<tr><td>BNF-E3</td><td>Messages d’erreur explicites (créneau occupé, CIN déjà utilisée, solde insuffisant).</td></tr>
+<tr><td>BNF-E4</td><td>Formulaires avec champs obligatoires visibles ; date/heure via sélecteur, pas saisie libre ambiguë.</td></tr>
+<tr><td>BNF-E5</td><td>Responsive <b>minimal</b> : usage cible = écran de bureau du secrétariat et du cabinet. Le mobile n’est pas un objectif V1.</td></tr>
+</tbody></table>
+<h3>Performance</h3>
+<table>
+<thead>
+<th>ID</th><th>Exigence</th><th>Cible</th></thead>
+<tbody>
+<tr><td>BNF-P1</td><td>Temps de réponse des écrans courants (liste patients, planning jour)</td><td>&lt; 2 s sur jeu de données de démo (~1 000 patients, ~5 000 RDV)</td></tr>
+<tr><td>BNF-P2</td><td>Recherche patient</td><td>Indexée ; pas de scan complet non paginé</td></tr>
+<tr><td>BNF-P3</td><td>Pagination des listes</td><td>Pages de 20 éléments par défaut</td></tr>
+</tbody></table>
+<p>Ces cibles sont des <b>objectifs de conception</b>. Elles devront être vérifiées sur machine de développement, pas présentées comme des mesures déjà effectuées.</p>
+<h3>Fiabilité</h3>
+<table>
+<thead>
+<th>ID</th><th>Exigence</th></thead>
+<tbody>
+<tr><td>BNF-F1</td><td>Intégrité référentielle en base (clés étrangères). Pas de RDV orphelin.</td></tr>
+<tr><td>BNF-F2</td><td>Transactions pour : création RDV + contrôle de conflit ; émission de facture + figeage des lignes.</td></tr>
+<tr><td>BNF-F3</td><td>Sauvegarde : dump MySQL documenté (procédure manuelle V1). Pas de PRA multi-site.</td></tr>
+<tr><td>BNF-F4</td><td>En cas d’erreur serveur, message utilisateur générique + log technique. Pas de stack trace dans l’UI.</td></tr>
+</tbody></table>
+<h2>1.7 Contraintes techniques et pédagogiques</h2>
+<h3>Contraintes pédagogiques</h3>
+<ul>
+<li>Livrable de <b>spécification</b> avant (ou en parallèle de) l’implémentation.</li>
+<li>Groupe de <b>4 à 6</b> étudiants : le périmètre V1 ci-dessus est calibré pour cela. Ajouter un portail patient ou l’imagerie serait une erreur de charge.</li>
+<li>Diagrammes UML aux <b>conventions standard</b> (cas d’utilisation, classes, séquences).</li>
+<li>Architecture à expliquer : <b>3 tiers</b> et <b>MVC</b>, et surtout <b>comment ils s’articulent</b> (ce n’est pas la même coupure).</li>
+<li>Organisation agile à documenter au chapitre 4 (hors du présent livrable partiel).</li>
+<li>Rédaction soignée, français correct, un seul dépôt Classroom par le groupe.</li>
+</ul>
+<h3>Contraintes techniques retenues</h3>
+<table>
+<thead>
+<th>Contrainte</th><th>Choix</th><th>Justification</th></thead>
+<tbody>
+<tr><td>Langage / runtime</td><td>Java 25</td><td>Version installée sur le poste de développement (<b>Eclipse Adoptium 25.0.3.9</b>) et version déclarée dans <code>pom.xml</code> : en l’état, le build ne compile pas autrement. L’option <b>Java 21 LTS</b>, plus prudente pour des salles de TP partagées, reste ouverte si un JDK 21 est disponible et si la baseline de Spring Boot 4.1.1 l’accepte — <b>non vérifié ici</b>. À trancher avant le début du développement et à aligner partout d’un seul coup.</td></tr>
+<tr><td>Cadre applicatif</td><td>Spring Boot</td><td>Déjà initialisé dans le dépôt <code>dental</code> (<code>com.example.dentalsoft</code>).</td></tr>
+<tr><td>Interface</td><td>Application web MVC (Thymeleaf)</td><td>Meilleur alignement pédagogique 3 tiers + MVC qu’une API + SPA. Une SPA (React/Angular) est plus lourde à justifier et à livrer pour le même périmètre.</td></tr>
+<tr><td>Persistance</td><td>Spring Data JPA + MySQL 8</td><td>SQL relationnel : patients, RDV, factures sont des données relationnelles. Un NoSQL ici serait un choix de mode, pas un besoin.</td></tr>
+<tr><td>Sécurité</td><td>Spring Security</td><td>Rôles, session, CSRF.</td></tr>
+<tr><td>Construction</td><td>Maven (wrapper déjà présent)</td><td>Standard du starter.</td></tr>
+<tr><td>Déploiement V1</td><td>Exécution locale (<code>mvn spring-boot:run</code>) + MySQL local</td><td>Docker est <b>facultatif</b> selon le sujet. Utile, pas obligatoire.</td></tr>
+</tbody></table>
+<h3>Contrainte importante sur l’existant</h3>
+<p>Le projet Maven actuel ne contient que <code>spring-boot-starter</code> (pas de web, pas de JPA, pas de sécurité). <b>Il ne met pas en œuvre ce cahier des charges.</b> Les chapitres 1–2 décrivent le système <b>cible</b>. L’implémentation exigera d’ajouter les dépendances et les packages décrits au chapitre 2.</p>
+<h3>Contraintes d’environnement cabinet</h3>
+<ul>
+<li>Postes de secrétariat et de cabinet, navigateur récent.</li>
+<li>Une base unique ; pas de mode hors-ligne.</li>
+<li>Fuseau horaire unique du cabinet ; pas de multi-timezone.</li>
+</ul>
+<hr>
+<h1>Chapitre 2 — Architecture et conception de l’application</h1>
+<h2>2.1 Architecture fonctionnelle</h2>
+<p>L’application est découpée en <b>modules métier</b>, pas en « pages ». Un module a une responsabilité, des données, et des interfaces avec les autres.</p>
+<pre>flowchart LR
+  subgraph Presentation
+    UI[Interface web Thymeleaf]
+  end
+
+  subgraph Modules
+    AUTH[Authentification et comptes]
+    PAT[Patients]
+    RDV[Rendez-vous et planning]
+    CLI[Consultations et actes]
+    FAC[Facturation et paiements]
+    DASH[Tableau de bord]
+  end
+
+  UI --&gt; AUTH
+  UI --&gt; PAT
+  UI --&gt; RDV
+  UI --&gt; CLI
+  UI --&gt; FAC
+  UI --&gt; DASH
+
+  RDV --&gt; PAT
+  CLI --&gt; RDV
+  CLI --&gt; PAT
+  FAC --&gt; CLI
+  FAC --&gt; PAT
+  DASH --&gt; RDV
+  DASH --&gt; FAC
+  DASH --&gt; PAT</pre>
+<h3>Responsabilités</h3>
+<table>
+<thead>
+<th>Module</th><th>Responsabilité</th><th>Ne fait pas</th></thead>
+<tbody>
+<tr><td>Authentification et comptes</td><td>Login, session, rôles, CRUD utilisateurs, activation</td><td>Logique clinique</td></tr>
+<tr><td>Patients</td><td>Identité, contacts, antécédents, recherche, archivage</td><td>Planning</td></tr>
+<tr><td>Rendez-vous et planning</td><td>Créneaux, statuts, conflits de calendrier</td><td>Diagnostic, actes</td></tr>
+<tr><td>Consultations et actes</td><td>Compte-rendu, catalogue, lignes d’actes, dent FDI</td><td>Encaissement</td></tr>
+<tr><td>Facturation et paiements</td><td>Numérotation, figeage des montants, soldes</td><td>Soin clinique</td></tr>
+<tr><td>Tableau de bord</td><td>Agrégats du jour / alertes impayés</td><td>Écriture métier (il lit les autres modules)</td></tr>
+</tbody></table>
+<h3>Interactions</h3>
+<ol>
+<li><b>Secrétariat :</b> Patients → Rendez-vous. Un RDV <b>exige</b> un patient et un praticien existants.</li>
+<li><b>Soin :</b> Rendez-vous (<code>HONORE</code>) → Consultation (1–1). Pas de consultation « dans le vide » en V1 : cela évite les dossiers fantômes.</li>
+<li><b>Facturation :</b> Consultation + lignes d’actes → Facture. Le module facturation <b>copie</b> les montants ; il ne recalcule pas d’après le catalogue plus tard.</li>
+<li><b>Tableau de bord :</b> lecture seule sur RDV du jour, patients récents, factures ouvertes.</li>
+</ol>
+<p>Couplage volontairement <b>en étoile autour du patient</b>, avec une séquence imposée RDV → Consultation → Facture. C’est plus strict qu’un logiciel « tout est optionnel », et c’est plus soutenable à implémenter et à tester.</p>
+<h2>2.2 Architecture technique</h2>
+<h3>2.2.1 Schéma des couches et composants (3 tiers)</h3>
+<pre>flowchart TB
+  subgraph T1["Tier 1 — Présentation"]
+    B[Navigateur]
+    V[Vues Thymeleaf]
+  end
+
+  subgraph T2["Tier 2 — Application Spring Boot"]
+    C[Controllers MVC]
+    S[Services métier]
+    R[Repositories JPA]
+    SEC[Spring Security]
+  end
+
+  subgraph T3["Tier 3 — Données"]
+    DB[(MySQL 8)]
+  end
+
+  B --&gt; V
+  B --&gt; C
+  C --&gt; V
+  C --&gt; S
+  S --&gt; R
+  C --&gt; SEC
+  S --&gt; SEC
+  R --&gt; DB</pre>
+<table>
+<thead>
+<th>Tier</th><th>Localisation</th><th>Composants</th><th>Responsabilité</th></thead>
+<tbody>
+<tr><td>1. Présentation</td><td>Navigateur</td><td>HTML/CSS, formulaires, éventuellement JS léger</td><td>Affichage, saisie, navigation</td></tr>
+<tr><td>2. Application</td><td>Serveur Spring Boot</td><td>Controllers, Services, Security, validation</td><td>Règles métier, autorisations, orchestration</td></tr>
+<tr><td>3. Données</td><td>SGBD MySQL</td><td>Tables, contraintes, index</td><td>Persistance, intégrité</td></tr>
+</tbody></table>
+<p>Les <b>trois tiers</b> répondent à la question : <i>où s’exécute le code ?</i> Client / serveur d’application / base.</p>
+<h3>2.2.2 Articulation 3 tiers / MVC</h3>
+<p>Le <b>MVC</b> répond à une autre question : <i>comment le code du serveur d’application est-il organisé ?</i></p>
+<table>
+<thead>
+<th>Pièce MVC</th><th>Dans DentalSoft</th><th>Tier</th></thead>
+<tbody>
+<tr><td><b>Model</b></td><td>Entités JPA, DTO de formulaire, objets métier renvoyés à la vue</td><td>Tier 2 (objets) + Tier 3 (tables)</td></tr>
+<tr><td><b>View</b></td><td>Templates Thymeleaf (<code>src/main/resources/templates</code>)</td><td>Produites au tier 2, rendues au tier 1</td></tr>
+<tr><td><b>Controller</b></td><td>Classes <code>@Controller</code> qui reçoivent HTTP, appellent les services, remplissent le <code>Model</code>, retournent le nom de vue</td><td>Tier 2</td></tr>
+</tbody></table>
+<p><b>Ce qu’il ne faut pas écrire dans le rapport.</b> « MVC = 3 tiers ». C’est faux.</p>
+<ul>
+<li>On peut faire du 3 tiers <b>sans</b> MVC (API REST + client JS : le serveur n’a pas de View au sens HTML).</li>
+<li>On peut faire du MVC <b>dans</b> le tier application, ce qui est le cas ici.</li>
+</ul>
+<p><b>Circulation d’une requête typique</b></p>
+<ol>
+<li>Le navigateur (tier 1) envoie <code>POST /rendez-vous</code>.</li>
+<li>Le <b>Controller</b> (MVC, tier 2) authentifie via Spring Security, valide le formulaire (DTO).</li>
+<li>Le <b>Service</b> applique la règle « pas de chevauchement » et ouvre une transaction.</li>
+<li>Le <b>Repository</b> (model persistant) écrit dans MySQL (tier 3).</li>
+<li>Le Controller renvoie une <b>View</b> Thymeleaf (confirmation ou planning).</li>
+<li>Le HTML est affiché dans le navigateur (tier 1).</li>
+</ol>
+<p>Les règles métier (conflit de créneau, unicité de facture) <b>restent dans les services</b>, pas dans les contrôleurs ni dans Thymeleaf. Un contrôleur trop intelligent casse MVC ; un script SQL trop intelligent casse le 3e tier (règles dupliquées et difficiles à tester).</p>
+<h3>2.2.3 Technologies retenues</h3>
+<table>
+<thead>
+<th>Couche</th><th>Technologie</th><th>Rôle</th></thead>
+<tbody>
+<tr><td>Langage</td><td>Java 25</td><td>Typage, écosystème Spring (voir §1.7 — version réellement installée sur le poste)</td></tr>
+<tr><td>Framework</td><td>Spring Boot</td><td>Conteneur, configuration, exécutable</td></tr>
+<tr><td>Web MVC</td><td><code>spring-boot-starter-web</code> + Thymeleaf</td><td>Controllers + vues</td></tr>
+<tr><td>Validation</td><td>Bean Validation (<code>@Valid</code>, <code>@NotNull</code>, …)</td><td>BNF validation</td></tr>
+<tr><td>Sécurité</td><td>Spring Security</td><td>BF-01 à BF-05, BNF-S*</td></tr>
+<tr><td>Persistance</td><td>Spring Data JPA / Hibernate</td><td>Mapping objet-relationnel</td></tr>
+<tr><td>SGBD</td><td>MySQL 8</td><td>Données</td></tr>
+<tr><td>Build</td><td>Maven Wrapper</td><td>Builds reproductibles</td></tr>
+<tr><td>Tests</td><td><code>spring-boot-starter-test</code></td><td>Tests de services et de contexte</td></tr>
+</tbody></table>
+<p>Dépendances <b>non</b> retenues en V1 : Spring Cloud, Kafka, Redis, Elasticsearch, React/Angular. Elles n’apportent rien au périmètre et coûtent de l’intégration.</p>
+<h3>2.2.4 Organisation des packages</h3>
+<p>Package racine existant : <code>com.example.dentalsoft</code>.</p>
+<pre>com.example.dentalsoft
+├── DentalSoftApplication.java
+├── config          → SecurityConfig, configuration JPA / MVC
+├── security        → UserDetailsService, hash mot de passe
+├── domain          → entités JPA + énumérations
+├── repository      → interfaces Spring Data
+├── service         → règles métier (une classe principale par module)
+├── web             → @Controller, form DTO, advice d’erreurs
+│   ├── patient
+│   ├── rdv
+│   ├── consultation
+│   ├── facture
+│   └── admin
+└── exception       → exceptions métier (CreneauOccupeException, etc.)</pre>
+<p>Ressources :</p>
+<pre>src/main/resources
+├── application.properties
+├── templates/      → vues Thymeleaf (layout, login, patients, rdv, …)
+└── static/         → CSS, images (charte : chapitre 3)</pre>
+<p><b>Règle.</b> <code>web</code> ne parle pas à <code>repository</code> directement. <code>service</code> ne renvoie pas de <code>ModelAndView</code>. Cette discipline est ce qui rend le discours « 3 tiers + MVC » vrai dans le code, pas seulement dans le schéma.</p>
+<h3>2.2.5 Accès à la base et circulation des données</h3>
+<ol>
+<li>Propriétés JDBC dans <code>application.properties</code> (URL, utilisateur, mot de passe <b>non commités</b> en clair dans un dépôt public ; profil <code>local</code>).</li>
+<li>Entité JPA ↔ table. Identifiants techniques <code>BIGINT</code> auto-incrémentés.</li>
+<li>Repository : <code>JpaRepository</code> + requêtes dérivées (<code>findByNomContainingIgnoreCase</code>, etc.) et requêtes de conflit de créneau.</li>
+<li>DTO de formulaire ≠ entité : le mot de passe n’est jamais renvoyé à la vue ; les prix de facture ne sont pas l’entité <code>Acte</code> live.</li>
+<li>Transactions <code>@Transactional</code> au niveau service pour RDV et facture.</li>
+</ol>
+<hr>
+<h2>2.3 Diagramme de cas d’utilisation</h2>
+<p><b>Système :</b> DentalSoft   <b>Acteurs :</b> Administrateur, Dentiste, Secrétaire</p>
+<pre>flowchart TB
+  subgraph Systeme["DentalSoft"]
+    UC01[S'authentifier]
+    UC02[Gérer les utilisateurs]
+    UC03[Gérer le catalogue d'actes]
+    UC10[Gérer les patients]
+    UC11[Rechercher un patient]
+    UC12[Consulter le dossier patient]
+    UC20[Planifier un rendez-vous]
+    UC21[Modifier ou reporter un RDV]
+    UC22[Annuler un RDV]
+    UC23[Marquer honoré ou absent]
+    UC24[Consulter le planning]
+    UC30[Saisir une consultation]
+    UC31[Ajouter des actes]
+    UC40[Émettre une facture]
+    UC41[Enregistrer un paiement]
+    UC50[Consulter le tableau de bord]
+  end
+
+  Sec[Secrétaire]
+  Den[Dentiste]
+  Adm[Administrateur]
+
+  Sec --&gt; UC01
+  Den --&gt; UC01
+  Adm --&gt; UC01
+
+  Sec --&gt; UC10
+  Sec --&gt; UC11
+  Sec --&gt; UC12
+  Sec --&gt; UC20
+  Sec --&gt; UC21
+  Sec --&gt; UC22
+  Sec --&gt; UC23
+  Sec --&gt; UC24
+  Sec --&gt; UC40
+  Sec --&gt; UC41
+  Sec --&gt; UC50
+
+  Den --&gt; UC11
+  Den --&gt; UC12
+  Den --&gt; UC20
+  Den --&gt; UC21
+  Den --&gt; UC22
+  Den --&gt; UC23
+  Den --&gt; UC24
+  Den --&gt; UC30
+  Den --&gt; UC31
+  Den --&gt; UC40
+  Den --&gt; UC50
+
+  Adm --&gt; UC02
+  Adm --&gt; UC03
+  Adm --&gt; UC10
+  Adm --&gt; UC24
+  Adm --&gt; UC50</pre>
+<h3>Relations include / extend</h3>
+<table>
+<thead>
+<th>Relation</th><th>Signification</th></thead>
+<tbody>
+<tr><td>UC20 <b>include</b> UC11</td><td>On ne crée pas un RDV sans identifier le patient</td></tr>
+<tr><td>UC30 <b>include</b> UC23</td><td>La consultation V1 part d’un RDV honoré</td></tr>
+<tr><td>UC30 <b>include</b> UC12</td><td>Le dentiste s’appuie sur le dossier (allergies, antécédents)</td></tr>
+<tr><td>UC40 <b>include</b> UC30</td><td>La facture V1 s’appuie sur les actes de la consultation</td></tr>
+<tr><td>UC21 <b>extend</b> UC20</td><td>Le report réutilise les mêmes règles de créneau</td></tr>
+<tr><td>UC41 <b>extend</b> UC40</td><td>Le paiement n’existe que si une facture existe</td></tr>
+</tbody></table>
+<h3>Fiches des cas d’utilisation principaux</h3>
+<p><b>UC20 — Planifier un rendez-vous</b></p>
+<table>
+<thead>
+<th>Rubrique</th><th>Contenu</th></thead>
+<tbody>
+<tr><td>Acteurs</td><td>Secrétaire (principal), Dentiste</td></tr>
+<tr><td>Préconditions</td><td>Utilisateur authentifié ; patient existant ; praticien actif</td></tr>
+<tr><td>Scénario nominal</td><td>1. Recherche du patient 2. Choix du praticien et du créneau 3. Saisie du motif 4. Vérification d’absence de chevauchement 5. Enregistrement en <code>PLANIFIE</code> 6. Affichage sur le planning</td></tr>
+<tr><td>Alternatives</td><td>Créneau occupé → message, proposition de garder le formulaire. Patient introuvable → création de fiche (UC10) puis retour.</td></tr>
+<tr><td>Postcondition</td><td>Un RDV persistant, visible au planning du praticien</td></tr>
+</tbody></table>
+<p><b>UC30 — Saisir une consultation</b></p>
+<table>
+<thead>
+<th>Rubrique</th><th>Contenu</th></thead>
+<tbody>
+<tr><td>Acteurs</td><td>Dentiste</td></tr>
+<tr><td>Préconditions</td><td>RDV du praticien au statut <code>HONORE</code> ; pas déjà de consultation liée</td></tr>
+<tr><td>Scénario nominal</td><td>1. Ouverture depuis le planning 2. Lecture allergies / antécédents 3. Saisie clinique 4. Ajout d’actes 5. Enregistrement</td></tr>
+<tr><td>Alternatives</td><td>RDV non honoré → refus. Consultation déjà existante → ouverture en modification.</td></tr>
+<tr><td>Postcondition</td><td>Consultation 1–1 avec le RDV ; lignes d’actes persistées</td></tr>
+</tbody></table>
+<p><b>UC40 — Émettre une facture</b></p>
+<table>
+<thead>
+<th>Rubrique</th><th>Contenu</th></thead>
+<tbody>
+<tr><td>Acteurs</td><td>Secrétaire, Dentiste</td></tr>
+<tr><td>Préconditions</td><td>Consultation avec au moins un acte ; aucune facture non annulée déjà liée</td></tr>
+<tr><td>Scénario nominal</td><td>1. Calcul du total 2. Figeage des lignes 3. Attribution du numéro 4. Statut <code>EMISE</code></td></tr>
+<tr><td>Alternatives</td><td>Consultation sans acte → refus. Facture déjà émise → affichage de l’existante.</td></tr>
+<tr><td>Postcondition</td><td>Facture consultable ; catalogue d’actes non modifié</td></tr>
+</tbody></table>
+<hr>
+<h2>2.4 Diagramme de classes UML</h2>
+<p>Le diagramme ci-dessous est le <b>modèle conceptuel d’analyse/conception</b>, aligné sur les entités JPA. Les classes <code><i>Controller</code> / <code></i>Service</code> ne sont pas toutes dessinées : elles suivent un motif unique (un service par agrégat).</p>
+<pre>classDiagram
+    class Utilisateur {
+        Long id
+        String nom
+        String prenom
+        String email
+        String motDePasseHash
+        String telephone
+        Role role
+        String specialite
+        boolean actif
+    }
+
+    class Patient {
+        Long id
+        String nom
+        String prenom
+        LocalDate dateNaissance
+        Sexe sexe
+        String cin
+        String telephone
+        String email
+        String adresse
+        String groupeSanguin
+        String allergies
+        String antecedents
+        boolean actif
+        Instant dateCreation
+    }
+
+    class RendezVous {
+        Long id
+        LocalDateTime debut
+        LocalDateTime fin
+        String motif
+        StatutRdv statut
+        String motifAnnulation
+    }
+
+    class Consultation {
+        Long id
+        LocalDateTime date
+        String motif
+        String diagnostic
+        String observations
+        String prescription
+    }
+
+    class Acte {
+        Long id
+        String code
+        String libelle
+        String categorie
+        BigDecimal prixUnitaire
+        int dureeEstimeeMin
+        boolean actif
+    }
+
+    class LigneActe {
+        Long id
+        String dentFdi
+        int quantite
+        BigDecimal prixUnitaire
+        String remarque
+    }
+
+    class Facture {
+        Long id
+        String numero
+        LocalDate dateEmission
+        BigDecimal montantTotal
+        StatutFacture statut
+    }
+
+    class LigneFacture {
+        Long id
+        String designation
+        String dentFdi
+        int quantite
+        BigDecimal prixUnitaire
+        BigDecimal montantLigne
+    }
+
+    class Paiement {
+        Long id
+        LocalDateTime date
+        BigDecimal montant
+        ModePaiement mode
+        String reference
+    }
+
+    class JournalAudit {
+        Long id
+        Instant date
+        String action
+        String details
+        String entite
+        Long entiteId
+    }
+
+    class Role
+    class StatutRdv
+    class StatutFacture
+    class ModePaiement
+    class Sexe
+
+    Utilisateur --&gt; Role
+    Patient --&gt; Sexe
+    RendezVous --&gt; StatutRdv
+    Facture --&gt; StatutFacture
+    Paiement --&gt; ModePaiement
+
+    Utilisateur "1" --&gt; "*" RendezVous : praticien
+    Patient "1" --&gt; "*" RendezVous
+    Utilisateur "1" --&gt; "*" RendezVous : creePar
+    RendezVous "1" --&gt; "0..1" Consultation
+    Utilisateur "1" --&gt; "*" Consultation : praticien
+    Patient "1" --&gt; "*" Consultation
+    Consultation "1" --&gt; "*" LigneActe
+    Acte "1" --&gt; "*" LigneActe
+    Consultation "1" --&gt; "0..*" Facture
+    Patient "1" --&gt; "*" Facture
+    Utilisateur "1" --&gt; "*" Facture : emisePar
+    Facture "1" --&gt; "*" LigneFacture
+    Facture "1" --&gt; "*" Paiement
+    Utilisateur "0..1" --&gt; "*" JournalAudit : auteur</pre>
+<h3>Énumérations</h3>
+<table>
+<thead>
+<th>Enum</th><th>Valeurs</th></thead>
+<tbody>
+<tr><td><code>Role</code></td><td><code>ADMIN</code>, <code>DENTISTE</code>, <code>SECRETAIRE</code></td></tr>
+<tr><td><code>Sexe</code></td><td><code>F</code>, <code>M</code>, <code>AUTRE</code>, <code>NON_RENSEIGNE</code></td></tr>
+<tr><td><code>StatutRdv</code></td><td><code>PLANIFIE</code>, <code>CONFIRME</code>, <code>HONORE</code>, <code>ABSENT</code>, <code>ANNULE</code></td></tr>
+<tr><td><code>StatutFacture</code></td><td><code>EMISE</code>, <code>PARTIELLEMENT_PAYEE</code>, <code>PAYEE</code>, <code>ANNULEE</code></td></tr>
+<tr><td><code>ModePaiement</code></td><td><code>ESPECES</code>, <code>CARTE</code>, <code>CHEQUE</code>, <code>VIREMENT</code></td></tr>
+</tbody></table>
+<h3>Contraintes de classes (OCL informel / règles)</h3>
+<ul>
+<li><code>RendezVous.fin &gt; RendezVous.debut</code></li>
+<li>Deux <code>RendezVous</code> du même <code>praticien</code> avec statut ≠ <code>ANNULE</code> ne se chevauchent pas.</li>
+<li><code>Consultation</code> référence exactement un <code>RendezVous</code> unique.</li>
+<li>Au plus une facture <b>non annulée</b> par <code>Consultation</code> ; une facture annulée reste stockée et libère la consultation.</li>
+<li><code>somme(Paiement.montant)</code> d’une facture non annulée ≤ <code>Facture.montantTotal</code></li>
+<li><code>LigneActe.quantite &gt;= 1</code></li>
+<li><code>Utilisateur.email</code> unique ; <code>Facture.numero</code> unique ; <code>Patient.cin</code> unique <b>parmi les patients actifs</b>.</li>
+</ul>
+<p>Les services associés (non détaillés graphiquement) : <code>AuthService</code>, <code>UtilisateurService</code>, <code>PatientService</code>, <code>RendezVousService</code>, <code>ConsultationService</code>, <code>FactureService</code>, <code>CatalogueActeService</code>, <code>DashboardService</code>.</p>
+<hr>
+<h2>2.5 Diagrammes de séquence</h2>
+<p>Deux scénarios représentatifs, cohérents avec les tiers et le MVC : la prise de rendez-vous (cœur secrétariat) et l’émission de facture après consultation (cœur dentiste + encaissement).</p>
+<h3>2.5.1 Séquence A — Planifier un rendez-vous (UC20)</h3>
+<p><b>Acteur :</b> Secrétaire   <b>Chemin :</b> Vue <code>rdv/formulaire</code> → <code>RendezVousController</code> → <code>RendezVousService</code> → <code>RendezVousRepository</code> + <code>PatientRepository</code> → MySQL</p>
+<pre>sequenceDiagram
+    autonumber
+    actor Sec as Secrétaire
+    participant V as Vue Thymeleaf
+    participant C as RendezVousController
+    participant Secu as Spring Security
+    participant S as RendezVousService
+    participant PR as PatientRepository
+    participant RR as RendezVousRepository
+    participant DB as MySQL
+
+    Sec-&gt;&gt;V: Saisit patient, praticien, créneau, motif
+    Sec-&gt;&gt;C: POST /rendez-vous
+    C-&gt;&gt;Secu: Vérifie rôle SECRETAIRE ou DENTISTE
+    Secu--&gt;&gt;C: Autorisé
+    C-&gt;&gt;C: @Valid RendezVousForm
+    alt formulaire invalide
+        C-&gt;&gt;V: Redisplay + erreurs
+    else formulaire valide
+        C-&gt;&gt;S: creer(form)
+        S-&gt;&gt;PR: findById(patientId)
+        PR-&gt;&gt;DB: SELECT patient
+        DB--&gt;&gt;PR: ligne
+        PR--&gt;&gt;S: Patient
+        alt patient absent ou inactif
+            S--&gt;&gt;C: PatientInconnuException
+            C-&gt;&gt;V: Message métier
+        else patient ok
+            S-&gt;&gt;RR: existsChevauchement(praticien, debut, fin)
+            RR-&gt;&gt;DB: SELECT conflits
+            DB--&gt;&gt;RR: 0..n
+            alt conflit
+                S--&gt;&gt;C: CreneauOccupeException
+                C-&gt;&gt;V: "Créneau déjà occupé"
+            else libre
+                S-&gt;&gt;RR: save(rdv PLANIFIE)
+                RR-&gt;&gt;DB: INSERT rendez_vous
+                DB--&gt;&gt;RR: id
+                RR--&gt;&gt;S: RendezVous
+                S--&gt;&gt;C: rdv créé
+                C-&gt;&gt;V: Redirect planning + message succès
+            end
+        end
+    end</pre>
+<p>Ce diagramme montre <b>où</b> vit la règle de conflit : dans le <b>service</b>, à l’intérieur d’une transaction, pas dans la vue.</p>
+<h3>2.5.2 Séquence B — Émettre une facture après consultation (UC40)</h3>
+<p><b>Acteurs :</b> Dentiste (consultation déjà saisie) puis Secrétaire (émission / encaissement). Le diagramme commence au moment de l’émission, cohérent avec l’architecture : le module facturation lit la consultation, ne la réécrit pas.</p>
+<pre>sequenceDiagram
+    autonumber
+    actor Sec as Secrétaire
+    participant C as FactureController
+    participant FS as FactureService
+    participant CS as ConsultationService
+    participant FR as FactureRepository
+    participant DB as MySQL
+
+    Sec-&gt;&gt;C: POST /consultations/{id}/facture
+    C-&gt;&gt;FS: emettrePourConsultation(id)
+    FS-&gt;&gt;CS: getAvecLignes(id)
+    CS-&gt;&gt;DB: SELECT consultation + lignes_actes
+    DB--&gt;&gt;CS: agrégat
+    CS--&gt;&gt;FS: Consultation
+
+    alt déjà une facture non annulée
+        FS--&gt;&gt;C: FactureDejaEmiseException
+        C--&gt;&gt;Sec: Redirection vers facture existante
+    else aucune ligne d'acte
+        FS--&gt;&gt;C: ConsultationSansActeException
+        C--&gt;&gt;Sec: Erreur métier
+    else ok
+        FS-&gt;&gt;FS: Copie lignes, calcule total, génère numéro
+        FS-&gt;&gt;FR: save(facture EMISE + lignes)
+        FR-&gt;&gt;DB: INSERT facture, lignes_facture
+        DB--&gt;&gt;FR: ok
+        FR--&gt;&gt;FS: Facture
+        FS--&gt;&gt;C: facture
+        C--&gt;&gt;Sec: Vue facture + impression
+    end</pre>
+<p>La <b>copie des lignes</b> est volontaire : c’est le point d’articulation Consultation → Facturation décrit en 2.1. Modifier le prix d’un acte au catalogue n’altère pas les factures passées.</p>
+<hr>
+<h2>2.6 Schéma de base de données</h2>
+<h3>2.6.1 Modèle logique (tables, PK, FK)</h3>
+<pre>erDiagram
+    UTILISATEUR ||--o{ RENDEZ_VOUS : praticien
+    UTILISATEUR ||--o{ RENDEZ_VOUS : cree_par
+    PATIENT ||--o{ RENDEZ_VOUS : a
+    RENDEZ_VOUS ||--o| CONSULTATION : ouvre
+    UTILISATEUR ||--o{ CONSULTATION : praticien
+    PATIENT ||--o{ CONSULTATION : concerne
+    CONSULTATION ||--o{ LIGNE_ACTE : contient
+    ACTE ||--o{ LIGNE_ACTE : type
+    CONSULTATION ||--o{ FACTURE : facturee
+    PATIENT ||--o{ FACTURE : recoit
+    UTILISATEUR ||--o{ FACTURE : emise_par
+    FACTURE ||--o{ LIGNE_FACTURE : detaille
+    FACTURE ||--o{ PAIEMENT : recouvre
+    UTILISATEUR ||--o{ JOURNAL_AUDIT : auteur
+
+    UTILISATEUR {
+        BIGINT id PK
+        VARCHAR nom
+        VARCHAR prenom
+        VARCHAR email UK
+        VARCHAR mot_de_passe_hash
+        VARCHAR telephone
+        VARCHAR role
+        VARCHAR specialite
+        BOOLEAN actif
+    }
+
+    PATIENT {
+        BIGINT id PK
+        VARCHAR nom
+        VARCHAR prenom
+        DATE date_naissance
+        VARCHAR sexe
+        VARCHAR cin
+        VARCHAR telephone
+        VARCHAR email
+        VARCHAR adresse
+        VARCHAR groupe_sanguin
+        TEXT allergies
+        TEXT antecedents
+        BOOLEAN actif
+        VARCHAR cin_active UK
+        TIMESTAMP date_creation
+        TIMESTAMP date_modification
+    }
+
+    RENDEZ_VOUS {
+        BIGINT id PK
+        BIGINT patient_id FK
+        BIGINT praticien_id FK
+        BIGINT cree_par_id FK
+        DATETIME debut
+        DATETIME fin
+        VARCHAR motif
+        VARCHAR statut
+        VARCHAR motif_annulation
+    }
+
+    CONSULTATION {
+        BIGINT id PK
+        BIGINT rendez_vous_id FK
+        BIGINT patient_id FK
+        BIGINT praticien_id FK
+        DATETIME date
+        TEXT motif
+        TEXT diagnostic
+        TEXT observations
+        TEXT prescription
+    }
+
+    ACTE {
+        BIGINT id PK
+        VARCHAR code UK
+        VARCHAR libelle
+        VARCHAR categorie
+        DECIMAL prix_unitaire
+        INT duree_estimee_min
+        BOOLEAN actif
+    }
+
+    LIGNE_ACTE {
+        BIGINT id PK
+        BIGINT consultation_id FK
+        BIGINT acte_id FK
+        VARCHAR dent_fdi
+        INT quantite
+        DECIMAL prix_unitaire
+        VARCHAR remarque
+    }
+
+    FACTURE {
+        BIGINT id PK
+        VARCHAR numero UK
+        BIGINT patient_id FK
+        BIGINT consultation_id FK
+        BIGINT emise_par_id FK
+        DATE date_emission
+        DECIMAL montant_total
+        VARCHAR statut
+        BIGINT consultation_active_id
+    }
+
+    LIGNE_FACTURE {
+        BIGINT id PK
+        BIGINT facture_id FK
+        VARCHAR designation
+        VARCHAR dent_fdi
+        INT quantite
+        DECIMAL prix_unitaire
+        DECIMAL montant_ligne
+    }
+
+    PAIEMENT {
+        BIGINT id PK
+        BIGINT facture_id FK
+        DATETIME date
+        DECIMAL montant
+        VARCHAR mode
+        VARCHAR reference
+    }
+
+    JOURNAL_AUDIT {
+        BIGINT id PK
+        BIGINT utilisateur_id FK
+        TIMESTAMP date
+        VARCHAR action
+        VARCHAR entite
+        BIGINT entite_id
+        TEXT details
+    }</pre>
+<h3>2.6.2 Contraintes principales</h3>
+<table>
+<thead>
+<th>Table</th><th>Contrainte</th></thead>
+<tbody>
+<tr><td><code>utilisateur</code></td><td>PK <code>id</code> ; UNIQUE <code>email</code> ; <code>role</code> IN enum ; <code>actif</code> NOT NULL</td></tr>
+<tr><td><code>patient</code></td><td>PK <code>id</code> ; <code>nom</code>, <code>prenom</code> NOT NULL ; UNIQUE <code>cin_active</code> = <code>cin</code> si <code>actif = TRUE</code>, sinon <code>NULL</code> (BF-14 sur les actifs, BF-15 sur l’archivage — voir <code>schema-mysql.sql</code>) ; index simple sur <code>cin</code> pour la recherche</td></tr>
+<tr><td><code>rendez_vous</code></td><td>PK <code>id</code> ; FK <code>patient_id</code> → <code>patient(id)</code> ; FK <code>praticien_id</code> → <code>utilisateur(id)</code> ; FK <code>cree_par_id</code> → <code>utilisateur(id)</code> ; CHECK <code>fin &gt; debut</code></td></tr>
+<tr><td><code>consultation</code></td><td>PK <code>id</code> ; UNIQUE <code>rendez_vous_id</code> (1–1) ; FK patient, praticien</td></tr>
+<tr><td><code>acte</code></td><td>UNIQUE <code>code</code></td></tr>
+<tr><td><code>ligne_acte</code></td><td>FK consultation ON DELETE CASCADE ; FK acte RESTRICT ; CHECK <code>quantite &gt;= 1</code></td></tr>
+<tr><td><code>facture</code></td><td>UNIQUE <code>numero</code> ; <code>consultation_id</code> NOT NULL (FK) ; UNIQUE <code>consultation_active_id</code> = <code>consultation_id</code> si <code>statut ≠ ANNULEE</code>, sinon <code>NULL</code> — c’est BF-42 « au plus une facture <b>non annulée</b> » appliqué en base, tout en laissant BF-45 conserver plusieurs factures annulées ; FK patient, emise_par</td></tr>
+<tr><td><code>ligne_facture</code></td><td>FK facture ON DELETE CASCADE ; pas de FK vers <code>acte</code> (figeage)</td></tr>
+<tr><td><code>paiement</code></td><td>FK facture RESTRICT ; CHECK <code>montant &gt; 0</code></td></tr>
+<tr><td><code>journal_audit</code></td><td>FK utilisateur SET NULL si compte désactivé plus tard</td></tr>
+</tbody></table>
+<p><b>Index</b></p>
+<ul>
+<li><code>patient (nom, prenom)</code>, <code>patient (telephone)</code>, <code>patient (cin)</code></li>
+<li><code>rendez_vous (praticien_id, debut)</code>, <code>rendez_vous (patient_id, debut)</code></li>
+<li><code>facture (statut)</code>, <code>facture (patient_id)</code></li>
+</ul>
+<p><b>Intégrité du planning.</b> Le CHECK SQL ne suffit pas à interdire les chevauchements. La règle est appliquée <b>en transaction</b> dans <code>RendezVousService</code> (SELECT des RDV du praticien dont <code>[debut, fin)</code> intersecte le créneau demandé, statut ≠ <code>ANNULE</code>). En V1, on documente cette limite : pas de verrou applicatif distribué ; un seul serveur d’application.</p>
+<h3>2.6.3 Dictionnaire de données (extrait utile)</h3>
+<table>
+<thead>
+<th>Attribut</th><th>Table</th><th>Type</th><th>Règle</th></thead>
+<tbody>
+<tr><td><code>email</code></td><td>utilisateur</td><td>VARCHAR(180)</td><td>Login ; unique ; format e-mail</td></tr>
+<tr><td><code>mot_de_passe_hash</code></td><td>utilisateur</td><td>VARCHAR(100)</td><td>Hash ; jamais affiché</td></tr>
+<tr><td><code>cin</code></td><td>patient</td><td>VARCHAR(20)</td><td>Optionnel ; unique si présent</td></tr>
+<tr><td><code>dent_fdi</code></td><td>ligne_acte</td><td>VARCHAR(2)</td><td>Ex. <code>16</code>, <code>21</code> ; nullable (acte global)</td></tr>
+<tr><td><code>numero</code></td><td>facture</td><td>VARCHAR(20)</td><td>Ex. <code>FA-2026-000123</code></td></tr>
+<tr><td><code>prix_unitaire</code></td><td>ligne_facture</td><td>DECIMAL(10,2)</td><td>Copie à l’émission</td></tr>
+</tbody></table>
+<hr>
+<h2>Annexes du chapitre 2</h2>
+<h3>A. Choix tranchés (pour éviter le flou à l’oral)</h3>
+<table>
+<thead>
+<th>Sujet</th><th>Décision</th><th>Pourquoi pas l’alternative</th></thead>
+<tbody>
+<tr><td>SPA React vs Thymeleaf</td><td>Thymeleaf MVC</td><td>Le sujet demande d’articuler 3 tiers <b>et</b> MVC. Une SPA déplace la vue hors du serveur et complique le groupe.</td></tr>
+<tr><td>Patient connecté</td><td>Non en V1</td><td>Besoin réel de cabinet = staff. Un portail est un second produit.</td></tr>
+<tr><td>RDV sans patient</td><td>Interdit</td><td>Évite les « créneaux fantômes » impossibles à facturer proprement.</td></tr>
+<tr><td>Facture sans consultation</td><td>Interdite en V1</td><td>Garantit la traçabilité soin → paiement.</td></tr>
+<tr><td>Multi-praticiens</td><td>Oui (N dentistes)</td><td>Un cabinet n’est pas toujours un solo. Le conflit de créneau est <b>par praticien</b>.</td></tr>
+<tr><td>Stock / radio / SMS</td><td>Hors V1</td><td>Charge non tenable et hors du cœur évalué.</td></tr>
+</tbody></table>
+<h3>B. Tracé d’évaluation (ce que le correcteur doit pouvoir cocher)</h3>
+<ul>
+<li>Besoins numérotés, acteurs, périmètre <b>avec exclusions</b>.</li>
+<li>Modules + interactions.</li>
+<li>3 tiers <b>et</b> MVC expliqués comme deux grilles, pas comme des synonymes.</li>
+<li>Packages alignés sur le code cible.</li>
+<li>UC, classes, 2 séquences, MCD avec PK/FK/contraintes.</li>
+</ul>
+<h3>C. Points encore ouverts — à ne pas inventer dans le rapport</h3>
+<ul>
+<li>Noms des membres du groupe, encadrant, établissement.</li>
+<li>Dates réelles des sprints (chapitre 4).</li>
+<li>Charte graphique (chapitre 3).</li>
+<li>Jeu de données de démonstration réel du cabinet (aucun cabinet partenaire n’est défini ici).</li>
+<li>Contrainte d’environnement exacte des TP (version JDK imposée ou non).</li>
+</ul>
+<hr>
+<p><i>Fin des chapitres 1 et 2. Les chapitres 3 et 4 ne font pas partie de cette version.</i></p>
+<h1>Chapitre 3 — Charte graphique et maquettes</h1>
+<p>Ce chapitre fixe l’<b>identité visuelle</b> de DentalSoft (logo, slogan), le <b>thème graphique</b> (polices, couleurs, style des composants) et présente les <b>maquettes des principaux écrans</b>, avec la <b>navigation</b> qui les relie.</p>
+<p>Les choix formulés ici ne sont pas décoratifs : chaque couleur, chaque composant et chaque écran est relié à un besoin du chapitre 1 (<code>BF-xx</code>, <code>BNF-xx</code>) et/ou à une décision de conception du chapitre 2 (<code>UCxx</code>, <code>§2.x</code>). C’est ce qui permet de défendre l’interface à l’oral.</p>
+<p><b>Tableau récapitulatif du chapitre</b></p>
+<table>
+<thead>
+<th>§</th><th>Contenu</th><th>Livrable associé</th></thead>
+<tbody>
+<tr><td>3.1</td><td>Logo et slogan</td><td><code>maquettes/png/00-identite.png</code>, <code>maquettes/assets/logo.svg</code></td></tr>
+<tr><td>3.2</td><td>Thème graphique (couleurs, polices, composants, jetons)</td><td><code>maquettes/png/09-charte.png</code>, <code>maquettes/assets/app.css</code></td></tr>
+<tr><td>3.3</td><td>Maquettes des 8 écrans principaux</td><td><code>maquettes/png/01</code> … <code>08</code></td></tr>
+<tr><td>3.4</td><td>Navigation et cohérence de l’interface</td><td><code>maquettes/assets/_shell.js</code>, plan du site §3.4.2</td></tr>
+</tbody></table>
+<hr>
+<h2>3.1 Identité visuelle : logo et slogan</h2>
+<h3>3.1.1 Le logo</h3>
+<p>Le logo se compose d’un <b>symbole</b> (un galet dentaire) et d’un <b>logotype</b> (le mot « DentalSoft »). Il est fourni en SVG vectoriel : il se décline donc sans perte de qualité, de la fiche papier à la barre latérale de 232 px.</p>
+<p><img src="maquettes/png/00-identite.png" alt="Figure 3-1 — Logo DentalSoft : logo principal, déclinaisons et test de lisibilité en petite taille" style="max-width:100%"></p>
+<p><b>Figure 3-1 — Logo DentalSoft : version principale, déclinaisons (fond clair, fond sombre, monochrome) et test de lisibilité en petite taille.</b></p>
+<h4>Lecture du symbole</h4>
+<table>
+<thead>
+<th>Élément</th><th>Forme</th><th>Signification</th><th>Rattachement chapitre 2</th></thead>
+<tbody>
+<tr><td>Couronne + deux racines</td><td>Silhouette de dent vue de face</td><td>Le métier du cabinet : le soin bucco-dentaire</td><td>Périmètre §1.3 — application <b>métier de cabinet</b>, pas système hospitalier</td></tr>
+<tr><td>Tracé ambre dans la couronne</td><td>Deux points reliés par une courbe continue</td><td>Le parcours patient non interrompu : un point d’entrée (le rendez-vous) relié au point de sortie (le règlement)</td><td>Chaîne <code>RENDEZ_VOUS → CONSULTATION → FACTURE → PAIEMENT</code> (§2.4, §2.6)</td></tr>
+<tr><td>Dégradé teal vertical</td><td>Du clair au foncé</td><td>Sobriété clinique, lisibilité sur fond blanc</td><td>—</td></tr>
+</tbody></table>
+<p>Le tracé ambre est <b>entièrement contenu dans la couronne</b>. Ce choix est volontaire : un élément décoratif qui déborde de la forme devient une tache illisible dès que le logo est réduit (vérifié à 76 px, figure 3-1, bloc 3).</p>
+<h4>Lecture du logotype</h4>
+<p>Le mot est composé en une seule chaîne typographique, sans espacement manuel : « <b>Dental</b> » en graisse 700 (teal foncé <code>#12515B</code>) suivi de « Soft » en graisse 400 (teal <code>#1F7C8A</code>). La différence de graisse, et non de taille, porte la distinction : le mot reste d’une seule hauteur d’œil, donc d’une seule ligne, y compris dans la barre latérale.</p>
+<h4>Déclinaisons autorisées</h4>
+<table>
+<thead>
+<th>Déclinaison</th><th>Contexte d’usage</th><th>Règle</th></thead>
+<tbody>
+<tr><td>Principale (fond clair)</td><td>En-tête de facture, documents, écran de connexion (volet droit)</td><td>Usage par défaut</td></tr>
+<tr><td>Monochrome blanche</td><td>Barre latérale teal foncé, bandeau de connexion, documents sombres</td><td>Le logo est converti en blanc pur ; l’ambre disparaît</td></tr>
+<tr><td>Monochrome noire</td><td>Fax, tampon, impression N&amp;B</td><td>Contraste minimal respecté</td></tr>
+</tbody></table>
+<h4>Interdits</h4>
+<ul>
+<li>Ne <b>pas</b> déformer les proportions (le logo est vectoriel : toute taille est valide, la déformation ne l’est pas).</li>
+<li>Ne <b>pas</b> recolorer le symbole hors des trois déclinaisons ci-dessus.</li>
+<li>Ne <b>pas</b> poser le logo couleur sur un fond chargé ou de faible contraste ; utiliser alors la version blanche.</li>
+<li>Ne <b>pas</b> ajouter d’ombre portée, de contour ou d’effet de style.</li>
+<li><b>Taille minimale</b> : 72 px de large (testé, figure 3-1). En deçà, le tracé ambre se referme et le mot devient illisible ; on utilise alors le symbole seul.</li>
+</ul>
+<h3>3.1.2 Le slogan</h3>
+<blockquote>
+<p><b>« Du rendez-vous au règlement, sans rupture. »</b></p>
+</blockquote>
+<p><b>Pourquoi ce slogan.</b> Il énonce la promesse produit en suivant l’ordre réel des données du système, et non une formule marketing générique :</p>
+<table>
+<thead>
+<th>Segment du slogan</th><th>Ce qu’il promet</th><th>Exigence correspondante</th></thead>
+<tbody>
+<tr><td>« du rendez-vous »</td><td>Point d’entrée : la prise de RDV est fiable (pas de double réservation)</td><td>BF-20, BF-21, BF-25</td></tr>
+<tr><td>« au règlement »</td><td>Point de sortie : la facture est reliée aux soins réellement réalisés et à ses paiements</td><td>BF-40, BF-43, BF-44</td></tr>
+<tr><td>« sans rupture »</td><td>Le dossier patient est <b>unique</b> et traverse toute la chaîne : aucune ressaisie d’identité, aucun dossier dispersé</td><td>BF-12, BF-13, BNF-E2</td></tr>
+</tbody></table>
+<p>La dernière partie est aussi la justification de l’architecture : <code>CONSULTATION</code> référence exactement un <code>RENDEZ_VOUS</code> (lien 1–1, §2.4) et <code>FACTURE</code> référence exactement une consultation. La continuité affichée par le slogan est <b>portée par des contraintes de clés étrangères</b>, pas seulement par l’interface.</p>
+<p><b>Usage.</b> Le slogan accompagne le logo sur l’écran de connexion (figure 3-3) et nulle part ailleurs : dans l’application, l’espace est consacré à l’information métier.</p>
+<h3>3.1.3 Cohérence nom — symbole — slogan</h3>
+<table>
+<thead>
+<th>Niveau</th><th>Élément</th><th>Rôle</th></thead>
+<tbody>
+<tr><td>Nom</td><td>DentalSoft</td><td>Identifie le produit (« soft » = logiciel, « dental » = domaine)</td></tr>
+<tr><td>Symbole</td><td>Galet dentaire + liaison ambre</td><td>Rend le domaine et la continuité immédiatement identifiables, <b>sans texte</b> (favicon, barre latérale)</td></tr>
+<tr><td>Slogan</td><td>« Du rendez-vous au règlement, sans rupture. »</td><td>Explique la différence avec un agenda papier</td></tr>
+</tbody></table>
+<hr>
+<h2>3.2 Thème graphique</h2>
+<p>Le thème est implémenté <b>une seule fois</b>, dans <code>maquettes/assets/app.css</code>. Les huit maquettes de §3.3 incluent ce même fichier : l’identité d’un écran à l’autre n’est donc pas une intention rédigée, c’est un fait mécanique — modifier une couleur la change partout. Ce fichier est directement réutilisable comme feuille de styles de l’application Thymeleaf (<code>src/main/resources/static/</code>, §2.2.4).</p>
+<p><img src="maquettes/png/09-charte.png" alt="Figure 3-2 — Charte graphique complète : palette, typographie, composants et jetons de conception" style="max-width:100%"></p>
+<p><b>Figure 3-2 — Charte graphique DentalSoft : 1) palette, 2) typographie, 3) composants, 4) jetons de conception.</b></p>
+<h3>3.2.1 Palette de couleurs</h3>
+<h4>Couleurs de marque</h4>
+<table>
+<thead>
+<th>Rôle</th><th>Valeur</th><th>Jeton CSS</th><th>Usage</th></thead>
+<tbody>
+<tr><td>Principale claire</td><td><code>#1F7C8A</code></td><td><code>--primary</code></td><td>Boutons primaires, liens, focus, filet des cartes</td></tr>
+<tr><td>Principale</td><td><code>#1B6E7A</code></td><td><code>--primary</code> (dégradé)</td><td>Corps du symbole</td></tr>
+<tr><td>Principale foncée</td><td><code>#12515B</code></td><td><code>--primary-dark</code></td><td>Barre latérale, survol des boutons, titres du logotype</td></tr>
+<tr><td>Principale teintée</td><td><code>#E4F0F2</code></td><td><code>--primary-light</code></td><td>Fonds de rappel, contour de focus</td></tr>
+<tr><td>Principale très pâle</td><td><code>#F2F9FA</code></td><td><code>--primary-tint</code></td><td>Survol de ligne de tableau, ligne mise en avant</td></tr>
+<tr><td>Accent</td><td><code>#F2A65A</code></td><td><code>--accent</code></td><td><b>Points d’attention uniquement</b> : impayés, absences, pastille de la barre latérale</td></tr>
+</tbody></table>
+<h4>Couleurs sémantiques</h4>
+<table>
+<thead>
+<th>Rôle</th><th>Avant</th><th>Arrière-plan</th><th>Jeton</th><th>Usage</th></thead>
+<tbody>
+<tr><td>Succès</td><td><code>#15803D</code></td><td><code>#DCFCE7</code></td><td><code>--ok</code></td><td>Confirmé, honoré, payé, facture enregistrée</td></tr>
+<tr><td>Attention</td><td><code>#B45309</code></td><td><code>#FEF3C7</code></td><td><code>--warn</code></td><td>Absent, solde partiel</td></tr>
+<tr><td>Erreur</td><td><code>#B91C1C</code></td><td><code>#FEE2E2</code></td><td><code>--danger</code></td><td>Refus système, champ invalide, annulation</td></tr>
+<tr><td>Information</td><td><code>#1D4ED8</code></td><td><code>#DBEAFE</code></td><td><code>--info</code></td><td>Rappel de règle, contexte utile</td></tr>
+<tr><td>Neutre</td><td><code>#E2E8F0</code></td><td>—</td><td><code>--slate-bg</code></td><td>Planifié, étiquettes discrètes</td></tr>
+</tbody></table>
+<h4>Neutres</h4>
+<table>
+<thead>
+<th>Rôle</th><th>Valeur</th><th>Jeton</th></thead>
+<tbody>
+<tr><td>Texte principal</td><td><code>#0F172A</code></td><td><code>--ink</code></td></tr>
+<tr><td>Texte secondaire</td><td><code>#475569</code></td><td><code>--ink-2</code></td></tr>
+<tr><td>Texte tertiaire / aides</td><td><code>#64748B</code></td><td><code>--ink-3</code></td></tr>
+<tr><td>Filets</td><td><code>#E2E8F0</code></td><td><code>--line</code></td></tr>
+<tr><td>Surface (cartes)</td><td><code>#FFFFFF</code></td><td><code>--surface</code></td></tr>
+<tr><td>Fond d’écran</td><td><code>#F6F8FA</code></td><td><code>--bg</code></td></tr>
+</tbody></table>
+<h4>Statuts de rendez-vous</h4>
+<p>Les cinq statuts du §1.5 (BF-26) possèdent <b>une couleur unique, utilisée identiquement</b> sur le planning, la liste du jour, le dossier patient et la facture :</p>
+<table>
+<thead>
+<th>Statut</th><th>Couleur</th><th>Pastille (liste)</th><th>Bloc (planning)</th></thead>
+<tbody>
+<tr><td><code>PLANIFIE</code></td><td>gris ardoise</td><td><code>b-planifie</code></td><td><code>ev-planifie</code></td></tr>
+<tr><td><code>CONFIRME</code></td><td>bleu</td><td><code>b-confirme</code></td><td><code>ev-confirme</code></td></tr>
+<tr><td><code>HONORE</code></td><td>vert</td><td><code>b-honore</code></td><td><code>ev-honore</code></td></tr>
+<tr><td><code>ABSENT</code></td><td>ambre</td><td><code>b-absent</code></td><td><code>ev-absent</code></td></tr>
+<tr><td><code>ANNULE</code></td><td>rouge + texte barré</td><td><code>b-annule</code></td><td><code>ev-annule</code></td></tr>
+</tbody></table>
+<h4>Règles d’usage</h4>
+<ol>
+<li><b>Aucune information n’est portée par la couleur seule.</b> Chaque état est doublé d’un libellé textuel. La maquette reste lisible en impression N&amp;B et pour un utilisateur daltonien (le cas fréquent du rouge/vert est traité par le libellé, pas par la teinte).</li>
+<li><b>L’ambre signale un manque à gagner</b> (impayé, absent). Il ne sert jamais de couleur d’action : une action primaire est toujours teal.</li>
+<li><b>Le rouge est réservé au refus système et à la destruction</b> (champ invalide, créneau refusé, annulation). Un aplat rouge plein n’existe pas : l’action destructive est un bouton à contour rouge.</li>
+</ol>
+<h3>3.2.2 Typographie</h3>
+<table>
+<thead>
+<th>Fonte</th><th>Rôle</th><th>Justification</th></thead>
+<tbody>
+<tr><td><b>Inter</b></td><td>Toute l’interface</td><td>Dessinée pour les interfaces : hauteur d’œil stable en petit corps, chiffres nets. Repli automatique : <code>Segoe UI</code> → <code>system-ui</code> → <code>Arial</code>, donc aucune dépendance à un téléchargement de police sur le poste du cabinet</td></tr>
+<tr><td><b>Cascadia Mono / Consolas</b></td><td>Numéros de facture, montants, heures, codes FDI</td><td>Voir la règle 3 ci-dessous</td></tr>
+</tbody></table>
+<p><b>Échelle typographique</b></p>
+<table>
+<thead>
+<th>Niveau</th><th>Taille / graisse</th><th>Exemple</th></thead>
+<tbody>
+<tr><td>Titre d’écran</td><td>20 px / 650 / interlettrage −0,01 em</td><td>« Tableau de bord »</td></tr>
+<tr><td>Titre de carte</td><td>16 px / 650</td><td>« Rendez-vous du jour »</td></tr>
+<tr><td>Corps, tableaux</td><td>14 px / interligne 1,5</td><td>« Carie profonde dent 26 (FDI) »</td></tr>
+<tr><td>Libellé de champ</td><td>12,5 px / 600 / gris secondaire</td><td>« Motif de consultation * »</td></tr>
+<tr><td>En-tête de colonne</td><td>11 px / majuscules / interlettrage +0,07 em</td><td>« PATIENT », « MONTANT »</td></tr>
+</tbody></table>
+<p><b>Règles typographiques</b></p>
+<ol>
+<li>Les champs obligatoires sont signalés par un astérisque rouge <b>à côté du libellé</b> (BNF-E4), jamais par un astérisque de fin de champ.</li>
+<li>Les erreurs s’affichent <b>sous le champ fautif</b>, en rouge, en gras, avec le mot d’action manquant (« Chevauchement détecté sur ce praticien. ») — BNF-E3.</li>
+<li><b>Toute valeur numérique destinée à être alignée est composée en monospace à chiffres tabulaires</b> : montants, heures, numéros de facture, codes de dents. Une colonne de montants justifiée à droite reste lisible ligne à ligne ; ce résultat n’est pas garanti avec la police de texte courante. C’est la raison d’être de la classe <code>.mono</code>.</li>
+</ol>
+<h3>3.2.3 Style des composants</h3>
+<table>
+<thead>
+<th>Composant</th><th>Règle</th><th>Rattachement</th></thead>
+<tbody>
+<tr><td><b>Bouton primaire</b></td><td>Aplat teal, texte blanc — <b>un seul par écran</b> (voir le tableau §3.4.4)</td><td>Guider vers l’action dominante de l’écran</td></tr>
+<tr><td><b>Bouton secondaire</b></td><td>Fond blanc, filet gris</td><td>Actions de retour / annulation / création occasionnelle</td></tr>
+<tr><td><b>Bouton destructif</b></td><td>Contour rouge, texte rouge, <b>jamais en aplat</b></td><td>BF-45 (annuler sans supprimer) : l’action existe mais est visuellement dissuadée</td></tr>
+<tr><td><b>Champ de saisie</b></td><td>Fond blanc, filet gris, rayon 8 px ; focus = double contour teal</td><td>Repérage du champ actif sans couleur de fond</td></tr>
+<tr><td><b>Champ en erreur</b></td><td>Filet rouge + message dédié dessous</td><td>BNF-E3</td></tr>
+<tr><td><b>Badge de statut</b></td><td>Pastille pleine arrondie + point + libellé</td><td>BF-26 ; identique sur 4 écrans</td></tr>
+<tr><td><b>Tableau</b></td><td>En-tête gris en majuscules, lignes séparées par un filet fin, survol teal très pâle</td><td>Repérage de ligne sur listes longues</td></tr>
+<tr><td><b>Alerte</b></td><td>Bandeau plein à bordure assortie + pictogramme + texte gras d’accroche</td><td>BNF-E3 — chaque refus est annoncé en haut d’écran</td></tr>
+<tr><td><b>État vide</b></td><td>Pictogramme + phrase + bouton d’action</td><td>Éviter la page blanche : on explique et on propose la suite</td></tr>
+<tr><td><b>Onglets</b></td><td>Filet teal de 2 px en dessous de l’onglet actif</td><td>Dossier patient : 5 vues sans changement d’écran (BF-13)</td></tr>
+</tbody></table>
+<p><b>Barre d’alertes : les quatre variantes.</b> Elles couvrent l’intégralité des retours système du cahier des charges :</p>
+<table>
+<thead>
+<th>Variante</th><th>Exemple affiché</th><th>Besoin</th></thead>
+<tbody>
+<tr><td><code>alert-ok</code></td><td>« Rendez-vous enregistré. Le créneau du 4 novembre à 10:00 est réservé pour Dr Nguyen. »</td><td>Confirmation d’action</td></tr>
+<tr><td><code>alert-danger</code></td><td>« Créneau déjà occupé. Choisissez une autre heure — votre saisie est conservée. »</td><td>BF-21 / BNF-E3</td></tr>
+<tr><td><code>alert-warn</code></td><td>« Solde de 70,00 € attendu sur la facture FA-2026-000125, échéance du 13/11/2026. »</td><td>BF-51</td></tr>
+<tr><td><code>alert-info</code></td><td>« Aucune consultation pour ce rendez-vous. Ouvrez la saisie depuis le planning. »</td><td>BF-30</td></tr>
+</tbody></table>
+<h3>3.2.4 Jetons de conception et grille</h3>
+<table>
+<thead>
+<th>Jeton</th><th>Valeur</th><th>Objet</th></thead>
+<tbody>
+<tr><td>Rayon des champs</td><td>8 px</td><td>Tous les champs de saisie</td></tr>
+<tr><td>Rayon des cartes</td><td>12 px</td><td>Tous les panneaux</td></tr>
+<tr><td>Rayon des pastilles</td><td>999 px</td><td>Badges, chips de filtre</td></tr>
+<tr><td>Pas d’espacement</td><td>4 px (puis 8, 12, 16, 20, 24, 40)</td><td>Aucune valeur d’espacement hors de cette échelle</td></tr>
+<tr><td>Ombre des cartes</td><td><code>0 1px 2px</code> + <code>0 1px 3px</code> à 6–8 % d’opacité</td><td>Détacher la carte du fond gris sans effet « plastique »</td></tr>
+<tr><td>Barre latérale</td><td><b>232 px, fixe</b></td><td>Identique sur tous les écrans authentifiés</td></tr>
+<tr><td>Barre supérieure</td><td><b>56 px, fixe</b></td><td>Fil d’Ariane + recherche patient</td></tr>
+<tr><td>Pagination</td><td><b>20 éléments par page</b></td><td>BNF-P3, identique sur patients, RDV, factures</td></tr>
+<tr><td>Grille du contenu</td><td>24 px de marge, colonnes fluides</td><td>Marge de lecture constante</td></tr>
+</tbody></table>
+<hr>
+<h2>3.3 Maquettes des principaux écrans</h2>
+<h3>3.3.1 Méthode et jeu de démonstration</h3>
+<p><b>Méthode.</b> Les maquettes sont des pages <b>HTML + CSS réelles</b>, rendues en image par un navigateur sans fenêtre (Chrome <i>headless</i>), à l’échelle 2 (donc 2880 px de large pour un écran de 1440 px). Elles ne sont pas dessinées à la main : elles appliquent exactement <code>app.css</code>, le fichier qui servira de feuille de styles à l’application. Trois conséquences, assumées :</p>
+<ul>
+<li>ce que la maquette montre est <b>réalisable tel quel</b> en Thymeleaf + CSS statique ;</li>
+<li>la cohérence entre écrans est <b>contrôlable</b> (une seule source de styles) ;</li>
+<li>en revanche, les maquettes sont <b>statiques</b> : aucun envoi de formulaire, aucun filtrage réel n’y est simulé. Les états présentés (erreur, impayé, vide) sont figés pour illustration.</li>
+</ul>
+<p><b>Jeu de démonstration.</b> Un jeu de données unique traverse les huit écrans, ce qui permet de suivre un même patient d’un écran à l’autre :</p>
+<table>
+<thead>
+<th>Donnée</th><th>Valeur</th></thead>
+<tbody>
+<tr><td>Praticiens</td><td>Dr Nguyen (chirurgie-dentiste), Dr Rossi (implantologie)</td></tr>
+<tr><td>Utilisateur connecté</td><td>Marie Lambert — Secrétaire</td></tr>
+<tr><td>Patient de référence</td><td>Sophie Marchand, dossier n° 1042, CIN 84 221 907</td></tr>
+<tr><td>Allergies / antécédents</td><td>Pénicilline, latex ; hypertension traitée, tabagisme arrêté</td></tr>
+<tr><td>Consultation du 30/10/2026</td><td>Dr Nguyen — carie profonde dent 26 (FDI)</td></tr>
+<tr><td>Actes</td><td>Détartrage 60,00 € + composite 85,00 € + anesthésie 25,00 €</td></tr>
+<tr><td>Facture</td><td>FA-2026-000125 — total 170,00 €, encaissé 100,00 €, solde 70,00 €</td></tr>
+</tbody></table>
+<p>Le montant de la consultation (170,00 €) est le <b>même</b> sur l’écran de consultation (figure 3-9) et sur la facture (figure 3-10) : c’est la matérialisation de BF-40 (lignes figées à l’émission).</p>
+<h3>3.3.2 Écran 1 — Connexion</h3>
+<p><img src="maquettes/png/01-connexion.png" alt="Figure 3-3 — Écran de connexion : volet de marque à gauche, formulaire à droite" style="max-width:100%"></p>
+<p><b>Figure 3-3 — Connexion (UC01, BF-01, BF-05, BNF-S5).</b></p>
+<p>L’écran est coupé en deux : à gauche, le volet de marque (logo, slogan, rôles admis) ; à droite, le formulaire sur fond neutre. Aucune navigation n’y existe : on n’est pas encore authentifié.</p>
+<table>
+<thead>
+<th>Zone</th><th>Contenu</th><th>Exigence</th></thead>
+<tbody>
+<tr><td>Adresse e-mail</td><td>Champ obligatoire, valeur de démonstration pré-remplie</td><td>BF-01</td></tr>
+<tr><td>Mot de passe</td><td>Champ obligatoire, aide « 8 caractères minimum »</td><td>BF-01</td></tr>
+<tr><td>Rester connecté</td><td>Case à cocher</td><td>BF-02</td></tr>
+<tr><td>Mot de passe oublié</td><td>Lien</td><td>—</td></tr>
+<tr><td>Mentions de bas de page</td><td>« Compte désactivé ? La connexion est refusée » et « 5 échecs consécutifs → journalisation »</td><td>BF-05, BNF-S5</td></tr>
+<tr><td>Pied de volet gauche</td><td>« Usage intranet — réseau local du cabinet »</td><td>BNF-S4 (données de santé)</td></tr>
+</tbody></table>
+<h3>3.3.3 Écran 2 — Tableau de bord</h3>
+<p><img src="maquettes/png/02-tableau-de-bord.png" alt="Figure 3-4 — Tableau de bord (vue Secrétaire) : alerte d’impayés, indicateurs, rendez-vous du jour, factures à régulariser" style="max-width:100%"></p>
+<p><b>Figure 3-4 — Tableau de bord (UC50, BF-50, BF-51, BF-52, BF-30).</b></p>
+<p>C’est l’écran d’arrivée après connexion. Il répond à une question : <i>que dois-je traiter aujourd’hui ?</i></p>
+<table>
+<thead>
+<th>Zone</th><th>Contenu</th><th>Exigence</th></thead>
+<tbody>
+<tr><td>Bandeau d’alerte ambre</td><td>« 3 factures présentent un solde dû — 1 240,00 € » + lien vers l’écran des impayés</td><td>BF-51</td></tr>
+<tr><td>4 indicateurs</td><td>RDV du jour (8) ; en attente de saisie (2) ; impayés (1 240 €) ; patients ce mois (12)</td><td>BF-50, BF-30, BF-51, BF-52</td></tr>
+<tr><td>Liste des RDV du jour</td><td>Heure, patient, praticien, motif, statut ; bouton « Consultation » pour les RDV honorés</td><td>BF-50, BF-30</td></tr>
+<tr><td>Filtre de praticien</td><td>« Tous praticiens » pour la secrétaire</td><td>§1.4 — la secrétaire voit tout le cabinet</td></tr>
+<tr><td>Factures à régulariser</td><td>3 lignes, montant en couleur de gravité</td><td>BF-51</td></tr>
+<tr><td>Patients récents</td><td>3 dernières créations, avec état actif/archivé</td><td>BF-52, BF-15</td></tr>
+</tbody></table>
+<p>L’alerte ambre est volontairement <b>la première chose visible</b> : l’information la plus coûteuse pour le cabinet (un manque à gagner) ne doit pas être noyée dans les indicateurs.</p>
+<h3>3.3.4 Écran 3 — Liste des patients</h3>
+<p><img src="maquettes/png/03-patients.png" alt="Figure 3-5 — Recherche et liste des patients : recherche indexée, filtres d’état, pagination" style="max-width:100%"></p>
+<p><b>Figure 3-5 — Patients (UC11, BF-12, BF-13, BF-14, BF-15, BNF-P2, BNF-P3).</b></p>
+<table>
+<thead>
+<th>Zone</th><th>Contenu</th><th>Exigence</th></thead>
+<tbody>
+<tr><td>Champ de recherche</td><td>« Nom, prénom, téléphone ou CIN — insensible à la casse »</td><td>BF-12, BNF-E4</td></tr>
+<tr><td>Filtres d’état</td><td>Tous (3) / Actifs (2) / Archivés (1)</td><td>BF-15</td></tr>
+<tr><td>Colonnes</td><td>Patient (+ n° de dossier, e-mail), naissance, téléphone, CIN, dernier RDV, état</td><td>BF-12, BF-13</td></tr>
+<tr><td>Action de ligne</td><td>« Ouvrir le dossier »</td><td>BF-13</td></tr>
+<tr><td>Pagination</td><td>« Page 1 sur 52 · 20 fiches par page »</td><td>BNF-P3</td></tr>
+<tr><td>Alerte bleue</td><td>« Archiver une fiche ne la supprime jamais »</td><td>BF-15, BF-03</td></tr>
+</tbody></table>
+<p>Deux détails notables :</p>
+<ul>
+<li><b>La recherche est explicite</b> (bouton « Rechercher »), pas une recherche instantanée cachée : le parcours attendu est décrit en BNF-E2 et doit rester prévisible pour le secrétariat.</li>
+<li><b>La fiche archivée reste visible</b>, estompée mais consultable, avec la date d’archivage. Elle n’est pas supprimée : c’est l’affichage de BF-15, et c’est ce qui rend possible la réattribution de la CIN (BF-14) décrite en §2.6.2.</li>
+</ul>
+<h3>3.3.5 Écran 4 — Dossier patient</h3>
+<p><img src="maquettes/png/04-patient-fiche.png" alt="Figure 3-6 — Dossier patient : identité, allergies et antécédents, onglets, historique clinique, prochains rendez-vous" style="max-width:100%"></p>
+<p><b>Figure 3-6 — Dossier patient (UC12, BF-13, BF-34, BNF-S4).</b></p>
+<table>
+<thead>
+<th>Zone</th><th>Contenu</th><th>Exigence</th></thead>
+<tbody>
+<tr><td>En-tête</td><td>Nom, état, n° de dossier, âge calculé, CIN, date d’ouverture</td><td>BF-13</td></tr>
+<tr><td>Actions</td><td>Modifier / Archiver / Nouveau rendez-vous</td><td>BF-11, BF-15, BF-20</td></tr>
+<tr><td>Alerte rouge d’allergies</td><td>« Allergies déclarées : pénicilline, latex » + antécédents</td><td>BF-30, UC30 <i>include</i> UC12</td></tr>
+<tr><td>Onglets</td><td>Dossier complet / Rendez-vous (14) / Consultations (6) / Factures (5) / Paiements</td><td>BF-13</td></tr>
+<tr><td>Blocs cliniques</td><td>Antécédents (fond teal) et Allergies (fond rouge) côte à côte</td><td>§1.5 — lecture obligatoire avant soin</td></tr>
+<tr><td>Historique clinique</td><td>Frise chronologique avec statut de facturation par entrée</td><td>BF-34</td></tr>
+<tr><td>Prochains rendez-vous</td><td>3 entrées avec statut, dont un rendez-vous annulé et son motif</td><td>BF-23, BF-26</td></tr>
+</tbody></table>
+<p>L’alerte d’allergies est <b>rouge et située au-dessus des onglets</b>, donc toujours visible quelle que soit la vue choisie. Cette place n’est pas décorative : dans une application dentaire, l’oubli d’une allergie est le risque le plus lourd qui soit.</p>
+<h3>3.3.6 Écran 5 — Planning</h3>
+<p><img src="maquettes/png/05-planning.png" alt="Figure 3-7 — Planning hebdomadaire : 5 jours, créneaux de 30 min, couleur par statut, filtres praticien et statut" style="max-width:100%"></p>
+<p><b>Figure 3-7 — Planning (UC24, BF-25, BF-26, BF-21).</b></p>
+<table>
+<thead>
+<th>Zone</th><th>Contenu</th><th>Exigence</th></thead>
+<tbody>
+<tr><td>Navigation de période</td><td>‹ Semaine Jour ›</td><td>BF-25 (jour / semaine)</td></tr>
+<tr><td>Filtres praticien</td><td>Tous / Dr Nguyen / Dr Rossi</td><td>BF-25</td></tr>
+<tr><td>Filtres statut</td><td>Planifié, Confirmé, Honoré, Absent (activés) / Annulé (désactivé)</td><td>BF-26</td></tr>
+<tr><td>Grille</td><td>Lundi → Vendredi, 08:00 → 17:00, pause de midi grisée</td><td>BF-25</td></tr>
+<tr><td>Événements</td><td>Bloc coloré par statut, patient + motif + praticien</td><td>BF-26</td></tr>
+<tr><td>Jour courant</td><td>Colonne Vendredi mise en évidence</td><td>—</td></tr>
+<tr><td>Alerte bleue</td><td>Règle de conflit BF-21, rappelée en bas d’écran</td><td>BF-21, §2.5.1</td></tr>
+</tbody></table>
+<p>Le mardi 09:00 montre un rendez-vous <b>annulé</b> (bloc rouge barré) à côté d’un créneau libre : c’est l’illustration directe de BF-21 (« un créneau est refusé s’il chevauche un RDV <b>non annulé</b> ») et de la séquence A du §2.5.1.</p>
+<h3>3.3.7 Écran 6 — Nouveau rendez-vous (refus de conflit)</h3>
+<p><img src="maquettes/png/06-rdv-nouveau.png" alt="Figure 3-8 — Formulaire de rendez-vous en état d’erreur : chevauchement détecté, saisie conservée, occupation du praticien affichée à côté" style="max-width:100%"></p>
+<p><b>Figure 3-8 — Nouveau rendez-vous (UC20, BF-20, BF-21, BNF-E3, BNF-E4).</b></p>
+<p>C’est la maquette la plus instructive du chapitre : elle montre l’application <b>en cas d’échec</b>, pas seulement au succès.</p>
+<table>
+<thead>
+<th>Zone</th><th>Contenu</th><th>Exigence</th></thead>
+<tbody>
+<tr><td>Alerte rouge de haut d’écran</td><td>« Créneau déjà occupé. Le Dr Nguyen a un rendez-vous de 10:00 à 10:45 (Karim Haddad). »</td><td>BNF-E3 — le message nomme l’obstacle et son auteur</td></tr>
+<tr><td>Patient</td><td>Champ pré-rempli avec état civil complet, lien « Créer la fiche d’abord »</td><td>BF-12, BF-10, UC11 <i>include</i></td></tr>
+<tr><td>Praticien</td><td>Liste déroulante</td><td>BF-20</td></tr>
+<tr><td>Date</td><td>Valeur <code>04/11/2026</code>, cohérente avec la carte « Créneau demandé »</td><td>BNF-E4</td></tr>
+<tr><td>Début / Fin</td><td>Champs en erreur, message « Chevauchement détecté sur ce praticien. »</td><td>BF-21, BNF-E3</td></tr>
+<tr><td>Durée</td><td>Calculée, non modifiable</td><td>BF-20</td></tr>
+<tr><td>Motif</td><td>Zone de texte, rappelé au planning et repris en consultation</td><td>BF-20, BF-31</td></tr>
+<tr><td>Carte « Créneau demandé »</td><td>Récapitulatif vivant : horaire, praticien, patient, salle, créateur</td><td>Cohérence</td></tr>
+<tr><td>Carte « Occupation du praticien »</td><td>Les autres RDV du praticien, dont celui en conflit surligné</td><td>BF-21</td></tr>
+</tbody></table>
+<p><b>Deux points de conception à défendre.</b></p>
+<ol>
+<li><b>La saisie est conservée après le refus.</b> L’utilisateur ne repart pas de zéro : BNF-E3 exige un message explicite, et la bonne pratique veut que le formulaire soit re-soumis avec les valeurs déjà entrées.</li>
+<li><b>Les champs de date et d’heure affichent une valeur JJ/MM/AAAA et une heure en 24 h, écrites en dur dans la maquette.</b> Un champ natif <code>type="date"</code> s’affiche selon la <b>locale du navigateur</b> : sur un poste configuré en anglais, il afficherait <code>11/04/2026</code> pour le 4 novembre, contredisant la carte « Créneau demandé » voisine. Le sujet est relevé ici parce qu’il se présentera aussi en développement : les formats de saisie doivent être imposés par l’application, pas subis du navigateur.</li>
+</ol>
+<h3>3.3.8 Écran 7 — Consultation</h3>
+<p><img src="maquettes/png/07-consultation.png" alt="Figure 3-9 — Consultation : compte-rendu clinique, odontogramme FDI, lignes d’actes et total recalculé" style="max-width:100%"></p>
+<p><b>Figure 3-9 — Consultation (UC30, UC31, BF-30, BF-31, BF-32, BF-33).</b></p>
+<table>
+<thead>
+<th>Zone</th><th>Contenu</th><th>Exigence</th></thead>
+<tbody>
+<tr><td>En-tête</td><td>Date, praticien, n° de consultation, statut du RDV, lien vers le dossier</td><td>BF-30 (lien 1–1)</td></tr>
+<tr><td>Alerte d’allergies</td><td>Rappel automatique avant toute saisie clinique</td><td>BF-30, UC30 <i>include</i> UC12</td></tr>
+<tr><td>Compte-rendu</td><td>Motif, diagnostic, observations, prescription — texte libre</td><td>BF-31</td></tr>
+<tr><td>Odontogramme</td><td>32 dents en <b>notation FDI</b>, quadrants séparés, 16 et 26 sélectionnées</td><td>BF-32</td></tr>
+<tr><td>Lignes d’actes</td><td>Acte + code catégorie, dent, quantité, prix unitaire, montant</td><td>BF-32</td></tr>
+<tr><td>Total</td><td>170,00 € — « Recalculé à chaque ajout/modification de ligne »</td><td>BF-33</td></tr>
+<tr><td>Action principale</td><td>« Émettre la facture »</td><td>BF-40, UC40</td></tr>
+</tbody></table>
+<p><b>L’odontogramme obéit à la convention clinique, pas à la lecture de l’écran.</b> Le patient est face à l’observateur : sa droite est donc à <b>gauche</b> de l’écran. L’arcade supérieure va de 18 à 11 (quadrant 1) puis de 21 à 28 (quadrant 2) ; l’arcade inférieure est symétrique et va de <b>48 à 41</b> puis de <b>31 à 38</b>. Les dents 26 et 36 — toutes deux à droite du patient — tombent donc toutes deux dans la moitié droite de l’écran. Un odontogramme inversé est l’erreur classique de ce type d’écran : l’arcade basse y est recopiée dans le même sens que l’arcade haute.</p>
+<p>Rappel de conception (§1.5) : <b>la dent n’est qu’une valeur <code>VARCHAR(2)</code> sur la ligne d’acte</b>. L’odontogramme est un aide-saisie, pas un schéma anatomique : aucun point cardinal, aucune face, aucune profondeur.</p>
+<h3>3.3.9 Écran 8 — Facture</h3>
+<p><img src="maquettes/png/08-facture.png" alt="Figure 3-10 — Facture FA-2026-000125 : en-tête d’émission, lignes figées, totaux, paiements et règles d’annulation" style="max-width:100%"></p>
+<p><b>Figure 3-10 — Facture (UC40, UC41, BF-40 à BF-46).</b></p>
+<table>
+<thead>
+<th>Zone</th><th>Contenu</th><th>Exigence</th></thead>
+<tbody>
+<tr><td>En-tête</td><td>Logo, identité du cabinet, numéro, date d’émission, échéance, statut</td><td>BF-41</td></tr>
+<tr><td>Patient / consultation</td><td>Le patient facturé et la consultation d’origine, avec lien vers le compte-rendu</td><td>BF-40</td></tr>
+<tr><td>Lignes</td><td>Désignation, dent, quantité, prix unitaire, montant — avec la mention « Prix figé à l’émission »</td><td>BF-40</td></tr>
+<tr><td>Mention TVA</td><td>« Pas de TVA appliquée dans cette V1 »</td><td>§1.3 (hors périmètre)</td></tr>
+<tr><td>Totaux</td><td>Total 170,00 € / Encaissé 100,00 € / <b>Solde 70,00 €</b></td><td>BF-44</td></tr>
+<tr><td>Paiements</td><td>Date, mode, référence, montant ; contrainte Σ ≤ total rappelée</td><td>BF-43, §2.4</td></tr>
+<tr><td>Actions</td><td>Enregistrer un paiement (primaire) / Imprimer-PDF / Annuler la facture</td><td>BF-43, BF-46, BF-45</td></tr>
+<tr><td>Alerte ambre</td><td>Solde attendu + passage automatique à <code>PAYEE</code></td><td>BF-44</td></tr>
+<tr><td>Alerte bleue</td><td>« Une consultation ne peut avoir qu’une facture non annulée »</td><td>BF-42, BF-45</td></tr>
+</tbody></table>
+<p>L’écran matérialise la correction faite au §2.6.2 : une facture erronée se <b> annule</b> sans être supprimée, ce qui libère la consultation et permet de la refacturer. C’est le motif pour lequel la contrainte d’unicité porte sur la colonne générée <code>consultation_active_id</code> et non sur <code>consultation_id</code>.</p>
+<h3>3.3.10 Écrans non maquettés en V1</h3>
+<table>
+<thead>
+<th>Écran</th><th>État</th><th>Raison</th></thead>
+<tbody>
+<tr><td>Gestion des utilisateurs (UC02)</td><td>Non maquetté</td><td>Table CRUD classique ; le thème §3.2 s’y applique sans décision nouvelle</td></tr>
+<tr><td>Catalogue d’actes (UC03, BF-35)</td><td>Non maquetté</td><td>Idem</td></tr>
+<tr><td>Administration / journal (BNF-S5)</td><td>Non maquetté</td><td>Hors parcours principal illustré</td></tr>
+</tbody></table>
+<p>Cette liste est volontairement assumée plutôt que masquée : les huit écrans retenus couvrent <b>l’intégralité des parcours métier</b> (accueil, patient, planning, soin, facture) et les cas d’échec qui posent problème (conflit de créneau, impayé, état vide).</p>
+<hr>
+<h2>3.4 Navigation et cohérence de l’interface</h2>
+<h3>3.4.1 Coquille commune</h3>
+<p>Tous les écrans authentifiés partagent une <b>coquille identique</b>, implémentée une seule fois dans <code>maquettes/assets/_shell.js</code> et réutilisable comme fragment Thymeleaf :</p>
+<table>
+<thead>
+<th>Zone</th><th>Dimensions</th><th>Contenu</th><th>Invariant</th></thead>
+<tbody>
+<tr><td>Barre latérale</td><td>232 px fixe</td><td>Logo, navigation groupée, utilisateur connecté avec rôle</td><td>Identique sur les 7 écrans authentifiés ; l’élément courant est surligné</td></tr>
+<tr><td>Barre supérieure</td><td>56 px fixe</td><td>Fil d’Ariane, <b>recherche patient permanente</b>, badge de rôle</td><td>La recherche patient est disponible <b>depuis n’importe quel écran</b> (BNF-E2)</td></tr>
+<tr><td>Zone de contenu</td><td>Fluidide, marge 24 px</td><td>Titre d’écran + aide contextuelle, puis cartes</td><td>Un seul bouton primaire par écran</td></tr>
+</tbody></table>
+<p>Le badge de rôle est volontairement <b>permanent</b> : dans une application à trois rôles (§1.4), l’utilisateur doit savoir quelles actions il voit et, surtout, lesquelles il ne voit pas.</p>
+<h3>3.4.2 Plan du site</h3>
+<pre>flowchart TD
+    LOGIN["/login — Connexion (UC01)"]
+    HOME["/ — Tableau de bord (UC50)"]
+
+    PAT["/patients — Liste (UC11)"]
+    PATNEW["/patients/nouveau — Créer une fiche (UC10)"]
+    PATFIC["/patients/{id} — Dossier patient (UC12)"]
+
+    PLANN["/planning — Planning (UC24)"]
+    RDVNEW["/rendez-vous/nouveau — Nouveau RDV (UC20)"]
+    RDVED["/rendez-vous/{id} — Modifier / annuler (UC21, UC22)"]
+
+    CONS["/consultations/{id} — Consultation (UC30, UC31)"]
+
+    FAC["/factures/{id} — Facture (UC40)"]
+    PAY["/factures/{id}/paiements — Enregistrer un paiement (UC41)"]
+
+    ADMIN["/admin — Utilisateurs (UC02) et catalogue d'actes (UC03)"]
+
+    LOGIN --&gt; HOME
+    HOME --&gt; PAT
+    HOME --&gt; PLANN
+    HOME --&gt; FAC
+
+    PAT --&gt; PATFIC
+    PAT -.-&gt;|BF-10 : fiche absente| PATNEW
+    PATFIC --&gt; RDVNEW
+    PATFIC --&gt; CONS
+    PATFIC --&gt; FAC
+
+    PLANN --&gt; RDVNEW
+    PLANN --&gt; RDVED
+    RDVED --&gt;|BF-24 : RDV honoré| CONS
+    CONS --&gt;|BF-40 : émettre| FAC
+    FAC --&gt; PAY
+
+    HOME -.-&gt;|Secrétaire / Admin| ADMIN</pre>
+<p><b>Table des routes</b> (packages <code>web.*</code> du §2.2.4)</p>
+<table>
+<thead>
+<th>Route</th><th>Vue Thymeleaf</th><th>Contrôleur</th><th>Rôles (§1.4)</th></thead>
+<tbody>
+<tr><td><code>GET /login</code></td><td><code>login</code></td><td>— (Spring Security)</td><td>Tous</td></tr>
+<tr><td><code>GET /</code></td><td><code>dashboard</code></td><td><code>web.admin.TableauDeBordController</code></td><td>Tous</td></tr>
+<tr><td><code>GET /patients</code></td><td><code>patients/list</code></td><td><code>web.patient.PatientController</code></td><td>Sec, Den, Adm</td></tr>
+<tr><td><code>GET /patients/{id}</code></td><td><code>patients/fiche</code></td><td><code>web.patient.PatientController</code></td><td>Sec, Den, Adm</td></tr>
+<tr><td><code>GET /planning</code></td><td><code>rdv/planning</code></td><td><code>web.rdv.RendezVousController</code></td><td>Sec, Den, Adm</td></tr>
+<tr><td><code>GET, POST /rendez-vous/nouveau</code></td><td><code>rdv/formulaire</code></td><td><code>web.rdv.RendezVousController</code></td><td>Sec, Den, Adm</td></tr>
+<tr><td><code>GET /consultations/{id}</code></td><td><code>consultation/saisie</code></td><td><code>web.consultation.ConsultationController</code></td><td>Den, Adm</td></tr>
+<tr><td><code>GET, POST /factures/{id}</code></td><td><code>facture/detail</code></td><td><code>web.facture.FactureController</code></td><td>Sec, Adm</td></tr>
+<tr><td><code>GET /admin/**</code></td><td><code>admin/*</code></td><td><code>web.admin.*</code></td><td>Adm</td></tr>
+</tbody></table>
+<p><b>Le masquage de menu n’est pas une autorisation.</b> Les rôles sont indiqués ici pour la maquette ; le contrôle réel est effectué côté serveur sur chaque action (BNF-S2, §1.6) — un utilisateur qui tape l’URL d’une consultation en tant que secrétaire doit être refusé, pas seulement ne pas voir le lien.</p>
+<h3>3.4.3 Parcours représentatif (BNF-E2)</h3>
+<p>Le parcours le plus fréquent du secrétariat traverse cinq écrans <b>sans jamais ressaisir l’identité du patient</b> :</p>
+<table>
+<thead>
+<th>#</th><th>Écran</th><th>Action</th><th>Ce qui est transmis sans ressaisie</th></thead>
+<tbody>
+<tr><td>1</td><td>Tableau de bord (fig. 3-4)</td><td>« + Nouveau rendez-vous »</td><td>—</td></tr>
+<tr><td>2</td><td>Patients (fig. 3-5)</td><td>Recherche « mar » → « Ouvrir le dossier »</td><td>Terme de recherche conservé</td></tr>
+<tr><td>3</td><td>Dossier patient (fig. 3-6)</td><td>« + Nouveau rendez-vous »</td><td>Patient pré-rempli dans le formulaire</td></tr>
+<tr><td>4</td><td>Nouveau RDV (fig. 3-8)</td><td>Créneau refusé → horaire corrigé → enregistré</td><td>Formulaire conservé malgré le refus</td></tr>
+<tr><td>5</td><td>Planning (fig. 3-7)</td><td>Nouveau rendez-vous visible en « Planifié »</td><td>Statut initial appliqué</td></tr>
+</tbody></table>
+<p>La continuité est également horizontale : la recherche patient de la barre supérieure est accessible <b>depuis les écrans 2 à 8</b>, ce qui évite de repartir du tableau de bord pour changer de dossier.</p>
+<p>Le parcours clinique enchaîne ensuite sans rupture :</p>
+<p><code>planning → RDV honoré → consultation (fig. 3-9) → émission facture (fig. 3-10) → paiement</code></p>
+<p>Chaque flèche correspond à une contrainte du modèle : <code>consultation.rendez_vous_id</code> NOT NULL UNIQUE, <code>facture.consultation_active_id</code> UNIQUE (§2.6.2).</p>
+<h3>3.4.4 Règles de cohérence transverses</h3>
+<table>
+<thead>
+<th>Règle</th><th>Écrans concernés</th><th>Mise en œuvre</th></thead>
+<tbody>
+<tr><td>Un seul fichier de styles</td><td>Tous</td><td><code>app.css</code> inclus par chaque page</td></tr>
+<tr><td>Un seul bouton primaire par écran</td><td>Tous</td><td>Vérification visuelle (tableau ci-dessous)</td></tr>
+<tr><td>Badges de statut identiques</td><td>Dashboard, planning, dossier, consultation, facture</td><td>Classes <code>.b-<i></code> / <code>.ev-</i></code> uniques</td></tr>
+<tr><td>Pagination de 20</td><td>Patients, RDV, factures</td><td>BNF-P3</td></tr>
+<tr><td>Montants en monospace à chiffres tabulaires</td><td>Consultation, facture, tableau de bord</td><td>Classe <code>.mono</code></td></tr>
+<tr><td>Fil d’Ariane systématique</td><td>Écrans de niveau 2 et 3</td><td>« DentalSoft › Patients › Marchand, Sophie »</td></tr>
+<tr><td>Recherche patient permanente</td><td>Tous les écrans authentifiés</td><td>Barre supérieure</td></tr>
+<tr><td>Alerte en haut d’écran pour tout refus</td><td>RDV, facture, patients</td><td><code>.alert-*</code></td></tr>
+<tr><td>Dates JJ/MM/AAAA, heures en 24 h</td><td>Tous</td><td>Valeurs imposées par l’application (cf. §3.3.7)</td></tr>
+<tr><td>Mention des identifiants d’exigence</td><td>Écrans métier</td><td>BF-xx affichés dans les aides contextuelles</td></tr>
+</tbody></table>
+<p><b>Bouton primaire de chaque écran</b> (une seule occurrence, l’action dominante de l’écran) :</p>
+<table>
+<thead>
+<th>Écran</th><th>Bouton primaire</th><th>Justification du choix</th></thead>
+<tbody>
+<tr><td>Connexion (fig. 3-3)</td><td>« Se connecter »</td><td>Action unique de l’écran</td></tr>
+<tr><td>Tableau de bord (fig. 3-4)</td><td>« + Nouveau rendez-vous »</td><td>Action la plus fréquente du secrétariat</td></tr>
+<tr><td>Patients (fig. 3-5)</td><td>« Rechercher »</td><td>BNF-E2 : la recherche précède presque toujours la création ; « + Nouveau patient » devient secondaire</td></tr>
+<tr><td>Dossier patient (fig. 3-6)</td><td>« + Nouveau rendez-vous »</td><td>Idem tableau de bord</td></tr>
+<tr><td>Planning (fig. 3-7)</td><td>« + Nouveau rendez-vous »</td><td>Idem</td></tr>
+<tr><td>Nouveau rendez-vous (fig. 3-8)</td><td>« Enregistrer en « Planifié » »</td><td>Validation du formulaire</td></tr>
+<tr><td>Consultation (fig. 3-9)</td><td>« Émettre la facture »</td><td>Étape suivante du parcours (BF-40)</td></tr>
+<tr><td>Facture (fig. 3-10)</td><td>« + Enregistrer un paiement »</td><td>Action dominante ; « + Ajouter » des paiements est secondaire</td></tr>
+</tbody></table>
+<p>Cette dernière règle est assumée : afficher « (BF-33) » dans une aide de champ est inhabituel en production, mais dans un dossier de spécification c’est ce qui permet au correcteur de <b>remonter de la maquette à l’exigence</b> sans recherche.</p>
+<h3>3.4.5 Accessibilité et compatibilité</h3>
+<table>
+<thead>
+<th>Point</th><th>Décision</th><th>Rattachement</th></thead>
+<tbody>
+<tr><td>Contraste</td><td>Texte principal <code>#0F172A</code> sur blanc : ratio très supérieur à 4,5:1 ; texte secondaire <code>#64748B</code> réservé aux aides, jamais aux actions</td><td>Ergonomie §1.6</td></tr>
+<tr><td>Couleur</td><td>Aucun état porté par la seule couleur (§3.2.1, règle 1)</td><td>—</td></tr>
+<tr><td>Clavier</td><td>Focus visible (double contour teal) sur tous les champs et boutons</td><td>—</td></tr>
+<tr><td>Taille de cible</td><td>Hauteur des boutons : 38 px (standard) / 32 px (bouton de ligne) ; champs : 37 px</td><td>Bureau du secrétariat, souris</td></tr>
+<tr><td>Navigateurs</td><td>Chrome, Edge, Firefox — versions récentes 12 mois</td><td>§1.7</td></tr>
+<tr><td>Résolution cible</td><td><b>1440 × 900 et au-dessus</b></td><td>BNF-E5 : le mobile n’est pas un objectif V1</td></tr>
+<tr><td>Responsive</td><td>Non traité en V1, volontairement</td><td>BNF-E5 — hors périmètre assumé</td></tr>
+</tbody></table>
+<hr>
+<h2>Annexes du chapitre 3</h2>
+<h3>A. Arborescence des fichiers de maquettes</h3>
+<pre>docs/maquettes
+├── assets
+│   ├── app.css              → jetons + composants (fichier unique partagé)
+│   ├── logo.svg             → logo vectoriel (viewBox 140 × 32)
+│   └── _shell.js            → coquille commune (barre latérale + supérieure)
+├── png
+│   ├── 00-identite.png      → figure 3-1
+│   ├── 01-connexion.png     → figure 3-3
+│   ├── 02-tableau-de-bord.png → figure 3-4
+│   ├── 03-patients.png      → figure 3-5
+│   ├── 04-patient-fiche.png → figure 3-6
+│   ├── 05-planning.png      → figure 3-7
+│   ├── 06-rdv-nouveau.png   → figure 3-8
+│   ├── 07-consultation.png  → figure 3-9
+│   ├── 08-facture.png       → figure 3-10
+│   └── 09-charte.png        → figure 3-2
+├── connexion.html … facture.html, charte.html, logo.html
+├── _serve.ps1               → serveur statique local de rendu
+└── _render.ps1              → rendu PNG (Chrome headless, échelle 2)</pre>
+<p>Les fichiers <code>.html</code> et <code>.css</code> sont <b>livrés avec le dossier</b> : le correcteur peut ouvrir une maquette dans un navigateur, redimensionner la fenêtre et vérifier la cohérence annoncée en §3.4.4.</p>
+<h3>B. Tracé d’évaluation (ce que le correcteur doit pouvoir cocher)</h3>
+<table>
+<thead>
+<th>#</th><th>Point vérifiable</th><th>Où le vérifier</th></thead>
+<tbody>
+<tr><td>1</td><td>Le logo existe, a un slogan, et le slogan raconte le produit</td><td>Fig. 3-1, §3.1.2</td></tr>
+<tr><td>2</td><td>Les polices sont justifiées (dont une pour les chiffres)</td><td>§3.2.2</td></tr>
+<tr><td>3</td><td>Les couleurs sont nommées, en hexadécimal, avec usage</td><td>§3.2.1</td></tr>
+<tr><td>4</td><td>Les composants ont un style défini et documenté</td><td>Fig. 3-2, §3.3.3</td></tr>
+<tr><td>5</td><td>Connexion, tableau de bord, patients, RDV sont maquettés</td><td>Fig. 3-3 à 3-10</td></tr>
+<tr><td>6</td><td>La navigation est cohérente d’un écran à l’autre</td><td>§3.4.1 à §3.4.4</td></tr>
+<tr><td>7</td><td>Les maquettes sont reliées aux exigences du chapitre 1</td><td>Tables BF-xx par écran</td></tr>
+<tr><td>8</td><td>Les maquettes sont cohérentes avec l’architecture du chapitre 2</td><td>§3.4.2 (routes, packages)</td></tr>
+</tbody></table>
+<h3>C. Points encore ouverts — à ne pas inventer dans le rapport</h3>
+<ol>
+<li><b>Charte d’accessibilité complète (RGAA/WCAG AA certifiée).</b> Le contraste et l’usage de la couleur sont traités (§3.4.5) ; une audit formelle complète n’a pas été menée.</li>
+<li><b>Thème sombre.</b> Non prévu en V1 ; la structure en jetons CSS (<code>:root</code>) le rendrait réalisable sans refonte, mais aucune déclinaison n’a été produite.</li>
+<li><b>Maquettes mobiles.</b> Exclues par BNF-E5 ; aucune maquette sous 1024 px n’est fournie.</li>
+<li><b>Favicon et variantes du logo</b> (rond, carré, monogramme « DS ») : seul l’horizontale est produite. Le symbole seul est utilisable en barre latérale mais n’a pas été décliné en fichier séparé.</li>
+<li><b>Gestion des utilisateurs, catalogue d’actes et journal d’audit</b> : écrans non maquettés (§3.3.10), faute de décision d’interface nouvelle à prendre.</li>
+<li><b>Habillage de la facture imprimée</b> (mentions légales complètes, en-tête d’impression) : la vue imprimable existe en intention (BF-46) mais le gabarit papier n’est pas arrêté.</li>
+</ol>
+
+</body></html>
+

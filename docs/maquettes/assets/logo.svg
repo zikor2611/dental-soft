@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 32" width="560" height="128" role="img" aria-label="DentalSoft">
+  <title>DentalSoft</title>
+  <defs>
+    <linearGradient id="dsw" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#1F7C8A"/>
+      <stop offset="100%" stop-color="#12515B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Symbole : dent (couronne + deux racines) -->
+  <g transform="translate(4,4)">
+    <path d="M12 5.5
+             C12 1.6 15.6 0 20 0
+             C24.4 0 28 1.6 28 5.5
+             C28 9.4 27.1 12.6 26.4 15.8
+             C25.7 19.2 25.2 24.6 22.8 24.6
+             C20.7 24.6 20.2 20.1 19.5 16.6
+             C18.9 13.7 17.7 12.3 16 12.1
+             C14.3 12.3 13.1 13.7 12.5 16.6
+             C11.8 20.1 11.3 24.6 9.2 24.6
+             C6.8 24.6 6.3 19.2 5.6 15.8
+             C4.9 12.6 4 9.4 4 5.5 Z"
+          fill="url(#dsw)"/>
+    <!-- Liaison « du rendez-vous au règlement » : deux points reliés par un tracé continu.
+         Entièrement dans la couronne pour rester lisible jusqu'à 72 px. -->
+    <path d="M9.6 9.4 C12.6 6.2 18.6 6.2 22.4 9.4"
+          fill="none" stroke="#F2A65A" stroke-width="2.1" stroke-linecap="round"/>
+    <circle cx="9.6"  cy="9.4" r="1.8" fill="#F2A65A"/>
+    <circle cx="22.4" cy="9.4" r="1.8" fill="#F2A65A"/>
+  </g>
+
+  <!-- Logotype : un seul <text> avec <tspan> → la métrique gère l'espacement,
+       pas de positionnement manuel (source du chevauchement corrigé). -->
+  <text x="42" y="22.5"
+        font-family="Inter, 'Segoe UI', system-ui, sans-serif"
+        font-size="18" letter-spacing="-.4"><tspan fill="#12515B" font-weight="700">Dental</tspan><tspan fill="#1F7C8A" font-weight="400">Soft</tspan></text>
+</svg>

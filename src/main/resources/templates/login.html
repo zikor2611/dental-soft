@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<title>DentalSoft — Connexion</title>
+<link rel="stylesheet" th:href="@{/css/app.css}">
+<style>
+  body { background: var(--primary-dark); }
+  .login { display: grid; grid-template-columns: 1.05fr 1fr; min-height: 100vh; }
+
+  .pitch {
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(1000px 520px at 12% 8%, rgba(255,255,255,.10), transparent 62%),
+      radial-gradient(760px 460px at 88% 96%, rgba(242,166,90,.20), transparent 60%),
+      var(--primary-dark);
+    color: #fff; padding: 56px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .pitch::after {
+    content:""; position:absolute; inset:0;
+    background-image: radial-gradient(rgba(255,255,255,.13) 1px, transparent 1px);
+    background-size: 26px 26px; opacity:.4; pointer-events:none;
+  }
+  .pitch > * { position: relative; z-index: 1; }
+  .pitch h1 { font-size: 34px; line-height: 1.22; letter-spacing: -.025em; max-width: 15ch; margin-top: 34px; }
+  .pitch h1 em { font-style: normal; color: var(--accent); }
+  .pitch .lede { color: #B7D5D9; font-size: 15px; margin-top: 16px; max-width: 46ch; line-height: 1.62; }
+  .roles { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 26px; }
+  .role {
+    font-size: 12.5px; font-weight: 600; color: #DCEEF0;
+    background: rgba(255,255,255,.11); border: 1px solid rgba(255,255,255,.16);
+    padding: 6px 13px; border-radius: 999px;
+  }
+  .foot { color: #8FB6BC; font-size: 12.5px; }
+
+  .form-side { background: var(--bg); display: grid; place-items: center; padding: 40px; }
+  .panel { width: 100%; max-width: 372px; }
+  .panel .mark { margin-bottom: 30px; }
+  .panel h2 { font-size: 23px; letter-spacing: -.02em; }
+  .panel .sub { color: var(--ink-3); font-size: 13.5px; margin-top: 6px; }
+  form { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
+         box-shadow: var(--shadow-lg); padding: 26px; margin-top: 22px; }
+  .between { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:4px; }
+  .remember { font-size: 12.5px; color: var(--ink-2); display:flex; align-items:center; gap:7px; }
+  .remember input { accent-color: var(--primary); }
+  .fine { text-align:center; font-size:12px; color:var(--ink-3); margin-top:18px; }
+</style>
+</head>
+<body>
+<div class="login">
+
+  <section class="pitch">
+    <div>
+      <img th:src="@{/logo.svg}" width="212" alt="DentalSoft" style="filter:brightness(0) invert(1)">
+      <h1>Le cabinet, du rendez&#8209;vous au règlement, <em>sans rupture.</em></h1>
+      <p class="lede">
+        Dossier patient unique, planning sans chevauchement, consultation reliée à la facture.
+        Une seule application pour l’accueil, le soin et l’encaissement.
+      </p>
+      <div class="roles">
+        <span class="role">Administrateur</span>
+        <span class="role">Dentiste</span>
+        <span class="role">Secrétaire</span>
+      </div>
+    </div>
+    <p class="foot">Usage intranet — réseau local du cabinet. Accès réservé au personnel.</p>
+  </section>
+
+  <section class="form-side">
+    <div class="panel">
+      <div class="mark"><img th:src="@{/logo.svg}" width="176" alt=""></div>
+      <h2>Connexion</h2>
+      <p class="sub">Identifiez-vous pour accéder à votre espace.</p>
+
+      <!-- Session expirée après inactivité (BF-02) -->
+      <div class="alert alert-warn" th:if="${param.expired != null}" style="margin-top:16px">
+        <div><b>Session expirée</b> — reconnectez-vous pour continuer (BF-02).</div>
+      </div>
+      <!-- Échec d'authentification (mauvais identifiants, BF-05, etc.) -->
+      <div class="alert alert-warn" th:if="${param.error != null}" style="margin-top:16px">
+        <div><b>Connexion refusée</b> — identifiants incorrects ou compte désactivé (BF-05).</div>
+      </div>
+      <!-- Déconnexion successfulLogout -->
+      <div class="alert" th:if="${param.logout != null}" style="margin-top:16px">
+        <div>Vous avez été déconnecté.</div>
+      </div>
+
+      <!-- th:action injecte automatiquement le jeton CSRF (BNF-S3) -->
+      <form th:action="@{/login}" method="post">
+        <div class="field">
+          <label class="label" for="username">Adresse e&#8209;mail <span class="req">*</span></label>
+          <input class="input" id="username" name="username" type="email"
+                 autocomplete="username" required autofocus>
+        </div>
+
+        <div class="field">
+          <label class="label" for="password">Mot de passe <span class="req">*</span></label>
+          <input class="input" id="password" name="password" type="password"
+                 autocomplete="current-password" required>
+          <p class="field-hint">8 caractères minimum (BF-01).</p>
+        </div>
+
+        <div class="between">
+          <label class="remember"><input type="checkbox" name="remember-me"> Rester connecté</label>
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit" style="margin-top:18px">Se connecter</button>
+      </form>
+
+      <p class="fine">
+        Compte désactivé&nbsp;? La connexion est refusée (BF-05).<br>
+        <b>5 échecs consécutifs → journalisation</b> de la tentative (BNF-S5).
+      </p>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

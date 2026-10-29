@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head('Tableau de bord')}"></head>
+<body>
+<div class="shell">
+  <div th:replace="~{fragments/shell :: sidebar('dash')}"></div>
+  <div class="main">
+    <div th:replace="~{fragments/shell :: topbar('Tableau de bord')}"></div>
+
+    <div class="content" style="max-width:1100px">
+
+      <div class="page-head">
+        <div class="grow">
+          <h1>Tableau de bord</h1>
+          <p class="hint">Vue d’ensemble du cabinet (BF-50) — KPI réels livrés au Sp6.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="grow"><h2>Sp1 — Socle et comptes : livré</h2></div>
+          <span class="chip is-on">En cours</span>
+        </div>
+        <div class="card-body">
+          <p>Connexion par e-mail sur la table <span class="mono">utilisateur</span>
+            (BF-01) avec hash BCrypt (BNF-S1), refus des comptes désactivés
+            (BF-05), session expirée après inactivité (BF-02) et gestion des
+            comptes par l’administrateur dans
+            <a th:href="@{/admin/utilisateurs}">Administration</a> (BF-03, BF-04).</p>
+          <p class="hint">À venir : patients (Sp2), planning (Sp3), consultations
+            (Sp4), facturation (Sp5), indicateurs et audit (Sp6).</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

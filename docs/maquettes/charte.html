@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>DentalSoft — Charte graphique</title>
+<link rel="stylesheet" href="assets/app.css">
+<style>
+  body { padding:40px; }
+  .sheet { max-width:1180px; margin:0 auto; display:flex; flex-direction:column; gap:30px; }
+  .sect { background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden; box-shadow:var(--shadow); }
+  .sect > h2 { padding:15px 22px; border-bottom:1px solid var(--line-soft); font-size:15px;
+               display:flex; align-items:center; gap:10px; }
+  .sect > h2 span { font-size:11px; font-weight:650; color:var(--ink-3); letter-spacing:.06em; text-transform:uppercase; }
+  .pad { padding:22px; }
+
+  .sw { border-radius:9px; padding:12px; height:96px; display:flex; flex-direction:column; justify-content:space-between;
+        border:1px solid rgba(15,23,42,.07); }
+  .sw b { font-size:12.5px; display:block; }
+  .sw code { font-family:var(--mono); font-size:11.5px; opacity:.85; }
+  .sw-row { display:grid; grid-template-columns:repeat(6,1fr); gap:10px; }
+  .sw-cap { font-size:10.5px; letter-spacing:.07em; text-transform:uppercase; font-weight:700; margin-bottom:9px; color:var(--ink-3); }
+
+  .type-row { display:grid; grid-template-columns:150px 1fr; gap:20px; align-items:baseline;
+              padding:13px 0; border-bottom:1px solid var(--line-soft); }
+  .type-row:last-child { border-bottom:0; }
+  .type-meta { font-family:var(--mono); font-size:11.5px; color:var(--ink-3); }
+  .type-spec { font-size:12.5px; color:var(--ink-3); margin-top:3px; }
+
+  .demo-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .demo-cell { border:1px dashed var(--line); border-radius:9px; padding:15px; background:var(--bg); }
+  .demo-lab { font-family:var(--mono); font-size:11px; color:var(--ink-3); margin-top:11px; }
+
+  .tok { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .tok-item { background:var(--bg); border:1px solid var(--line); border-radius:9px; padding:14px; }
+  .tok-item .t-k { font-size:12px; font-weight:650; color:var(--ink-2); }
+  .tok-item .t-v { font-family:var(--mono); font-size:16px; margin-top:5px; }
+  .bar { height:9px; border-radius:99px; background:var(--primary); margin-top:9px; }
+  .shadow-demo { height:44px; background:#fff; border:1px solid var(--line); border-radius:9px; display:grid;
+                 place-items:center; font-size:12px; color:var(--ink-3); }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <div>
+      <img src="assets/logo.svg" width="230" alt="DentalSoft">
+      <p class="muted" style="font-size:13.5px;margin-top:8px">Charte graphique — chapitre 3 · thème, palette, composants</p>
+    </div>
+    <div class="muted" style="text-align:right;font-size:12.5px">
+      Version 1.0 · 30/10/2026<br>Support : navigateur récent, poste du cabinet
+    </div>
+  </div>
+
+  <!-- ================= COULEURS ================= -->
+  <section class="sect">
+    <h2>1 — Palette <span>couleurs</span></h2>
+    <div class="pad">
+
+      <div class="sw-cap">Couleur principale — identité DentalSoft</div>
+      <div class="sw-row" style="grid-template-columns:repeat(4,1fr)">
+        <div class="sw" style="background:#1F7C8A;color:#fff"><b>Principale claire</b><code>#1F7C8A</code></div>
+        <div class="sw" style="background:#1B6E7A;color:#fff"><b>Principale</b><code>#1B6E7A</code></div>
+        <div class="sw" style="background:#12515B;color:#fff"><b>Principale foncée</b><code>#12515B</code></div>
+        <div class="sw" style="background:#E4F0F2;color:#12515B"><b>Principale teintée</b><code>#E4F0F2</code></div>
+      </div>
+
+      <div class="sw-cap" style="margin-top:22px">Accent — points d’attention uniquement (impayés, absents)</div>
+      <div class="sw-row" style="grid-template-columns:repeat(3,1fr)">
+        <div class="sw" style="background:#F2A65A;color:#4A2C05"><b>Accent</b><code>#F2A65A</code></div>
+        <div class="sw" style="background:#0F172A;color:#fff"><b>Texte principal</b><code>#0F172A</code></div>
+        <div class="sw" style="background:#64748B;color:#fff"><b>Texte secondaire</b><code>#64748B</code></div>
+      </div>
+
+      <div class="sw-cap" style="margin-top:22px">Sémantique — états système</div>
+      <div class="sw-row">
+        <div class="sw" style="background:#15803D;color:#fff"><b>Succès</b><code>#15803D</code></div>
+        <div class="sw" style="background:#B45309;color:#fff"><b>Attention</b><code>#B45309</code></div>
+        <div class="sw" style="background:#B91C1C;color:#fff"><b>Erreur</b><code>#B91C1C</code></div>
+        <div class="sw" style="background:#1D4ED8;color:#fff"><b>Information</b><code>#1D4ED8</code></div>
+        <div class="sw" style="background:#E2E8F0;color:#334155"><b>Neutre</b><code>#E2E8F0</code></div>
+        <div class="sw" style="background:#F6F8FA;color:#334155"><b>Fond</b><code>#F6F8FA</code></div>
+      </div>
+
+      <div class="sw-cap" style="margin-top:22px">Statuts de rendez-vous (BF-26) — une couleur = un statut, partout</div>
+      <div class="row wrap" style="gap:8px">
+        <span class="badge b-planifie">Planifié</span>
+        <span class="badge b-confirme">Confirmé</span>
+        <span class="badge b-honore">Honoré</span>
+        <span class="badge b-absent">Absent</span>
+        <span class="badge b-annule">Annulé</span>
+        <span class="muted" style="font-size:12.5px;margin-left:8px">→ mêmes codes couleur sur le planning,
+          la liste du jour, le dossier patient et la facture.</span>
+      </div>
+
+      <div class="alert alert-info" style="margin-top:18px">
+        <span style="font-size:15px">ℹ</span>
+        <div><b>Règle d’usage.</b> Le teal porte l’identité et l’action ; l’ambre signale
+          <i>un manque à gagner</i> (impayé, absent) ; le rouge est réservé à l’erreur et au refus
+          système. Aucune couleur n’est utilisée seule : chaque état est doublé d’un libellé
+          (accessibilité + impression N&amp;B).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TYPOGRAPHIE ================= -->
+  <section class="sect">
+    <h2>2 — Typographie <span>polices &amp; échelle</span></h2>
+    <div class="pad">
+      <div class="type-row">
+        <div>
+          <div class="type-meta">Inter</div>
+          <div class="type-spec">Toute l’interface.<br>Repli système : Segoe UI → system-ui → Arial.</div>
+        </div>
+        <div>
+          <h1>Titre d’écran — Tableau de bord</h1>
+          <div class="type-spec">Inter 20 px · graisse 650 · interlettrage −0,01em</div>
+        </div>
+      </div>
+      <div class="type-row">
+        <div><div class="type-meta">Inter 16 px</div><div class="type-spec">Titre de carte</div></div>
+        <div><h2>Rendez-vous du jour</h2><div class="type-spec">Inter 16 px · graisse 650</div></div>
+      </div>
+      <div class="type-row">
+        <div><div class="type-meta">Inter 14 px</div><div class="type-spec">Corps de texte, tableaux</div></div>
+        <div><p>Sophie Marchand — carie profonde dent 26 (FDI), atteinte pulpaire non confirmée.</p>
+             <div class="type-spec">Inter 14 px · interligne 1,5</div></div>
+      </div>
+      <div class="type-row">
+        <div><div class="type-meta">Inter 12,5 px</div><div class="type-spec">Libellés de champs, aides</div></div>
+        <div><span class="label">Motif de consultation <span class="req">*</span></span>
+             <div class="type-spec">Inter 12,5 px · graisse 600 · gris secondaire</div></div>
+      </div>
+      <div class="type-row">
+        <div><div class="type-meta">Cascadia Mono / Consolas</div>
+             <div class="type-spec">Numéros, montants, heures, codes FDI — chiffres tabulaires</div></div>
+        <div><span class="mono" style="font-size:17px;font-weight:650">FA-2026-000125 &nbsp;·&nbsp; 170,00 € &nbsp;·&nbsp; 09:15 &nbsp;·&nbsp; dent 26</span>
+             <div class="type-spec">Alignement vertical des colonnes de montants garanti</div></div>
+      </div>
+      <p class="field-hint" style="margin-top:14px">
+        <b>Pourquoi monospace pour les nombres :</b> une colonne de montants justifiée à droite reste
+        lisible ligne à ligne, ce que « Inter » seul ne garantit pas.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= COMPOSANTS ================= -->
+  <section class="sect">
+    <h2>3 — Composants <span>style des composants</span></h2>
+    <div class="pad">
+
+      <div class="sw-cap">Boutons</div>
+      <div class="demo-grid">
+        <div class="demo-cell">
+          <button class="btn btn-primary">Enregistrer</button>
+          <div class="demo-lab">btn-primary — action principale,<br>une seule par écran</div>
+        </div>
+        <div class="demo-cell">
+          <button class="btn btn-ghost">Annuler</button>
+          <div class="demo-lab">btn-ghost — action secondaire</div>
+        </div>
+        <div class="demo-cell">
+          <button class="btn btn-danger-ghost">Annuler la facture</button>
+          <div class="demo-lab">danger — action destructive<br>jamais en aplat</div>
+        </div>
+        <div class="demo-cell">
+          <button class="btn btn-primary btn-sm">Valider</button> <button class="btn btn-ghost btn-sm">Voir</button>
+          <div class="demo-lab">btn-sm — actions de ligne</div>
+        </div>
+      </div>
+
+      <div class="sw-cap" style="margin-top:24px">Champs de formulaire</div>
+      <div class="demo-grid">
+        <div class="demo-cell">
+          <label class="label">Nom <span class="req">*</span></label>
+          <input class="input" value="Marchand">
+          <div class="demo-lab">Champ normal</div>
+        </div>
+        <div class="demo-cell">
+          <label class="label">Début <span class="req">*</span></label>
+          <input class="input is-error" value="10:00">
+          <div class="demo-lab">is-error — bordure + message dédié</div>
+        </div>
+        <div class="demo-cell">
+          <label class="label">Praticien</label>
+          <select class="select"><option>Dr Nguyen</option></select>
+          <div class="demo-lab">Liste déroulante</div>
+        </div>
+        <div class="demo-cell">
+          <label class="label">Observations</label>
+          <textarea class="textarea" placeholder="Saisie libre…"></textarea>
+          <div class="demo-lab">Zone de texte</div>
+        </div>
+      </div>
+
+      <div class="sw-cap" style="margin-top:24px">Alertes &amp; retours système (BNF-E3)</div>
+      <div class="stack">
+        <div class="alert alert-ok"><span style="font-size:15px">✓</span>
+          <div><b>Rendez-vous enregistré.</b> Le créneau du 4 novembre à 10:00 est réservé pour Dr Nguyen.</div></div>
+        <div class="alert alert-danger"><span style="font-size:15px">✕</span>
+          <div><b>Créneau déjà occupé.</b> Choisissez une autre heure — votre saisie est conservée.</div></div>
+        <div class="alert alert-warn"><span style="font-size:15px">⚠</span>
+          <div><b>Solde de 70,00 € attendu</b> sur la facture FA-2026-000125, échéance du 13/11/2026.</div></div>
+        <div class="alert alert-info"><span style="font-size:15px">ℹ</span>
+          <div><b>Aucune consultation pour ce rendez-vous.</b> Ouvrez la saisie depuis le planning (BF-30).</div></div>
+      </div>
+
+      <div class="sw-cap" style="margin-top:24px">Tableau &amp; état vide</div>
+      <div class="card" style="box-shadow:none">
+        <div class="card-body tight">
+          <table class="tbl">
+            <thead><tr><th>Patient</th><th>Prochain RDV</th><th>Statut</th><th class="right">Solde</th></tr></thead>
+            <tbody>
+              <tr><td class="cell-primary">Amel Benali</td><td class="num">04/11/2026 08:00</td>
+                  <td><span class="badge b-honore">Honoré</span></td><td class="right num">0,00 €</td></tr>
+              <tr><td class="cell-primary">Karim Haddad</td><td class="num">04/11/2026 11:00</td>
+                  <td><span class="badge b-confirme">Confirmé</span></td>
+                  <td class="right num" style="color:var(--warn);font-weight:650">450,00 €</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;box-shadow:none">
+        <div class="empty">
+          <div class="big">🗓</div>
+          <div style="font-weight:650;color:var(--ink-2)">Aucun rendez-vous ce jour-là</div>
+          <div style="font-size:13px;margin-top:4px">Le premier créneau libre commence à 08:00.</div>
+          <button class="btn btn-primary btn-sm" style="margin-top:14px">+ Créer un rendez-vous</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TOKENS ================= -->
+  <section class="sect">
+    <h2>4 — Jetons de conception <span>tokens</span></h2>
+    <div class="pad">
+      <div class="tok">
+        <div class="tok-item"><div class="t-k">Rayon des coins</div><div class="t-v">6 / 8 / 12 px</div>
+          <div class="bar" style="width:60%;border-radius:8px"></div>
+          <div class="type-spec">Champs 8 px · cartes 12 px · pastilles 999 px</div></div>
+        <div class="tok-item"><div class="t-k">Espacement de base</div><div class="t-v">4 px</div>
+          <div class="bar" style="width:100%"></div>
+          <div class="type-spec">Pas de 4 : 8 · 12 · 16 · 20 · 24 · 40</div></div>
+        <div class="tok-item"><div class="t-k">Ombre</div><div class="t-v">1 px / 3 px</div>
+          <div class="shadow-demo" style="box-shadow:var(--shadow)">Carte sur fond gris</div></div>
+      </div>
+
+      <div class="tok" style="margin-top:14px">
+        <div class="tok-item"><div class="t-k">Barre latérale</div><div class="t-v">232 px</div>
+          <div class="type-spec">Fixe sur tous les écrans authentifiés</div></div>
+        <div class="tok-item"><div class="t-k">Barre supérieure</div><div class="t-v">56 px</div>
+          <div class="type-spec">Fil d’Ariane + recherche patient persistante</div></div>
+        <div class="tok-item"><div class="t-k">Pagination</div><div class="t-v">20 / page</div>
+          <div class="type-spec">BNF-P3 — identique sur patients, RDV, factures</div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

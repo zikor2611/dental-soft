@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>DentalSoft — Facture</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-nav="fac" data-crumb="Factures › FA-2026-000125">
+<div id="shell"></div>
+
+<div id="page">
+
+  <div class="page-head no-print">
+    <div class="grow">
+      <div class="row" style="gap:10px">
+        <h1>Facture <span class="mono">FA-2026-000125</span></h1>
+        <span class="badge b-partielle">Partiellement payée</span>
+      </div>
+      <p class="hint">Émise le 30/10/2026 par Marie Lambert · liée à la consultation du 30/10/2026 (Dr Nguyen).</p>
+    </div>
+    <div class="row">
+      <button class="btn btn-ghost">Annuler la facture</button>
+      <button class="btn btn-ghost">Imprimer / PDF</button>
+      <button class="btn btn-primary">+ Enregistrer un paiement</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="invoice-head">
+      <div>
+        <img src="assets/logo.svg" width="190" alt="DentalSoft" style="margin-bottom:14px">
+        <div style="font-size:13.5px;line-height:1.7;color:var(--ink-2)">
+          <b style="color:var(--ink)">Cabinet Dentaire Marseille Centre</b><br>
+          42 boulevard Baille, 13005 Marseille<br>
+          Tél. 04 91 33 12 40 · SIRET 812 447 903 00018
+        </div>
+      </div>
+
+      <div style="text-align:right">
+        <div class="invoice-no">FA-2026-000125</div>
+        <div class="muted" style="font-size:13px;margin-top:4px">Date d’émission : 30 octobre 2026</div>
+        <div class="muted" style="font-size:13px">Échéance : 13 novembre 2026</div>
+        <div style="margin-top:12px"><span class="badge b-partielle">Partiellement payée</span></div>
+      </div>
+    </div>
+
+    <div class="card-body" style="padding-top:0">
+      <div class="grid-2" style="margin-bottom:22px">
+        <div>
+          <div class="idt" style="font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);font-weight:650">Patient</div>
+          <div style="font-size:14.5px;font-weight:650;margin-top:4px">Sophie MARCHAND</div>
+          <div class="muted" style="font-size:13px">18 rue des Lilas, 13006 Marseille<br>
+            CIN 84 221 907 · dossier n° 1042</div>
+        </div>
+        <div>
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);font-weight:650">Consultation facturée</div>
+          <div style="font-size:14.5px;font-weight:650;margin-top:4px">30/10/2026 09:15 — Dr Nguyen</div>
+          <div class="muted" style="font-size:13px">Carie profonde dent 26 (FDI)
+            · <a href="consultation.html">voir le compte-rendu</a></div>
+        </div>
+      </div>
+
+      <!-- BF-40 : lignes figées, copiées au moment de l'émission -->
+      <table class="tbl">
+        <thead>
+          <tr><th>Désignation</th><th>Dent</th><th class="right">Quantité</th>
+              <th class="right">Prix unitaire</th><th class="right">Montant</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="cell-primary">Détartrage complet, deux arcades</div>
+                <div class="cell-secondary">Prix figé à l’émission — indépendant du catalogue</div></td>
+            <td class="mono muted">—</td>
+            <td class="right num">1</td><td class="right num">60,00 €</td><td class="right num">60,00 €</td>
+          </tr>
+          <tr>
+            <td><div class="cell-primary">Composite esthétique, 2 faces</div>
+                <div class="cell-secondary">Prix figé à l’émission — indépendant du catalogue</div></td>
+            <td class="mono"><b>26</b></td>
+            <td class="right num">1</td><td class="right num">85,00 €</td><td class="right num">85,00 €</td>
+          </tr>
+          <tr>
+            <td><div class="cell-primary">Anesthésie locale, kartage</div>
+                <div class="cell-secondary">Prix figé à l’émission — indépendant du catalogue</div></td>
+            <td class="mono muted">—</td>
+            <td class="right num">1</td><td class="right num">25,00 €</td><td class="right num">25,00 €</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="row" style="align-items:flex-start;margin-top:20px;gap:40px">
+        <div class="grow">
+          <div class="alert alert-info" style="max-width:560px">
+            <span style="font-size:15px">ℹ</span>
+            <div><b>Pas de TVA appliquée</b> dans cette V1 : le sujet ne spécifie ni taux ni régime de
+              facturation nationale (exclu du périmètre §1.3). À valider avant toute mise en production.</div>
+          </div>
+        </div>
+
+        <!-- BF-44 : soldes -->
+        <div class="totals">
+          <div class="t-row"><span>Total facture</span><span class="mono">170,00 €</span></div>
+          <div class="t-row"><span>Total encaissé</span><span class="mono" style="color:var(--ok);font-weight:650">100,00 €</span></div>
+          <div class="t-grand"><span>Solde restant</span><span class="amount" style="color:var(--danger)">70,00 €</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="align-items:start">
+    <!-- BF-43 : paiements partiels -->
+    <div class="card">
+      <div class="card-head"><div class="grow"><h2>Paiements enregistrés</h2></div>
+        <button class="btn btn-ghost btn-sm">+ Ajouter</button></div>
+      <div class="card-body tight">
+        <table class="tbl">
+          <thead><tr><th>Date</th><th>Mode</th><th>Référence</th><th class="right">Montant</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="num">30/10/2026 10:04</td>
+              <td><span class="badge b-plain" style="background:var(--slate-bg);color:var(--ink-2)">Carte</span></td>
+              <td class="mono muted">CB •••• 4417</td>
+              <td class="right num" style="font-weight:650">100,00 €</td>
+            </tr>
+            <tr>
+              <td class="num">—</td>
+              <td colspan="2" class="muted">Aucun autre paiement — solde attendu d’ici le 13/11/2026</td>
+              <td class="right muted">—</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="pager">
+          <span class="muted" style="font-size:12.5px">Contrainte : Σ paiements ≤ montant total (§2.4)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="alert alert-warn">
+        <span style="font-size:15px">⚠</span>
+        <div><b>Solde de 70,00 € attendu.</b> Le statut repasse automatiquement de
+          <span class="mono">PARTIELLEMENT_PAYEE</span> à <span class="mono">PAYEE</span>
+          lorsque la somme des paiements atteint 170,00 € (BF-44).</div>
+      </div>
+      <div class="alert alert-info">
+        <span style="font-size:15px">ℹ</span>
+        <div><b>Une consultation ne peut avoir qu’une facture non annulée</b> (BF-42).
+          En cas d’erreur, la facture se <b>annule</b> sans être supprimée : le compte-rendu reste
+          traçable et la consultation redevient facturable (BF-45).</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="assets/_shell.js"></script>
+</body>
+</html>

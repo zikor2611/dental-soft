@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>DentalSoft — Tableau de bord</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-nav="dash" data-crumb="Tableau de bord">
+<div id="shell"></div>
+
+<div id="page">
+
+  <div class="page-head">
+    <div class="grow">
+      <h1>Tableau de bord</h1>
+      <p class="hint">Vendredi 30 octobre 2026 — vue <b>Secrétaire</b> : tous les praticiens.</p>
+    </div>
+    <div class="row">
+      <button class="btn btn-ghost">Imprimer la journée</button>
+      <button class="btn btn-primary">+ Nouveau rendez-vous</button>
+    </div>
+  </div>
+
+  <!-- BF-51 : factures avec solde > 0 -->
+  <div class="alert alert-warn">
+    <span style="font-size:15px">⚠</span>
+    <div><b>3 factures présentent un solde dû</b> — 1&nbsp;240,00&nbsp;€ au total.
+      Dont <span class="mono">FA-2026-000117</span> échue depuis 12 jours.
+      <a href="facture.html" style="margin-left:6px;font-weight:650">Voir les impayés →</a></div>
+  </div>
+
+  <!-- BF-50 / BF-52 -->
+  <div class="grid-4">
+    <div class="kpi is-brand">
+      <div class="k-label">RDV du jour</div>
+      <div class="k-value">8</div>
+      <div class="k-foot">5 confirmés · 1 absent · 2 planifiés</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">En attente de saisie</div>
+      <div class="k-value">2</div>
+      <div class="k-foot">RDV honorés sans consultation (BF-30)</div>
+    </div>
+    <div class="kpi is-accent">
+      <div class="k-label">Impayés</div>
+      <div class="k-value">1 240 €</div>
+      <div class="k-foot">3 factures à solde &gt; 0</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Patients ce mois</div>
+      <div class="k-value">12</div>
+      <div class="k-foot">+4 vs septembre (BF-52)</div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="grid-template-columns: 1.55fr 1fr; align-items:start">
+
+    <!-- BF-50 -->
+    <div class="card">
+      <div class="card-head">
+        <div class="grow"><h2>Rendez-vous du jour</h2></div>
+        <span class="chip is-on">Tous praticiens</span>
+        <span class="chip">Dr Nguyen</span>
+        <span class="chip">Dr Rossi</span>
+      </div>
+      <div class="card-body tight">
+        <div class="rdvs">
+          <div class="rdv-row">
+            <div class="rdv-time">08:30<small>30 min</small></div>
+            <div>
+              <div class="cell-primary">Amel Benali</div>
+              <div class="cell-secondary">Dr Nguyen · Contrôle + détartrage · Dossier n° 1042</div>
+            </div>
+            <div class="row"><span class="badge b-honore">Honoré</span><button class="btn btn-ghost btn-sm">Consultation</button></div>
+          </div>
+          <div class="rdv-row">
+            <div class="rdv-time">09:15<small>45 min</small></div>
+            <div>
+              <div class="cell-primary">Thomas Rivière</div>
+              <div class="cell-secondary">Dr Nguyen · Soin dent 26 (FDI) · Allergie : pénicilline</div>
+            </div>
+            <div class="row"><span class="badge b-honore">Honoré</span><button class="btn btn-ghost btn-sm">Consultation</button></div>
+          </div>
+          <div class="rdv-row" style="background:var(--primary-tint)">
+            <div class="rdv-time">10:00<small>30 min</small></div>
+            <div>
+              <div class="cell-primary">Sophie Marchand <span class="badge b-absent" style="margin-left:6px">Absent</span></div>
+              <div class="cell-secondary">Dr Rossi · Prothèse · Motif d’absence : non signalé</div>
+            </div>
+            <div class="row"><button class="btn btn-ghost btn-sm">Replanifier</button></div>
+          </div>
+          <div class="rdv-row">
+            <div class="rdv-time">10:45<small>60 min</small></div>
+            <div>
+              <div class="cell-primary">Karim Haddad</div>
+              <div class="cell-secondary">Dr Rossi · Couronne dent 36 (FDI) · <b>Confirmé par téléphone</b></div>
+            </div>
+            <div class="row"><span class="badge b-confirme">Confirmé</span></div>
+          </div>
+          <div class="rdv-row">
+            <div class="rdv-time">14:00<small>30 min</small></div>
+            <div>
+              <div class="cell-primary">Léa Fontaine</div>
+              <div class="cell-secondary">Dr Nguyen · Détartrage · Nouveau patient</div>
+            </div>
+            <div class="row"><span class="badge b-planifie">Planifié</span></div>
+          </div>
+          <div class="rdv-row">
+            <div class="rdv-time">15:30<small>45 min</small></div>
+            <div>
+              <div class="cell-primary">Marc Delaunay</div>
+              <div class="cell-secondary">Dr Rossi · Extraction dent 48 (FDI)</div>
+            </div>
+            <div class="row"><span class="badge b-planifie">Planifié</span></div>
+          </div>
+        </div>
+        <div class="pager">
+          <span class="muted" style="font-size:12.5px">6 rendez-vous affichés sur 8</span>
+          <span class="grow"></span>
+          <a href="planning.html" style="font-size:13px;font-weight:650">Ouvrir le planning complet →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <!-- BF-51 -->
+      <div class="card">
+        <div class="card-head"><div class="grow"><h2>Factures à régulariser</h2></div></div>
+        <div class="card-body tight">
+          <table class="tbl">
+            <thead><tr><th>Facture</th><th>Patient</th><th class="right">Solde</th></tr></thead>
+            <tbody>
+              <tr><td class="num">FA-2026-000117</td><td class="cell-primary">S. Marchand</td><td class="right num" style="color:var(--danger);font-weight:700">640,00 €</td></tr>
+              <tr><td class="num">FA-2026-000121</td><td class="cell-primary">K. Haddad</td><td class="right num" style="color:var(--warn);font-weight:700">450,00 €</td></tr>
+              <tr><td class="num">FA-2026-000124</td><td class="cell-primary">M. Delaunay</td><td class="right num" style="color:var(--warn);font-weight:700">150,00 €</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- BF-52 -->
+      <div class="card">
+        <div class="card-head"><div class="grow"><h2>Patients récents</h2></div>
+          <a href="patients.html" style="font-size:13px;font-weight:650">Tout voir</a></div>
+        <div class="card-body tight">
+          <table class="tbl">
+            <tbody>
+              <tr><td><div class="cell-primary">Léa Fontaine</div><div class="cell-secondary">Créé le 29/10 · CIN 84 221 907</div></td><td class="right"><span class="badge b-plain" style="background:var(--ok-bg);color:var(--ok)">Actif</span></td></tr>
+              <tr><td><div class="cell-primary">Yanis Moreau</div><div class="cell-secondary">Créé le 27/10 · pas de CIN</div></td><td class="right"><span class="badge b-plain" style="background:var(--ok-bg);color:var(--ok)">Actif</span></td></tr>
+              <tr><td><div class="cell-primary">Claire Vasseur</div><div class="cell-secondary">Créé le 24/10 · CIN 11 554 382</div></td><td class="right"><span class="badge b-plain" style="background:var(--slate-bg);color:var(--ink-2)">Archivé</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="assets/_shell.js"></script>
+</body>
+</html>
