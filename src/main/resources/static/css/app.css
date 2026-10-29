@@ -293,6 +293,20 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 .rdv-time { font-family: var(--mono); font-weight: 650; font-size: 13.5px; color: var(--ink); }
 .rdv-time small { display: block; color: var(--ink-3); font-weight: 500; font-size: 11.5px; }
 
+/* --- Dossier patient (maquette patient-fiche) : identité et timeline --- */
+.idgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 26px; }
+.idt { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); font-weight: 650; }
+.idv { font-size: 14px; margin-top: 3px; font-weight: 550; }
+.clin { background: var(--primary-tint); border: 1px solid #CBE2E6; border-radius: var(--r); padding: 14px 16px; }
+.clin h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--primary-dark); margin-bottom: 8px; }
+.clin p { font-size: 13.5px; line-height: 1.6; color: var(--ink-2); white-space: pre-line; }
+.timeline { position: relative; padding-left: 22px; }
+.timeline::before { content: ""; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+.tl-item { position: relative; padding-bottom: 16px; }
+.tl-item::before { content: ""; position: absolute; left: -22px; top: 5px; width: 10px; height: 10px; border-radius: 50%;
+                   background: var(--surface); border: 2px solid var(--primary); }
+.tl-date { font-size: 11.5px; color: var(--ink-3); font-family: var(--mono); }
+
 /* --- Planning hebdomadaire --- */
 .cal { display: grid; grid-template-columns: 60px repeat(5, 1fr); font-size: 12.5px; }
 .cal-head {

@@ -5,8 +5,19 @@ package com.dentalsoft.domain;
  * contrainte CHECK ck_patient_sexe du schéma MySQL.
  */
 public enum Sexe {
-    F,
-    M,
-    AUTRE,
-    NON_RENSEIGNE
+    F("Féminin"),
+    M("Masculin"),
+    AUTRE("Autre"),
+    NON_RENSEIGNE("Non renseigné");
+
+    private final String libelle;
+
+    Sexe(String libelle) {
+        this.libelle = libelle;
+    }
+
+    /** Libellé français pour les listes déroulantes de saisie. */
+    public String getLibelle() {
+        return libelle;
+    }
 }

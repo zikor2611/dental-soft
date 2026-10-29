@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head(${titrePage})}"></head>
+<body>
+<div class="shell">
+  <div th:replace="~{fragments/shell :: sidebar('pat')}"></div>
+  <div class="main">
+    <div th:replace="~{fragments/shell :: topbar(${fil})}"></div>
+
+    <div class="content" style="max-width:820px">
+
+      <div class="page-head">
+        <div class="grow">
+          <h1 th:text="${titrePage}">Titre</h1>
+          <p class="hint" th:if="${!creation and cible != null}"
+             th:text="${'Dossier n° ' + cible.id + (cible.actif ? ' — actif' : ' — archivé')}">Dossier</p>
+          <p class="hint" th:if="${creation}">
+            Identité et contact (BF-10) — la CIN est optionnelle.</p>
+        </div>
+      </div>
+
+      <div class="alert alert-warn" th:if="${erreurGeneral != null}"
+           th:text="${erreurGeneral}">Erreur</div>
+
+      <div class="card">
+        <div class="card-body">
+          <form th:action="${creation} ? @{/patients} : @{/patients/{id}(id=${cible.id})}"
+                method="post">
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <div class="field">
+                <label class="label" for="nom">Nom <span class="req">*</span></label>
+                <input class="input" id="nom" th:field="*{nom}" type="text" maxlength="80"
+                       th:classappend="${#fields.hasErrors('nom')} ? ' is-error'">
+                <p class="field-hint" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}">Erreur</p>
+              </div>
+              <div class="field">
+                <label class="label" for="prenom">Prénom <span class="req">*</span></label>
+                <input class="input" id="prenom" th:field="*{prenom}" type="text" maxlength="80"
+                       th:classappend="${#fields.hasErrors('prenom')} ? ' is-error'">
+                <p class="field-hint" th:if="${#fields.hasErrors('prenom')}" th:errors="*{prenom}">Erreur</p>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+              <div class="field">
+                <label class="label" for="dateNaissance">Date de naissance</label>
+                <input class="input" id="dateNaissance" th:field="*{dateNaissance}" type="date"
+                       th:classappend="${#fields.hasErrors('dateNaissance')} ? ' is-error'">
+                <p class="field-hint" th:if="${#fields.hasErrors('dateNaissance')}" th:errors="*{dateNaissance}">Erreur</p>
+              </div>
+              <div class="field">
+                <label class="label" for="sexe">Sexe <span class="req">*</span></label>
+                <select class="select" id="sexe" th:field="*{sexe}">
+                  <option th:each="s : ${sexes}" th:value="${s}" th:text="${s.libelle}">Sexe</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="label" for="cin">CIN</label>
+                <input class="input" id="cin" th:field="*{cin}" type="text" maxlength="20"
+                       th:classappend="${#fields.hasErrors('cin')} ? ' is-error'">
+                <p class="field-hint" th:if="${#fields.hasErrors('cin')}" th:errors="*{cin}">Erreur</p>
+                <p class="field-hint" th:unless="${#fields.hasErrors('cin')}">
+                  Optionnelle — normalisée, unique parmi les patients actifs (BF-14, RG6).</p>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <div class="field">
+                <label class="label" for="telephone">Téléphone</label>
+                <input class="input" id="telephone" th:field="*{telephone}" type="text" maxlength="30">
+              </div>
+              <div class="field">
+                <label class="label" for="email">E-mail</label>
+                <input class="input" id="email" th:field="*{email}" type="email" maxlength="180"
+                       th:classappend="${#fields.hasErrors('email')} ? ' is-error'">
+                <p class="field-hint" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Erreur</p>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:2fr 1fr;gap:14px">
+              <div class="field">
+                <label class="label" for="adresse">Adresse</label>
+                <input class="input" id="adresse" th:field="*{adresse}" type="text" maxlength="255">
+              </div>
+              <div class="field">
+                <label class="label" for="groupeSanguin">Groupe sanguin</label>
+                <input class="input" id="groupeSanguin" th:field="*{groupeSanguin}" type="text"
+                       maxlength="5" placeholder="ex. A+">
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="antecedents">Antécédents</label>
+              <textarea class="textarea" id="antecedents" th:field="*{antecedents}" rows="3"
+                        maxlength="2000"></textarea>
+            </div>
+
+            <div class="field">
+              <label class="label" for="allergies">Allergies</label>
+              <textarea class="textarea" id="allergies" th:field="*{allergies}" rows="3"
+                        maxlength="2000"></textarea>
+              <p class="field-hint">Lus par le dentiste avant toute saisie clinique (BF-30).</p>
+            </div>
+
+            <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px">
+              <a class="btn btn-ghost"
+                 th:href="${creation} ? @{/patients} : @{/patients/{id}(id=${cible.id})}">Annuler</a>
+              <button class="btn btn-primary" type="submit"
+                      th:text="${creation} ? 'Créer la fiche' : 'Enregistrer'">Enregistrer</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head('Patients')}"></head>
+<body>
+<div class="shell">
+  <div th:replace="~{fragments/shell :: sidebar('pat')}"></div>
+  <div class="main">
+    <div th:replace="~{fragments/shell :: topbar('Patients')}"></div>
+
+    <div class="content" style="max-width:1180px">
+
+      <div class="page-head">
+        <div class="grow">
+          <h1>Patients</h1>
+          <p class="hint">Recherche indexée par nom, téléphone ou CIN (BF-12, BNF-P2) —
+            20 fiches par page (BNF-P3).</p>
+        </div>
+        <!-- action secondaire : la recherche précède la création (BNF-E2) -->
+        <a class="btn btn-ghost" th:href="@{/patients/nouveau}">+ Nouveau patient</a>
+      </div>
+
+      <div class="alert alert-ok" th:if="${message != null}" th:text="${message}">Message</div>
+
+      <div class="card">
+        <div class="card-body">
+          <!-- BF-12 : recherche explicite ; l'état courant est conservé par un champ caché. -->
+          <form th:action="@{/patients}" method="get">
+            <input type="hidden" name="etat" th:value="${etat}">
+            <div class="row" style="gap:10px;align-items:flex-end">
+              <div class="grow">
+                <label class="label" for="q">Rechercher</label>
+                <input class="input" id="q" name="q" type="text" th:value="${q}"
+                       placeholder="Nom, prénom, téléphone ou CIN" maxlength="80">
+                <p class="field-hint">Nom, prénom, téléphone ou CIN — insensible à la casse.</p>
+              </div>
+              <div class="field" style="width:210px;margin-bottom:0">
+                <label class="label" for="fenetre">Dernier rendez-vous</label>
+                <select class="select" id="fenetre" name="fenetre">
+                  <option value="PEU_IMPORTE" th:selected="${fenetre == 'PEU_IMPORTE'}">Peu importe</option>
+                  <option value="30_JOURS" th:selected="${fenetre == '30_JOURS'}">30 derniers jours</option>
+                  <option value="SANS_RDV" th:selected="${fenetre == 'SANS_RDV'}">Sans rendez-vous</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" style="height:37px" type="submit">Rechercher</button>
+              <a class="btn btn-ghost" style="height:37px" th:href="@{/patients}">Réinitialiser</a>
+            </div>
+
+            <!-- Facettes d'état : elles ne filtrent que l'état, la recherche est conservée. -->
+            <div class="filters" style="margin-top:16px">
+              <a class="chip" th:classappend="${etat == 'TOUS'} ? ' is-on'"
+                 th:href="@{/patients(q=${q}, fenetre=${fenetre})}"
+                 th:text="'Tous (' + ${totalTous} + ')'">Tous</a>
+              <a class="chip" th:classappend="${etat == 'ACTIFS'} ? ' is-on'"
+                 th:href="@{/patients(q=${q}, fenetre=${fenetre}, etat='ACTIFS')}"
+                 th:text="'Actifs (' + ${totalActifs} + ')'">Actifs</a>
+              <a class="chip" th:classappend="${etat == 'ARCHIVES'} ? ' is-on'"
+                 th:href="@{/patients(q=${q}, fenetre=${fenetre}, etat='ARCHIVES')}"
+                 th:text="'Archivés (' + ${totalArchives} + ')'">Archivés</a>
+              <span class="muted" style="font-size:12.5px;margin-left:6px"
+                    th:text="${resultatTexte}">Résultats</span>
+            </div>
+          </form>
+        </div>
+
+        <!-- BF-13 : la ligne ouvre le dossier patient. -->
+        <div class="card-body tight">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Patient</th><th>Naissance</th><th>Téléphone</th><th>CIN</th>
+                <th>Dernier RDV</th><th>État</th><th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="l : ${lignes}" th:styleappend="${!l.patient.actif} ? 'opacity:.72'">
+                <td>
+                  <div class="cell-primary"
+                       th:text="${l.patient.nom + ', ' + l.patient.prenom}">Nom, Prénom</div>
+                  <div class="cell-secondary">
+                    <span th:text="'Dossier n° ' + ${l.patient.id}">Dossier n° 1</span>
+                    <span th:if="${l.patient.email != null}"
+                          th:text="' · ' + ${l.patient.email}"> · email</span>
+                    <span th:if="${l.patient.email == null}"> · sans e-mail</span>
+                  </div>
+                </td>
+                <td class="num" th:text="${l.naissanceTexte}">01/01/1970</td>
+                <td class="num" th:text="${l.patient.telephone != null} ? ${l.patient.telephone} : '—'">—</td>
+                <td class="num" th:text="${l.patient.cin != null} ? ${l.patient.cin} : '—'">—</td>
+                <td class="num" th:text="${l.dernierRdvTexte}">—</td>
+                <td>
+                  <span class="badge b-plain" style="background:var(--ok-bg);color:var(--ok)"
+                        th:if="${l.patient.actif}">Actif</span>
+                  <span class="badge b-plain" style="background:var(--slate-bg);color:var(--ink-2)"
+                        th:unless="${l.patient.actif}">Archivé</span>
+                </td>
+                <td class="right">
+                  <a class="btn btn-ghost btn-sm"
+                     th:href="@{/patients/{id}(id=${l.patient.id}, recherche=${q})}">Ouvrir le dossier</a>
+                </td>
+              </tr>
+              <tr th:if="${#lists.isEmpty(lignes)}">
+                <td colspan="7" class="cell-secondary">
+                  Aucune fiche ne correspond à la recherche. Modifiez les critères ou
+                  créez un <a th:href="@{/patients/nouveau}">nouveau patient</a>.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- BNF-P3 : pagination 20 fiches / page. -->
+          <div class="pager" th:if="${totalTous > 0}">
+            <span class="muted" style="font-size:12.5px"
+                  th:text="'Page ' + ${pageCourante} + ' sur ' + ${totalPages} + ' · 20 fiches par page'">Page</span>
+            <span class="grow"></span>
+            <th:block th:each="lien : ${pages}">
+              <a class="pg" th:if="${lien.url != null}" th:href="${lien.url}"
+                 th:text="${lien.texte}" th:classappend="${lien.texte == #strings.toString(pageCourante)} ? ' is-on'">1</a>
+              <span class="muted" th:unless="${lien.url != null}" th:text="${lien.texte}">…</span>
+            </th:block>
+          </div>
+        </div>
+      </div>
+
+      <!-- BF-15 : archiver ne supprime rien. -->
+      <div class="alert alert-info">
+        <span style="font-size:15px">ℹ</span>
+        <div><b>Archiver une fiche ne la supprime jamais.</b> L’historique (RDV, consultations,
+          factures) reste consultable et la CIN devient réutilisable pour un nouveau dossier
+          actif (BF-14 / BF-15). La suppression physique est interdite (BF-03).</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

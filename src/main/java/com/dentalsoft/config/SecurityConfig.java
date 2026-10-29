@@ -42,6 +42,9 @@ public class SecurityConfig {
                 .requestMatchers("/login", "/error", "/css/**", "/assets/**", "/logo.svg").permitAll()
                 // BF-03 / BF-04 : gestion des comptes réservée à l'administrateur.
                 .requestMatchers("/admin/**").hasRole("ADMIN")
+                // BF-15 : archivage d'une fiche patient — Sec. et Adm. selon le
+                // tableau BF-15 (le dentiste consulte et édite, n'archive pas).
+                .requestMatchers("/patients/*/archiver").hasAnyRole("ADMIN", "SECRETAIRE")
                 .anyRequest().authenticated())
             .formLogin(form -> form
                 .loginPage("/login")
