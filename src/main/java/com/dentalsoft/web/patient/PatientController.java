@@ -243,6 +243,29 @@ public class PatientController {
 
     // ------------------------------------------------------------ dossier
 
+    /**
+     * Autocomplétion du formulaire rendez-vous (UC20 : « Recherche par nom,
+     * prénom, téléphone ou CIN ») — réutilise la recherche indexée du BF-12,
+     * limitée aux patients actifs (8 propositions maximum, jamais de scan).
+     */
+    @GetMapping("/api/recherche")
+    @org.springframework.web.bind.annotation.ResponseBody
+    public java.util.List<OptionPatient> rechercheApi(@RequestParam(defaultValue = "") String q) {
+        if (q.isBlank()) {
+            return java.util.List.of();
+        }
+        return patientService.rechercher(q, "ACTIFS", "PEU_IMPORTE", 0)
+                .resultats().getContent().stream()
+                .limit(8)
+                .map(p -> new OptionPatient(p.getId(), labelRdv(p)))
+                .toList();
+    }
+
+    /** Phrase affichée dans le champ patient du formulaire rendez-vous. */
+    private static String labelRdv(Patient p) {
+        return com.dentalsoft.web.Labels.patient(p);
+    }
+
     /** BF-13 : identité, rendez-vous, consultations et factures du patient. */
     @GetMapping("/{id}")
     public String dossier(@PathVariable Long id,
@@ -328,6 +351,10 @@ public class PatientController {
     }
 
     // ------------------------------------------------------------ records
+
+    /** Option affichée par l’autocomplétion de recherche des patients. */
+    public record OptionPatient(Long id, String label) {
+    }
 
     /** Ligne de la table Patients, dates préformatées en français. */
     public record PatientLigne(Patient patient, String naissanceTexte,

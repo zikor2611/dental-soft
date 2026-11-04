@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head(${titrePage})}"></head>
+<body>
+<div class="shell">
+  <div th:replace="~{fragments/shell :: sidebar('rdv')}"></div>
+  <div class="main">
+    <div th:replace="~{fragments/shell :: topbar(${fil})}"></div>
+
+    <div class="content" style="max-width:1180px">
+
+      <div class="page-head">
+        <div class="grow">
+          <h1 th:text="${titrePage}">Titre</h1>
+          <p class="hint">UC20 — patient → praticien → créneau → motif
+            <span th:if="${!creation and cible != null}"
+                  th:text="' · RDV n° ' + ${cible.id} + ' — ' + ${cible.statut.libelle}"> · RDV</span></p>
+        </div>
+        <a class="btn btn-ghost" th:href="@{/rendez-vous}">Retour au planning</a>
+      </div>
+
+      <div class="alert alert-ok" th:if="${message != null}" th:text="${message}">Message</div>
+      <div class="alert alert-warn" th:if="${erreur != null}" th:text="${erreur}">Erreur</div>
+
+      <!-- BNF-E3 : erreur explicite, la saisie est conservée ci-dessous. -->
+      <div class="alert alert-danger" th:if="${erreurGeneral != null}">
+        <span style="font-size:15px">✕</span>
+        <div><b th:text="${erreurGeneral}">Créneau déjà occupé.</b></div>
+      </div>
+      <div class="alert alert-danger" th:if="${erreurGeneral == null and alerteConflit != null}">
+        <span style="font-size:15px">✕</span>
+        <div><b th:text="${alerteConflit}">Créneau déjà occupé.</b></div>
+      </div>
+
+      <div class="grid-2" style="align-items:start;grid-template-columns:1.5fr 1fr">
+
+        <div class="card">
+          <div class="card-head">
+            <div class="grow"><h2>Renseigner le rendez-vous</h2></div>
+            <span class="muted" style="font-size:12.5px"><span class="req" style="color:var(--danger)">*</span> obligatoire</span>
+          </div>
+
+          <div class="card-body">
+            <form th:action="${creation} ? @{/rendez-vous} : @{/rendez-vous/{id}(id=${cible.id})}"
+                  method="post">
+
+              <!-- BF-20 / UC20 : pas de RDV sans patient identifié (BF-12 en amont). -->
+              <div class="field">
+                <label class="label" for="pat">Patient <span class="req">*</span></label>
+                <input class="input" id="pat" type="text" autocomplete="off"
+                       th:value="${patientLibelle}"
+                       placeholder="Tapez un nom, un prénom, un téléphone ou une CIN…">
+                <input type="hidden" id="patientId" th:field="*{patientId}">
+                <div class="suggest" id="suggest" hidden></div>
+                <p class="field-hint">Recherche par nom, prénom, téléphone ou CIN. Pas de fiche trouvée ?
+                  <a th:href="@{/patients/nouveau}">Créer la fiche d’abord (BF-10)</a>.</p>
+                <p class="field-hint" th:if="${#fields.hasErrors('patientId')}" th:errors="*{patientId}">Erreur</p>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label class="label" for="praticienId">Praticien <span class="req">*</span></label>
+                  <select class="select" id="praticienId" th:field="*{praticienId}"
+                          th:classappend="${#fields.hasErrors('praticienId')} ? ' is-error'">
+                    <option value="">— Choisir —</option>
+                    <option th:each="p : ${praticienLignes}" th:value="${p.id}"
+                            th:text="${p.libelle}">Dr …</option>
+                  </select>
+                  <p class="field-hint" th:if="${#fields.hasErrors('praticienId')}" th:errors="*{praticienId}">Erreur</p>
+                </div>
+                <div class="field">
+                  <label class="label" for="date">Date <span class="req">*</span></label>
+                  <input class="input" id="date" type="date" th:field="*{date}"
+                         th:classappend="${#fields.hasErrors('date')} ? ' is-error'">
+                  <p class="field-hint" th:if="${#fields.hasErrors('date')}" th:errors="*{date}">Erreur</p>
+                  <p class="field-hint" th:unless="${#fields.hasErrors('date')}">Sélecteur de date — pas de saisie libre (BNF-E4).</p>
+                </div>
+              </div>
+
+              <div class="grid-3">
+                <div class="field">
+                  <label class="label" for="debut">Début <span class="req">*</span></label>
+                  <input class="input" id="debut" type="time" th:field="*{debut}"
+                         th:classappend="${#fields.hasErrors('debut') or alerteConflit != null or erreurGeneral != null} ? ' is-error' : ''">
+                  <p class="field-hint" th:if="${#fields.hasErrors('debut')}" th:errors="*{debut}">Erreur</p>
+                </div>
+                <div class="field">
+                  <label class="label" for="fin">Fin <span class="req">*</span></label>
+                  <input class="input" id="fin" type="time" th:field="*{fin}"
+                         th:classappend="${#fields.hasErrors('fin') or alerteConflit != null or erreurGeneral != null} ? ' is-error' : ''">
+                  <p class="field-hint" th:if="${#fields.hasErrors('fin')}" th:errors="*{fin}">Erreur</p>
+                  <p class="field-error" th:if="${alerteConflit != null or erreurGeneral != null}">
+                    Chevauchement détecté sur ce praticien.</p>
+                </div>
+                <div class="field">
+                  <label class="label" for="duree">Durée</label>
+                  <input class="input" id="duree" th:value="${dureeTexte}" readonly
+                         style="background:var(--bg);color:var(--ink-3)">
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="label" for="motif">Motif de consultation</label>
+                <textarea class="textarea" id="motif" th:field="*{motif}" rows="3" maxlength="255"
+                          placeholder="Ex. : douleur molaire inférieure droite, depuis 3 jours"></textarea>
+                <p class="field-hint">Visible sur le planning et repris comme point de départ
+                  de la consultation (BF-31).</p>
+              </div>
+
+              <div class="row" style="justify-content:flex-end;margin-top:18px">
+                <a class="btn btn-ghost"
+                   th:href="${creation} ? @{/rendez-vous/nouveau} : @{/rendez-vous/{id}/modifier(id=${cible.id})}">Réinitialiser</a>
+                <button class="btn btn-primary" type="submit"
+                        th:text="${creation} ? 'Enregistrer en « Planifié »' : 'Enregistrer'">Enregistrer</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="stack">
+          <!-- Aperçu du créneau : cohérence avec le planning. -->
+          <div class="card" th:if="${apercu != null}">
+            <div class="card-head"><div class="grow"><h2>Créneau demandé</h2></div></div>
+            <div class="card-body">
+              <div class="row" style="justify-content:space-between;align-items:flex-start">
+                <div>
+                  <div class="mono" style="font-size:23px;font-weight:750;letter-spacing:-.02em"
+                       th:text="${apercu.horaire}">10:00 – 10:45</div>
+                  <div class="muted" style="font-size:13px;margin-top:2px"
+                       th:text="${apercu.dateLongue}">Mercredi 4 novembre 2026</div>
+                </div>
+                <span class="badge b-planifie"
+                      th:unless="${!creation and cible != null}"
+                      th:text="'Planifié'">Planifié</span>
+                <span class="badge"
+                      th:if="${!creation and cible != null}"
+                      th:classappend="'b-' + ${cible.statut.name().toLowerCase()}"
+                      th:text="${cible.statut.libelle}">Statut</span>
+              </div>
+              <hr style="border:0;border-top:1px solid var(--line-soft);margin:14px 0">
+              <div class="stack" style="gap:9px;font-size:13.5px">
+                <div class="row" style="justify-content:space-between">
+                  <span class="muted">Praticien</span><b th:text="${apercu.praticienLibelle}">Dr X</b></div>
+                <div class="row" style="justify-content:space-between">
+                  <span class="muted">Patient</span><b th:text="${apercu.patientLibelle}">Patient</b></div>
+                <div class="row" style="justify-content:space-between">
+                  <span class="muted">Créé par</span>
+                  <b th:text="${apercu.creePar}">Moi</b></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" th:if="${occupation != null}">
+            <div class="card-head"><div class="grow"><h2>Occupation du praticien</h2></div></div>
+            <div class="card-body tight">
+              <table class="tbl">
+                <thead><tr><th>Heure</th><th>Patient</th><th>Statut</th></tr></thead>
+                <tbody>
+                  <tr th:each="o : ${occupation}" th:styleappend="${o.conflit} ? 'background:#FFF6F6'">
+                    <td class="num" th:text="${o.heure}">09:00 – 09:45</td>
+                    <td th:text="${o.patientLibelle}">Patient</td>
+                    <td><span class="badge" th:classappend="${o.cssBadge}"
+                              th:text="${o.statut.libelle}">Statut</span></td>
+                  </tr>
+                  <tr th:if="${#lists.isEmpty(occupation)}">
+                    <td colspan="3" class="cell-secondary">Aucun rendez-vous cette journée.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- BF-23 : annulation motivée, jamais de suppression. -->
+          <div class="card"
+               th:if="${!creation and cible != null and cible.statut.name() != 'ANNULE'}">
+            <div class="card-head">
+              <div class="grow"><h2>Annuler le rendez-vous</h2></div>
+              <span class="muted" style="font-size:12.5px">BF-23 · motif obligatoire</span>
+            </div>
+            <div class="card-body">
+              <form th:action="@{/rendez-vous/{id}/annuler(id=${cible.id})}" method="post"
+                    onsubmit="return confirm('Annuler ce rendez-vous ? Le créneau sera de nouveau libre (RG2).')">
+                <div class="field">
+                  <label class="label" for="motifAnnulation">Motif d’annulation <span class="req">*</span></label>
+                  <textarea class="textarea" id="motifAnnulation" name="motifAnnulation" rows="2"
+                            maxlength="255" required
+                            placeholder="Ex. : rendez-vous reporté par le cabinet"></textarea>
+                </div>
+                <div class="row" style="justify-content:flex-end">
+                  <button class="btn btn-ghost" type="submit">Annuler le rendez-vous</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="alert alert-info"
+               th:if="${!creation and cible != null and cible.statut.name() == 'ANNULE'}">
+            <span style="font-size:15px">ℹ</span>
+            <div><b>Rendez-vous annulé.</b>
+              <span th:if="${cible.motifAnnulation != null}"
+                    th:text="'Motif : ' + ${cible.motifAnnulation}">Motif</span>
+              Le créneau est de nouveau libre (RG2).</div>
+          </div>
+
+          <!-- BF-24 : honoré / absent — Sec. et Den. (contrôle serveur dans SecurityConfig). -->
+          <div class="card"
+               th:if="${!creation and cible != null and cible.statut.name() != 'ANNULE' and peutStatuer}">
+            <div class="card-head">
+              <div class="grow"><h2>Issue du rendez-vous</h2></div>
+              <span class="muted" style="font-size:12.5px">BF-24</span>
+            </div>
+            <div class="card-body">
+              <div class="row" style="justify-content:flex-end;gap:10px">
+                <form th:action="@{/rendez-vous/{id}/statut(id=${cible.id})}" method="post">
+                  <input type="hidden" name="statut" value="HONORE">
+                  <button class="btn btn-ghost" type="submit">Marquer honoré</button>
+                </form>
+                <form th:action="@{/rendez-vous/{id}/statut(id=${cible.id})}" method="post">
+                  <input type="hidden" name="statut" value="ABSENT">
+                  <button class="btn btn-ghost" type="submit">Marquer absent</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Autocomplétion patient (UC20) : appelle l'index du BF-12, 8 propositions max. -->
+<script th:inline="javascript">
+(function () {
+  var champ = document.getElementById('pat');
+  var cache = document.getElementById('patientId');
+  var liste = document.getElementById('suggest');
+  var retenu = champ.value;     // libellé choisi (préremplissage éventuel)
+  var retenuId = cache.value;   // id correspondant, pour annuler une saisie accidentelle
+  var minuteur = null;
+
+  champ.addEventListener('input', function () {
+    // Toute saisie modifiée invalide l'id : jamais de RDV sur un patient « fantôme ».
+    if (champ.value === retenu) {
+      cache.value = retenuId;   // l'utilisateur est revenu au libellé choisi
+    } else {
+      cache.value = '';
+    }
+    var v = champ.value.trim();
+    clearTimeout(minuteur);
+    if (v.length < 2) { liste.hidden = true; return; }
+    minuteur = setTimeout(function () {
+      fetch('/patients/api/recherche?q=' + encodeURIComponent(v))
+        .then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (opts) {
+          liste.innerHTML = '';
+          if (!opts.length) { liste.hidden = true; return; }
+          opts.forEach(function (o) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = o.libelle;
+            b.addEventListener('click', function () {
+              cache.value = o.id;
+              retenu = o.libelle;
+              retenuId = o.id;
+              champ.value = o.libelle;
+              liste.hidden = true;
+            });
+            liste.appendChild(b);
+          });
+          liste.hidden = false;
+        })
+        .catch(function () { liste.hidden = true; });
+    }, 250);
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!liste.contains(e.target) && e.target !== champ) { liste.hidden = true; }
+  });
+})();
+</script>
+</body>
+</html>

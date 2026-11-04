@@ -37,8 +37,13 @@
                 onsubmit="return confirm('Archiver ce dossier ? L’historique est conservé et la CIN libérée (BF-15).')">
             <button class="btn btn-ghost" type="submit">Archiver</button>
           </form>
-          <!-- Livraison Sp3 : bouton affiché mais inactif, pas de lien mort. -->
-          <button class="btn btn-primary" type="button" disabled title="Livraison Sp3"
+          <!-- BF-20 : création de RDV depuis le dossier (Sp3 livré) — inactif
+               si le patient est archivé (hypothèse BF-15 : pas de RDV sur un
+               dossier inactif), toujours sans lien mort. -->
+          <a class="btn btn-primary" th:if="${patient.actif}"
+             th:href="@{/rendez-vous/nouveau(patientId=${patient.id})}">+ Nouveau rendez-vous</a>
+          <button class="btn btn-primary" type="button" th:unless="${patient.actif}" disabled
+                  title="Patient archivé : aucun nouveau rendez-vous (BF-15)"
                   style="opacity:.5;cursor:not-allowed">+ Nouveau rendez-vous</button>
         </div>
       </div>
@@ -168,7 +173,8 @@
                 </div>
                 <div class="rdv-row" th:if="${#lists.isEmpty(prochainsRdv)}">
                   <div>
-                    <div class="cell-secondary">Aucun rendez-vous à venir — module Planning livré au Sp3.</div>
+                    <div class="cell-secondary">Aucun rendez-vous à venir — planifiez-en un depuis le
+                      <a th:href="@{/rendez-vous}">planning</a> (BF-20).</div>
                   </div>
                 </div>
               </div>

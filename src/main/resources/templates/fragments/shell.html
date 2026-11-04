@@ -23,10 +23,10 @@
         <svg class="ico" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 3h5v5H3zM10 3h5v5h-5zM3 10h5v5H3zM10 10h5v5h-5z"/></svg>
         <span>Tableau de bord</span>
       </a>
-      <span class="nav-item" style="opacity:.45;cursor:default" title="Livraison Sp3" aria-disabled="true">
+      <a class="nav-item" th:classappend="${active == 'rdv'} ? ' is-active'" th:href="@{/rendez-vous}">
         <svg class="ico" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 4.5h12v11H3zM3 8h12M6.5 2.5v3M11.5 2.5v3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
         <span>Rendez-vous</span>
-      </span>
+      </a>
     </div>
 
     <div class="nav-group">

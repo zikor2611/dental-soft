@@ -45,6 +45,8 @@ public class SecurityConfig {
                 // BF-15 : archivage d'une fiche patient — Sec. et Adm. selon le
                 // tableau BF-15 (le dentiste consulte et édite, n'archive pas).
                 .requestMatchers("/patients/*/archiver").hasAnyRole("ADMIN", "SECRETAIRE")
+                // BF-24 : marquer honoré/absent — acteurs Sec. et Den. (BF-24).
+                .requestMatchers("/rendez-vous/*/statut").hasAnyRole("SECRETAIRE", "DENTISTE")
                 .anyRequest().authenticated())
             .formLogin(form -> form
                 .loginPage("/login")

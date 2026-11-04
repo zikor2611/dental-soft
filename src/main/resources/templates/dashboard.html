@@ -18,17 +18,23 @@
 
       <div class="card">
         <div class="card-head">
-          <div class="grow"><h2>Sp1 — Socle et comptes : livré</h2></div>
-          <span class="chip is-on">En cours</span>
+          <div class="grow"><h2>Avancement de la livraison</h2></div>
+          <span class="chip is-on">Sp1 → Sp3 livrés</span>
         </div>
         <div class="card-body">
-          <p>Connexion par e-mail sur la table <span class="mono">utilisateur</span>
-            (BF-01) avec hash BCrypt (BNF-S1), refus des comptes désactivés
-            (BF-05), session expirée après inactivité (BF-02) et gestion des
+          <p><b>Sp1 — Socle et comptes (livré) :</b> connexion par e-mail sur la table
+            <span class="mono">utilisateur</span> (BF-01) avec hash BCrypt (BNF-S1), refus des
+            comptes désactivés (BF-05), session expirée après inactivité (BF-02) et gestion des
             comptes par l’administrateur dans
             <a th:href="@{/admin/utilisateurs}">Administration</a> (BF-03, BF-04).</p>
-          <p class="hint">À venir : patients (Sp2), planning (Sp3), consultations
-            (Sp4), facturation (Sp5), indicateurs et audit (Sp6).</p>
+          <p><b>Sp2 — Patients (livré) :</b> création et recherche indexée (BF-10 à BF-12),
+            dossier complet (BF-13) et archivage sans suppression (BF-15) dans
+            <a th:href="@{/patients}">Patients</a>.</p>
+          <p><b>Sp3 — Rendez-vous et planning (livré) :</b> planning jour/semaine (BF-25),
+            filtres par statut (BF-26), refus de chevauchement (BF-21 / RG2) et statuts
+            (BF-23, BF-24) dans <a th:href="@{/rendez-vous}">Rendez-vous</a>.</p>
+          <p class="hint">À venir : consultations (Sp4), facturation (Sp5),
+            indicateurs et audit (Sp6).</p>
         </div>
       </div>
 
