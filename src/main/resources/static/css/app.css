@@ -376,6 +376,25 @@ a.ev { display: block; text-decoration: none; cursor: pointer; }
   border-top: 1px solid var(--line); font-weight: 650;
 }
 .la-total .amount { font-size: 21px; font-weight: 750; font-family: var(--mono); color: var(--primary-dark); }
+/* Lien « Modifier/Retirer » d'une ligne (maquette consultation). */
+.la-edit { font-size: 12.5px; color: var(--primary); font-weight: 650; background: none; border: 0; padding: 0; cursor: pointer; font-family: inherit; }
+
+/* --- Odontogramme : libellés de quadrants (maquette consultation) --- */
+.quad-label {
+  font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ink-3); font-weight: 650; margin-top: 4px;
+}
+
+/* Bouton désactivé (module non livré, action refusée à un rôle) : le
+   griser est une convention du projet — jamais un bouton mort actif. */
+.btn:disabled, .btn[disabled] { opacity: .55; cursor: not-allowed; }
+.btn:disabled:hover, .btn[disabled]:hover { background: var(--primary); }
+.btn-ghost:disabled:hover, .btn-ghost[disabled]:hover { background: var(--surface); }
+
+/* Entrée de timeline ouvrant une consultation (fiche patient, BF-30). */
+.cell-primary a { color: inherit; text-decoration: underline;
+  text-decoration-color: var(--line); text-underline-offset: 3px; }
+.cell-primary a:hover { color: var(--primary-dark); text-decoration-color: var(--primary); }
 
 /* --- Facture --- */
 .invoice-head { display: flex; justify-content: space-between; gap: 30px; padding: 22px; }

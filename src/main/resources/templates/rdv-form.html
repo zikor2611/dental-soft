@@ -41,7 +41,9 @@
           </div>
 
           <div class="card-body">
-            <form th:action="${creation} ? @{/rendez-vous} : @{/rendez-vous/{id}(id=${cible.id})}"
+            <!-- th:object obligatoire : th:field="*{...}" se lie à l'objet sélectionné. -->
+            <form th:object="${rdvForm}"
+                  th:action="${creation} ? @{/rendez-vous} : @{/rendez-vous/{id}(id=${cible.id})}"
                   method="post">
 
               <!-- BF-20 / UC20 : pas de RDV sans patient identifié (BF-12 en amont). -->
@@ -219,6 +221,25 @@
                   <input type="hidden" name="statut" value="ABSENT">
                   <button class="btn btn-ghost" type="submit">Marquer absent</button>
                 </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- BF-30 / UC30 : la saisie clinique s'ouvre sur un RDV honoré.
+               Masqué à la secrétaire (GET /consultations/** → Den., Adm.). -->
+          <div class="card"
+               th:if="${!creation and cible != null and cible.statut.name() == 'HONORE' and peutConsulter}">
+            <div class="card-head">
+              <div class="grow"><h2>Consultation</h2></div>
+              <span class="muted" style="font-size:12.5px">BF-30 · UC30</span>
+            </div>
+            <div class="card-body">
+              <p class="field-hint" style="margin-top:0">
+                Ouverture du compte-rendu clinique et des actes réalisés —
+                une consultation au plus par rendez-vous (RG3).</p>
+              <div class="row" style="justify-content:flex-end;margin-top:12px">
+                <a class="btn btn-primary"
+                   th:href="@{/consultations/rendez-vous/{id}(id=${cible.id})}">Ouvrir la consultation</a>
               </div>
             </div>
           </div>

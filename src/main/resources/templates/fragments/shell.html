@@ -9,8 +9,10 @@
 <body>
 
 <!-- Gabarit commun (Sp1) : identique d'un écran à l'autre (exigence 3.4).
-     Les entrées grisées sont les modules à venir (Sp2 à Sp5) : visibles mais
-     non cliquables, pour ne pas créer de liens morts. -->
+     Les entrées sans page propre restent visibles mais non cliquables :
+     Consultations s'ouvre depuis un rendez-vous honoré ou la fiche
+     patient (Sp4, UC30) — aucune page de liste n'est maquettée ;
+     Factures est livré au Sp5. Jamais de lien mort. -->
 <th:block th:fragment="sidebar (active)">
   <aside class="sidebar">
     <div class="brand">
@@ -36,7 +38,9 @@
         <svg class="ico" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="8" cy="5.5" r="2.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.8 15c0-3 2.3-4.8 5.2-4.8s5.2 1.8 5.2 4.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
         <span>Patients</span>
       </a>
-      <span class="nav-item" style="opacity:.45;cursor:default" title="Livraison Sp4" aria-disabled="true">
+      <span class="nav-item" style="opacity:.45;cursor:default"
+            title="Pas de liste : ouverture depuis un rendez-vous honoré ou la fiche patient (UC30)"
+            aria-disabled="true">
         <svg class="ico" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
         <span>Consultations</span>
       </span>

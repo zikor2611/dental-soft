@@ -2,6 +2,7 @@ package com.dentalsoft.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -16,6 +17,8 @@ import org.springframework.security.web.SecurityFilterChain;
  *   <li>page de connexion = /login (maquette Écran 1) ;</li>
  *   <li>l'administration des comptes exige le rôle ADMIN (BNF-S2 —
  *       contrôle côté serveur, pas seulement un menu masqué) ;</li>
+ *   <li>une consultation se lit en DENTISTE/ADMIN (BF-30) et ne s'écrit
+ *       qu'en DENTISTE (BF-31, matrice des droits) ;</li>
  *   <li>toute autre requête exige une authentification ;</li>
  *   <li>CSRF actif par défaut (BNF-S3) — pas de disable ;</li>
  *   <li>session inactivité → /login?expired (BF-02).</li>
@@ -47,6 +50,15 @@ public class SecurityConfig {
                 .requestMatchers("/patients/*/archiver").hasAnyRole("ADMIN", "SECRETAIRE")
                 // BF-24 : marquer honoré/absent — acteurs Sec. et Den. (BF-24).
                 .requestMatchers("/rendez-vous/*/statut").hasAnyRole("SECRETAIRE", "DENTISTE")
+                // BF-30 : ouverture d'une consultation — Den. et Adm. (lecture).
+                // Pas de liste de consultations : l'accès se fait depuis le RDV
+                // honoré ou la fiche patient (plan du site, §7).
+                .requestMatchers(HttpMethod.GET, "/consultations/**")
+                    .hasAnyRole("DENTISTE", "ADMIN")
+                // BF-31 / BF-32 : écriture clinique et lignes d'actes —
+                // dentiste uniquement (matrice des droits, §3.2).
+                .requestMatchers(HttpMethod.POST, "/consultations/**")
+                    .hasRole("DENTISTE")
                 .anyRequest().authenticated())
             .formLogin(form -> form
                 .loginPage("/login")

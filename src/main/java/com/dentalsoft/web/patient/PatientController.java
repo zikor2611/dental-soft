@@ -9,6 +9,7 @@ import com.dentalsoft.exception.PatientException;
 import com.dentalsoft.service.PatientService;
 import com.dentalsoft.service.PatientService.Dossier;
 import com.dentalsoft.service.PatientService.ResultatPatients;
+import com.dentalsoft.service.RendezVousService;
 import jakarta.validation.Valid;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -306,6 +307,7 @@ public class PatientController {
             consultations.add(new ConsultationLigne(c,
                     COURT.format(c.getDate().toLocalDate()),
                     c.getDate().format(DateTimeFormatter.ofPattern("HH:mm")),
+                    RendezVousService.nomPraticien(c.getPraticien()),
                     facture,
                     facture == null ? null : montant(facture)));
         }
@@ -370,9 +372,10 @@ public class PatientController {
                            long dureeMinutes, String motifAnnulation) {
     }
 
-    /** Entrée de la timeline clinique (montant préformaté, jamais de BigDecimal brut). */
+    /** Entrée de la timeline clinique (libellé et montant préformatés,
+     *  jamais de BigDecimal brut ni de calcul en gabarit). */
     public record ConsultationLigne(Consultation consultation, String date, String heure,
-                                    Facture facture, String factureMontantTexte) {
+                                    String libelle, Facture facture, String factureMontantTexte) {
     }
 
     /** Ligne de la table factures du dossier (dates et montants préformatés). */

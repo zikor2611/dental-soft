@@ -2,6 +2,7 @@ package com.dentalsoft.repository;
 
 import com.dentalsoft.domain.Consultation;
 import java.util.List;
+import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -20,4 +21,23 @@ public interface ConsultationRepository extends JpaRepository<Consultation, Long
     List<Consultation> findByPatient_IdOrderByDateDesc(@Param("id") Long id);
 
     long countByPatient_Id(Long id);
+
+    /**
+     * RG3 / BF-30 : le lien RDV–consultation est unique (1–1, aussi garanti
+     * par {@code uk_consultation_rdv}) — contrôle en service avant insertion.
+     */
+    boolean existsByRendezVous_Id(Long rendezVousId);
+
+    /** Consultation existante pour un RDV (UC30 : alternative « modification »). */
+    Optional<Consultation> findByRendezVous_Id(Long rendezVousId);
+
+    /**
+     * Écran consultation (BF-30 à BF-33) : les trois associations sont
+     * fetchées (header « Sophie Marchand · Dr Nguyen », alerte allergies) car
+     * {@code open-in-view=false}.
+     */
+    @Query("select c from Consultation c "
+            + "join fetch c.patient join fetch c.praticien join fetch c.rendezVous "
+            + "where c.id = :id")
+    Optional<Consultation> parIdComplet(@Param("id") Long id);
 }

@@ -24,7 +24,9 @@
 
       <div class="card">
         <div class="card-body">
-          <form th:action="${creation} ? @{/patients} : @{/patients/{id}(id=${cible.id})}"
+          <!-- th:object obligatoire : th:field="*{...}" se lie à l'objet sélectionné. -->
+          <form th:object="${patientForm}"
+                th:action="${creation} ? @{/patients} : @{/patients/{id}(id=${cible.id})}"
                 method="post">
 
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">

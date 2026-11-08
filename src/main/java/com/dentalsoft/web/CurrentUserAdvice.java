@@ -35,4 +35,27 @@ public class CurrentUserAdvice {
         }
         return false;
     }
+
+    /** BF-31 : écriture clinique réservée au dentiste (contrôle serveur
+     *  dans SecurityConfig — ceci sert uniquement à l'affichage). */
+    @ModelAttribute("estDentiste")
+    public boolean estDentiste() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth != null && auth.getPrincipal() instanceof UtilisateurDetails details) {
+            return details.getRole() == Role.DENTISTE;
+        }
+        return false;
+    }
+
+    /** BF-30 : qui peut ouvrir une consultation (Den., Adm.) — masque les
+     *  liens de la fiche patient et du RDV pour la secrétaire (pas de lien
+     *  mort : elle serait refusée par SecurityConfig). */
+    @ModelAttribute("peutConsulter")
+    public boolean peutConsulter() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth != null && auth.getPrincipal() instanceof UtilisateurDetails details) {
+            return details.getRole() == Role.DENTISTE || details.getRole() == Role.ADMIN;
+        }
+        return false;
+    }
 }

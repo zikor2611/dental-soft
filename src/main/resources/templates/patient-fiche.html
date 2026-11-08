@@ -114,8 +114,15 @@
             <div class="timeline">
               <div class="tl-item" th:each="c, it : ${consultations}" th:styleappend="${it.last} ? 'padding-bottom:0'">
                 <div class="tl-date" th:text="${c.date + ' · ' + c.heure}">01/01/2026 · 09:00</div>
-                <div class="cell-primary"
-                     th:text="'Consultation — Dr ' + ${c.consultation.praticien.prenom + ' ' + c.consultation.praticien.nom}">Consultation</div>
+                <!-- BF-30 : ouverture de la consultation — Den. et Adm. ;
+                     la secrétaire voit l'entrée sans lien (pas de lien mort). -->
+                <div class="cell-primary">
+                  <a th:if="${peutConsulter}"
+                     th:href="@{/consultations/{id}(id=${c.consultation.id})}"
+                     th:text="'Consultation — ' + ${c.libelle}">Consultation</a>
+                  <span th:unless="${peutConsulter}"
+                        th:text="'Consultation — ' + ${c.libelle}">Consultation</span>
+                </div>
                 <div class="cell-secondary">
                   <span th:if="${c.consultation.diagnostic != null}"
                         th:text="'Diagnostic : ' + ${c.consultation.diagnostic}">Diagnostic</span>
@@ -142,7 +149,8 @@
               </div>
 
               <p class="muted" th:if="${#lists.isEmpty(consultations)}" style="margin-top:10px">
-                Aucune consultation enregistrée — le module Clinique arrive au Sp4.</p>
+                Aucune consultation enregistrée — elle s’ouvre depuis un
+                rendez-vous honoré (BF-30, UC30).</p>
             </div>
           </div>
         </div>

@@ -19,7 +19,7 @@
       <div class="card">
         <div class="card-head">
           <div class="grow"><h2>Avancement de la livraison</h2></div>
-          <span class="chip is-on">Sp1 → Sp3 livrés</span>
+          <span class="chip is-on">Sp1 → Sp4 livrés</span>
         </div>
         <div class="card-body">
           <p><b>Sp1 — Socle et comptes (livré) :</b> connexion par e-mail sur la table
@@ -33,8 +33,13 @@
           <p><b>Sp3 — Rendez-vous et planning (livré) :</b> planning jour/semaine (BF-25),
             filtres par statut (BF-26), refus de chevauchement (BF-21 / RG2) et statuts
             (BF-23, BF-24) dans <a th:href="@{/rendez-vous}">Rendez-vous</a>.</p>
-          <p class="hint">À venir : consultations (Sp4), facturation (Sp5),
-            indicateurs et audit (Sp6).</p>
+          <p><b>Sp4 — Consultation et catalogue (livré) :</b> ouverture depuis un
+            rendez-vous honoré (BF-30, RG3), compte-rendu clinique (BF-31), lignes
+            d’actes avec dent FDI et total recalculé côté serveur (BF-32, BF-33) —
+            accessible depuis le rendez-vous ou la fiche patient — et
+            <a th:href="@{/admin/catalogue}">catalogue d’actes</a> pour
+            l’administrateur (BF-35).</p>
+          <p class="hint">À venir : facturation (Sp5), indicateurs et audit (Sp6).</p>
         </div>
       </div>
 
