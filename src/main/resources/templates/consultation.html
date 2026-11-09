@@ -31,9 +31,21 @@
           <button class="btn btn-ghost" type="submit" form="consultationForm"
                   th:disabled="${!estDentiste}"
                   th:title="${estDentiste} ? null : 'Écriture réservée au dentiste (BF-31).'">Enregistrer et quitter</button>
-          <!-- Livraison Sp5 : bouton rendu désactivé, jamais un lien mort. -->
-          <button class="btn btn-primary" type="button" disabled
-                  title="Livraison Sp5 — émission de la facture depuis la consultation (BF-40).">Émettre la facture</button>
+          <!-- BF-40 / UC40 : émission de la facture depuis la consultation —
+               Den., Sec., Adm. (matrice des droits). Une facture active
+               remplace le bouton par son lien ; sinon un bouton désactivé
+               motivé (jamais de lien mort). -->
+          <a class="btn btn-primary" th:if="${factureEmise != null}"
+             th:href="@{/factures/{id}(id=${factureEmise.id})}"
+             th:text="'Voir la facture ' + ${factureEmise.numero}">Voir la facture</a>
+          <form th:if="${factureEmise == null and peutFacturer}"
+                th:action="@{/factures/consultation/{id}(id=${consultation.id})}"
+                method="post">
+            <button class="btn btn-primary" type="submit">Émettre la facture</button>
+          </form>
+          <button class="btn btn-primary" type="button"
+                  th:if="${factureEmise == null and !peutFacturer}" disabled
+                  th:title="${factureMotifRefus}">Émettre la facture</button>
         </div>
       </div>
 

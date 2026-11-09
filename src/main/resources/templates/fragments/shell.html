@@ -11,8 +11,8 @@
 <!-- Gabarit commun (Sp1) : identique d'un écran à l'autre (exigence 3.4).
      Les entrées sans page propre restent visibles mais non cliquables :
      Consultations s'ouvre depuis un rendez-vous honoré ou la fiche
-     patient (Sp4, UC30) — aucune page de liste n'est maquettée ;
-     Factures est livré au Sp5. Jamais de lien mort. -->
+     patient (Sp4, UC30) — aucune page de liste n'est maquettée.
+     Factures est livré au Sp5 (liste + détail, BF-40 à BF-47). -->
 <th:block th:fragment="sidebar (active)">
   <aside class="sidebar">
     <div class="brand">
@@ -48,10 +48,11 @@
 
     <div class="nav-group">
       <div class="nav-title">Cabinet</div>
-      <span class="nav-item" style="opacity:.45;cursor:default" title="Livraison Sp5" aria-disabled="true">
+      <a class="nav-item" th:classappend="${active == 'fac'} ? ' is-active'"
+         th:href="@{/factures}">
         <svg class="ico" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5h8v13l-2-1.2-2 1.2-2-1.2-2 1.2z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 6h3M6.5 9h3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
         <span>Factures</span>
-      </span>
+      </a>
       <!-- Menu masqué si non-admin : simple confort d'affichage, le contrôle
            réel est /admin/** → hasRole ADMIN dans SecurityConfig (BNF-S2). -->
       <a class="nav-item" th:if="${estAdmin}"

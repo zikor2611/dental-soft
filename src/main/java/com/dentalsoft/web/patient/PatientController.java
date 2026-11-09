@@ -4,8 +4,10 @@ import com.dentalsoft.domain.Consultation;
 import com.dentalsoft.domain.Facture;
 import com.dentalsoft.domain.Patient;
 import com.dentalsoft.domain.RendezVous;
+import com.dentalsoft.domain.Role;
 import com.dentalsoft.domain.Sexe;
 import com.dentalsoft.exception.PatientException;
+import com.dentalsoft.security.UtilisateurDetails;
 import com.dentalsoft.service.PatientService;
 import com.dentalsoft.service.PatientService.Dossier;
 import com.dentalsoft.service.PatientService.ResultatPatients;
@@ -19,6 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -271,6 +274,7 @@ public class PatientController {
     @GetMapping("/{id}")
     public String dossier(@PathVariable Long id,
                           @RequestParam(defaultValue = "") String recherche,
+                          @AuthenticationPrincipal UtilisateurDetails principal,
                           Model model) {
         Dossier dossier = patientService.dossier(id);
         Patient patient = dossier.patient();
@@ -301,15 +305,21 @@ public class PatientController {
         for (Facture f : dossier.factures()) {
             factureParConsultation.put(f.getConsultation().getId(), f);
         }
+        // BF-40 : la secrétaire (sans accès /consultations/**) émet depuis la
+        // fiche ; le dentiste seulement pour ses propres consultations.
+        boolean dentiste = principal != null && principal.getRole() == Role.DENTISTE;
         List<ConsultationLigne> consultations = new ArrayList<>();
         for (Consultation c : dossier.consultations()) {
             Facture facture = factureParConsultation.get(c.getId());
+            boolean emissible = facture == null
+                    && (!dentiste || c.getPraticien().getId().equals(principal.getId()));
             consultations.add(new ConsultationLigne(c,
                     COURT.format(c.getDate().toLocalDate()),
                     c.getDate().format(DateTimeFormatter.ofPattern("HH:mm")),
                     RendezVousService.nomPraticien(c.getPraticien()),
                     facture,
-                    facture == null ? null : montant(facture)));
+                    facture == null ? null : montant(facture),
+                    emissible));
         }
         model.addAttribute("consultations", consultations);
 
@@ -373,9 +383,13 @@ public class PatientController {
     }
 
     /** Entrée de la timeline clinique (libellé et montant préformatés,
-     *  jamais de BigDecimal brut ni de calcul en gabarit). */
+     *  jamais de BigDecimal brut ni de calcul en gabarit).
+     *  {@code emissible} : bouton « Émettre la facture » (BF-40) — la
+     *  consultation n'a pas encore de facture active et l'utilisateur
+     *  peut l'émettre (Den. propriétaire, Sec., Adm.). */
     public record ConsultationLigne(Consultation consultation, String date, String heure,
-                                    String libelle, Facture facture, String factureMontantTexte) {
+                                    String libelle, Facture facture, String factureMontantTexte,
+                                    boolean emissible) {
     }
 
     /** Ligne de la table factures du dossier (dates et montants préformatés). */

@@ -2,12 +2,15 @@ package com.dentalsoft.web.consultation;
 
 import com.dentalsoft.domain.Acte;
 import com.dentalsoft.domain.Consultation;
+import com.dentalsoft.domain.Facture;
 import com.dentalsoft.domain.LigneActe;
 import com.dentalsoft.domain.RendezVous;
+import com.dentalsoft.domain.Role;
 import com.dentalsoft.exception.ConsultationException;
 import com.dentalsoft.security.UtilisateurDetails;
 import com.dentalsoft.service.CatalogueActeService;
 import com.dentalsoft.service.ConsultationService;
+import com.dentalsoft.service.FactureService;
 import com.dentalsoft.service.RendezVousService;
 import com.dentalsoft.web.Montants;
 import java.math.BigDecimal;
@@ -57,11 +60,14 @@ public class ConsultationController {
 
     private final ConsultationService consultationService;
     private final CatalogueActeService catalogueActeService;
+    private final FactureService factureService;
 
     public ConsultationController(ConsultationService consultationService,
-                                  CatalogueActeService catalogueActeService) {
+                                  CatalogueActeService catalogueActeService,
+                                  FactureService factureService) {
         this.consultationService = consultationService;
         this.catalogueActeService = catalogueActeService;
+        this.factureService = factureService;
     }
 
     // ------------------------------------------------------------ lecture
@@ -72,6 +78,7 @@ public class ConsultationController {
      */
     @GetMapping("/rendez-vous/{rdvId}")
     public String depuisRendezVous(@PathVariable Long rdvId, Model model,
+                                   @AuthenticationPrincipal UtilisateurDetails principal,
                                    RedirectAttributes flash) {
         try {
             RendezVous rdv = consultationService.rdvPourOuverture(rdvId);
@@ -81,7 +88,7 @@ public class ConsultationController {
             }
             ConsultationForm form = new ConsultationForm();
             form.setMotif(rdv.getMotif()); // préremplissage : motif du RDV (BF-31)
-            return rendre(model, null, rdv, form, null);
+            return rendre(model, null, rdv, form, null, principal);
         } catch (ConsultationException e) {
             // Refus UC30 : retour au formulaire du RDV, message explicite.
             flash.addFlashAttribute("erreur", e.getMessage());
@@ -90,11 +97,13 @@ public class ConsultationController {
     }
 
     @GetMapping("/{id}")
-    public String consulter(@PathVariable Long id, Model model, RedirectAttributes flash) {
+    public String consulter(@PathVariable Long id, Model model,
+                            @AuthenticationPrincipal UtilisateurDetails principal,
+                            RedirectAttributes flash) {
         try {
             Consultation consultation = consultationService.parId(id);
             return rendre(model, consultation, consultation.getRendezVous(),
-                    formulaire(consultation), null);
+                    formulaire(consultation), null, principal);
         } catch (ConsultationException e) {
             flash.addFlashAttribute("erreur", e.getMessage());
             return "redirect:/rendez-vous";
@@ -118,7 +127,7 @@ public class ConsultationController {
             // BNF-E3 : la saisie est conservée et re-affichée avec le message.
             try {
                 RendezVous rdv = consultationService.rdvPourOuverture(rdvId);
-                return rendre(model, null, rdv, form, e.getMessage());
+                return rendre(model, null, rdv, form, e.getMessage(), principal);
             } catch (ConsultationException refus) {
                 flash.addFlashAttribute("erreur", refus.getMessage());
                 return "redirect:/rendez-vous/" + rdvId + "/modifier";
@@ -140,7 +149,7 @@ public class ConsultationController {
             try {
                 Consultation consultation = consultationService.parId(id);
                 return rendre(model, consultation, consultation.getRendezVous(),
-                        form, e.getMessage());
+                        form, e.getMessage(), principal);
             } catch (ConsultationException refus) {
                 flash.addFlashAttribute("erreur", refus.getMessage());
                 return "redirect:/rendez-vous";
@@ -151,7 +160,8 @@ public class ConsultationController {
     // ------------------------------------------------------------ modèle
 
     private String rendre(Model model, Consultation consultation, RendezVous rdv,
-                          ConsultationForm form, String erreur) {
+                          ConsultationForm form, String erreur,
+                          UtilisateurDetails principal) {
         boolean creation = consultation == null;
         var date = consultation != null ? consultation.getDate() : rdv.getDebut();
         var patient = consultation != null ? consultation.getPatient() : rdv.getPatient();
@@ -205,6 +215,24 @@ public class ConsultationController {
         // Catalogue pour les listes déroulantes (BF-32) : actifs, plus les
         // actes inactifs encore portés par une ligne (jamais de ligne orpheline).
         model.addAttribute("actes", choixActes(form));
+
+        // BF-40 : état de facturation — lien vers la facture, bouton d'émission
+        // ou bouton désactivé motivé (jamais de lien mort).
+        Facture facture = creation ? null
+                : factureService.activee(consultation.getId()).orElse(null);
+        long nbLignes = compterLignes(form);
+        boolean proprietaire = principal == null
+                || principal.getRole() != Role.DENTISTE
+                || praticien.getId().equals(principal.getId());
+        model.addAttribute("factureEmise", facture);
+        model.addAttribute("peutFacturer", facture == null && !creation
+                && nbLignes > 0 && proprietaire);
+        model.addAttribute("factureMotifRefus",
+                creation ? "Enregistrez d'abord la consultation (BF-40)."
+                : facture != null ? null
+                : nbLignes == 0 ? "Ajoutez au moins un acte à la consultation (BF-40)."
+                : "Cette consultation relève d'un autre praticien (BF-40).");
+
         return "consultation";
     }
 

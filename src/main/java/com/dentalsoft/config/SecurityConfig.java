@@ -19,6 +19,10 @@ import org.springframework.security.web.SecurityFilterChain;
  *       contrôle côté serveur, pas seulement un menu masqué) ;</li>
  *   <li>une consultation se lit en DENTISTE/ADMIN (BF-30) et ne s'écrit
  *       qu'en DENTISTE (BF-31, matrice des droits) ;</li>
+ *   <li>facturation : émission Den./Sec./Adm. (BF-40), encaissement
+ *       Sec./Adm. (BF-43), annulation et régularisation Admin seul
+ *       (BF-45/BF-47), impression Sec./Adm. (BF-46) ; la lecture d'une
+ *       facture reste ouverte à tout compte authentifié ;</li>
  *   <li>toute autre requête exige une authentification ;</li>
  *   <li>CSRF actif par défaut (BNF-S3) — pas de disable ;</li>
  *   <li>session inactivité → /login?expired (BF-02).</li>
@@ -59,6 +63,19 @@ public class SecurityConfig {
                 // dentiste uniquement (matrice des droits, §3.2).
                 .requestMatchers(HttpMethod.POST, "/consultations/**")
                     .hasRole("DENTISTE")
+                // BF-46 : impression / vue imprimable — Sec. et Adm.
+                .requestMatchers(HttpMethod.GET, "/factures/*/imprimer")
+                    .hasAnyRole("SECRETAIRE", "ADMIN")
+                // BF-43 : encaissement — Sec. et Adm. (dentiste « Non en V1 »).
+                .requestMatchers(HttpMethod.POST, "/factures/*/paiements")
+                    .hasAnyRole("SECRETAIRE", "ADMIN")
+                // BF-45 / BF-47 : annulation et régularisation — Admin seul.
+                .requestMatchers(HttpMethod.POST, "/factures/*/annuler",
+                                              "/factures/*/regulariser")
+                    .hasRole("ADMIN")
+                // BF-40 / UC40 : émission depuis une consultation — Den., Sec., Adm.
+                .requestMatchers(HttpMethod.POST, "/factures/consultation/**")
+                    .hasAnyRole("ADMIN", "DENTISTE", "SECRETAIRE")
                 .anyRequest().authenticated())
             .formLogin(form -> form
                 .loginPage("/login")
