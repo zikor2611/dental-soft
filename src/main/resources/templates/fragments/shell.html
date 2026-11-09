@@ -89,12 +89,18 @@
 <th:block th:fragment="topbar (crumb)">
   <header class="topbar">
     <div class="crumb">DentalSoft &rsaquo; <b th:text="${crumb}">Fil</b></div>
-    <!-- Recherche patient : affichée comme à la maquette, branchée au Sp2. -->
-    <div class="search" aria-hidden="true">
-      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
-        <circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5L14 14"/></svg>
-      <span>Rechercher un patient (nom, tél., CIN)</span>
-    </div>
+    <!-- BNF-E2 : recherche patient permanente du bandeau — mène directement
+         à la liste filtrée, d'où l'on ouvre la fiche puis le rendez-vous
+         sans ressaisie d'identité. -->
+    <form class="search" method="get" th:action="@{/patients}" role="search">
+      <button class="search-submit" type="submit" aria-label="Rechercher un patient">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5L14 14"/></svg>
+      </button>
+      <input type="search" name="q" autocomplete="off"
+             aria-label="Rechercher un patient par nom, téléphone ou CIN"
+             placeholder="Rechercher un patient (nom, tél., CIN)">
+    </form>
     <span class="badge b-emise"
           th:if="${utilisateurCourant != null}"
           th:text="'Rôle : ' + ${utilisateurCourant.roleLibelle}">Rôle</span>
