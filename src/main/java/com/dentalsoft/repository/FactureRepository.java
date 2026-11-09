@@ -87,4 +87,13 @@ public interface FactureRepository extends JpaRepository<Facture, Long> {
             + "join fetch f.emisePar "
             + "where f.id = :id")
     Optional<Facture> parIdComplet(@Param("id") Long id);
+
+    /**
+     * BF-51 : factures pouvant porter un solde (hors annulées), patient
+     * joint pour le tableau de bord. Le solde est calculé par le service
+     * à partir de Σ paiements (BF-44) — jamais stocké.
+     */
+    @Query("select f from Facture f join fetch f.patient "
+            + "where f.statut <> :annulee order by f.dateEmission asc, f.id asc")
+    List<Facture> nonAnnulees(@Param("annulee") StatutFacture annulee);
 }

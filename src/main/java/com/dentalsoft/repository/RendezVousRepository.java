@@ -86,4 +86,20 @@ public interface RendezVousRepository extends JpaRepository<RendezVous, Long>,
     @Query("select r from RendezVous r join fetch r.patient join fetch r.praticien "
             + "join fetch r.creePar where r.id = :id")
     Optional<RendezVous> parIdComplet(@Param("id") Long id);
+
+    /**
+     * BF-30 / tableau de bord : RDV honorés qui n'ont pas encore donné
+     * lieu à une consultation (« en attente de saisie »). Tous praticiens.
+     */
+    @Query("select count(r) from RendezVous r "
+            + "where r.statut = :statut "
+            + "and not exists (select 1 from Consultation c where c.rendezVous = r)")
+    long countSansConsultation(@Param("statut") StatutRdv statut);
+
+    /** Même compteur restreint au périmètre de soins d'un praticien. */
+    @Query("select count(r) from RendezVous r "
+            + "where r.statut = :statut and r.praticien.id = :praticienId "
+            + "and not exists (select 1 from Consultation c where c.rendezVous = r)")
+    long countSansConsultationParPraticien(@Param("statut") StatutRdv statut,
+                                           @Param("praticienId") Long praticienId);
 }

@@ -1,45 +1,175 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/shell :: head('Tableau de bord')}"></head>
+<head th:replace="~{fragments/shell :: head(${titrePage})}"></head>
 <body>
 <div class="shell">
   <div th:replace="~{fragments/shell :: sidebar('dash')}"></div>
   <div class="main">
-    <div th:replace="~{fragments/shell :: topbar('Tableau de bord')}"></div>
+    <div th:replace="~{fragments/shell :: topbar(${fil})}"></div>
 
-    <div class="content" style="max-width:1100px">
+    <div class="content" style="max-width:1180px">
 
       <div class="page-head">
         <div class="grow">
           <h1>Tableau de bord</h1>
-          <p class="hint">Vue d’ensemble du cabinet (BF-50) — KPI réels livrés au Sp6.</p>
+          <p class="hint"><b th:text="${tb.dateLongue}">Lundi 9 novembre 2026</b>
+            — <span th:text="${tb.vueTexte}">vue Secrétaire : tous les praticiens.</span></p>
+        </div>
+        <div class="row">
+          <button class="btn btn-ghost" type="button" onclick="window.print()">Imprimer la journée</button>
+          <a class="btn btn-primary" th:href="@{/rendez-vous/nouveau}">+ Nouveau rendez-vous</a>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-head">
-          <div class="grow"><h2>Avancement de la livraison</h2></div>
-          <span class="chip is-on">Sp1 → Sp4 livrés</span>
+      <!-- BF-51 : l'alerte d'impayés est la première chose visible (Sec./Adm.). -->
+      <div class="alert alert-warn" th:if="${tb.afficherImpayes and tb.nbImpayes > 0}">
+        <span style="font-size:15px">⚠</span>
+        <div><b th:text="${tb.impayesTitre}">3 factures présentent un solde dû</b>
+          — <span th:text="${tb.impayesTotalTexte}">1 240,00 €</span> au total.
+          <a th:href="@{/factures}" style="margin-left:6px;font-weight:650">Voir les impayés →</a></div>
+      </div>
+      <div class="alert alert-ok" th:if="${tb.afficherImpayes and tb.nbImpayes == 0}">
+        <span style="font-size:15px">✓</span>
+        <div><b>Aucune facture en attente de règlement.</b>
+          Tous les soldes sont à jour (BF-51).</div>
+      </div>
+
+      <!-- BF-50 / BF-51 / BF-52 : indicateurs du jour et du mois. -->
+      <div class="grid-4">
+        <div class="kpi is-brand">
+          <div class="k-label">RDV du jour</div>
+          <div class="k-value" th:text="${tb.rdvTotal}">8</div>
+          <div class="k-foot" th:text="${tb.rdvRepartition}">5 confirmés · 1 absent · 2 planifiés</div>
         </div>
-        <div class="card-body">
-          <p><b>Sp1 — Socle et comptes (livré) :</b> connexion par e-mail sur la table
-            <span class="mono">utilisateur</span> (BF-01) avec hash BCrypt (BNF-S1), refus des
-            comptes désactivés (BF-05), session expirée après inactivité (BF-02) et gestion des
-            comptes par l’administrateur dans
-            <a th:href="@{/admin/utilisateurs}">Administration</a> (BF-03, BF-04).</p>
-          <p><b>Sp2 — Patients (livré) :</b> création et recherche indexée (BF-10 à BF-12),
-            dossier complet (BF-13) et archivage sans suppression (BF-15) dans
-            <a th:href="@{/patients}">Patients</a>.</p>
-          <p><b>Sp3 — Rendez-vous et planning (livré) :</b> planning jour/semaine (BF-25),
-            filtres par statut (BF-26), refus de chevauchement (BF-21 / RG2) et statuts
-            (BF-23, BF-24) dans <a th:href="@{/rendez-vous}">Rendez-vous</a>.</p>
-          <p><b>Sp4 — Consultation et catalogue (livré) :</b> ouverture depuis un
-            rendez-vous honoré (BF-30, RG3), compte-rendu clinique (BF-31), lignes
-            d’actes avec dent FDI et total recalculé côté serveur (BF-32, BF-33) —
-            accessible depuis le rendez-vous ou la fiche patient — et
-            <a th:href="@{/admin/catalogue}">catalogue d’actes</a> pour
-            l’administrateur (BF-35).</p>
-          <p class="hint">À venir : facturation (Sp5), indicateurs et audit (Sp6).</p>
+        <div class="kpi">
+          <div class="k-label">En attente de saisie</div>
+          <div class="k-value" th:text="${tb.enAttente}">2</div>
+          <div class="k-foot">RDV honorés sans consultation (BF-30)</div>
+        </div>
+        <div class="kpi is-accent" th:if="${tb.afficherImpayes}">
+          <div class="k-label">Impayés</div>
+          <div class="k-value" th:text="${tb.impayesTotalTexte}">1 240,00 €</div>
+          <div class="k-foot" th:text="${tb.nbImpayes} + ' facture(s) à solde > 0'">3 factures à solde &gt; 0</div>
+        </div>
+        <div class="kpi" th:if="${tb.afficherPatients}">
+          <div class="k-label">Patients ce mois</div>
+          <div class="k-value" th:text="${tb.patientsMois}">12</div>
+          <div class="k-foot" th:text="${tb.patientsDelta}">+4 vs octobre (BF-52)</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="grid-template-columns: 1.55fr 1fr; align-items:start">
+
+        <!-- BF-50 : planning du jour, restreint au praticien si dentiste. -->
+        <div class="card">
+          <div class="card-head">
+            <div class="grow"><h2>Rendez-vous du jour</h2></div>
+            <span class="chip is-on" th:text="${tb.chipPerimetre}">Tous praticiens</span>
+          </div>
+          <div class="card-body tight">
+            <div class="rdvs">
+              <div class="rdv-row" th:each="r : ${tb.rdvs}">
+                <div class="rdv-time">
+                  <span th:text="${r.heure}">08:30</span>
+                  <small th:text="${r.duree}">30 min</small>
+                </div>
+                <div>
+                  <div class="cell-primary" th:text="${r.patient}">Amel Benali</div>
+                  <div class="cell-secondary">
+                    <span th:text="${r.praticien}">Dr Nguyen</span>
+                    <span> · </span>
+                    <span th:text="${r.motif}">Contrôle + détartrage</span>
+                  </div>
+                </div>
+                <div class="row">
+                  <span class="badge" th:classappend="${r.cssStatut}"
+                        th:text="${r.statutLibelle}">Honoré</span>
+                  <a class="btn btn-ghost btn-sm" th:if="${r.consultationId != null}"
+                     th:href="@{/consultations/{id}(id=${r.consultationId})}">Ouvrir</a>
+                  <a class="btn btn-ghost btn-sm"
+                     th:if="${r.consultationId == null and r.consultationPossible}"
+                     th:href="@{/consultations/rendez-vous/{id}(id=${r.id})}">Consultation</a>
+                  <a class="btn btn-ghost btn-sm"
+                     th:if="${r.consultationId == null and !r.consultationPossible}"
+                     th:href="@{/rendez-vous/{id}/modifier(id=${r.id})}">Modifier</a>
+                </div>
+              </div>
+              <p class="muted" style="padding:14px 18px" th:if="${#lists.isEmpty(tb.rdvs)}">
+                Aucun rendez-vous aujourd’hui.
+              </p>
+            </div>
+            <div class="pager">
+              <span class="muted" style="font-size:12.5px"
+                    th:text="${tb.rdvAffiches} + ' rendez-vous affiché(s) sur ' + ${tb.rdvTotal}">0 sur 0</span>
+              <span class="grow"></span>
+              <a th:href="@{/rendez-vous(vue='jour', date=${tb.dateIso})}"
+                 style="font-size:13px;font-weight:650">Ouvrir le planning complet →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack">
+
+          <!-- BF-51 : factures à régulariser (Sec./Adm. uniquement). -->
+          <div class="card" th:if="${tb.afficherImpayes}">
+            <div class="card-head">
+              <div class="grow"><h2>Factures à régulariser</h2></div>
+              <a th:href="@{/factures}" style="font-size:13px;font-weight:650">Tout voir</a>
+            </div>
+            <div class="card-body tight">
+              <table class="tbl">
+                <thead><tr><th>Facture</th><th>Patient</th><th class="right">Solde</th></tr></thead>
+                <tbody>
+                  <tr th:each="i : ${tb.impayes}">
+                    <td class="num"><a th:href="@{/factures/{id}(id=${i.factureId})}"
+                                       th:text="${i.numero}">FA-2026-000117</a></td>
+                    <td class="cell-primary" th:text="${i.patientLibelle}">Marchand, Sophie</td>
+                    <td class="right num" style="color:var(--danger);font-weight:700"
+                        th:text="${i.soldeTexte}">640,00 €</td>
+                  </tr>
+                  <tr th:if="${#lists.isEmpty(tb.impayes)}">
+                    <td colspan="3" class="cell-secondary">Aucune facture à solder.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- BF-52 : patients récents (Administrateur uniquement). -->
+          <div class="card" th:if="${tb.afficherPatients}">
+            <div class="card-head">
+              <div class="grow"><h2>Patients récents</h2></div>
+              <a th:href="@{/patients}" style="font-size:13px;font-weight:650">Tout voir</a>
+            </div>
+            <div class="card-body tight">
+              <table class="tbl">
+                <tbody>
+                  <tr th:each="p : ${tb.patientsRecents}">
+                    <td>
+                      <div class="cell-primary">
+                        <a th:href="@{/patients/{id}(id=${p.patientId})}" th:text="${p.nomComplet}">Léa Fontaine</a>
+                      </div>
+                      <div class="cell-secondary">
+                        <span th:text="${p.creationTexte}">Créé le 29/10/2026</span>
+                        <span> · </span>
+                        <span th:text="${p.cinTexte}">CIN 84 221 907</span>
+                      </div>
+                    </td>
+                    <td class="right">
+                      <span class="badge b-plain" style="background:var(--ok-bg);color:var(--ok)"
+                            th:if="${p.actif}">Actif</span>
+                      <span class="badge b-plain" style="background:var(--slate-bg);color:var(--ink-2)"
+                            th:unless="${p.actif}">Archivé</span>
+                    </td>
+                  </tr>
+                  <tr th:if="${#lists.isEmpty(tb.patientsRecents)}">
+                    <td class="cell-secondary">Aucun patient enregistré.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
         </div>
       </div>
 

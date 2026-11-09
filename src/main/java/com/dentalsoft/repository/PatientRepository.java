@@ -1,6 +1,7 @@
 package com.dentalsoft.repository;
 
 import com.dentalsoft.domain.Patient;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.data.domain.Page;
@@ -44,4 +45,11 @@ public interface PatientRepository extends JpaRepository<Patient, Long>,
 
     /** Compteur de facettes pour une même recherche (Tous / Actifs / Archivés). */
     long count(Specification<Patient> specification);
+
+    /** BF-52 : patients créés sur une période (mois courant, mois précédent). */
+    long countByDateCreationGreaterThanEqualAndDateCreationLessThan(
+            LocalDateTime debut, LocalDateTime fin);
+
+    /** BF-52 : trois dernières créations du cabinet (tableau de bord). */
+    List<Patient> findTop3ByOrderByDateCreationDesc();
 }

@@ -8,6 +8,7 @@ import com.dentalsoft.domain.Role;
 import com.dentalsoft.domain.Sexe;
 import com.dentalsoft.exception.PatientException;
 import com.dentalsoft.security.UtilisateurDetails;
+import com.dentalsoft.service.JournalAuditService;
 import com.dentalsoft.service.PatientService;
 import com.dentalsoft.service.PatientService.Dossier;
 import com.dentalsoft.service.PatientService.ResultatPatients;
@@ -53,9 +54,12 @@ public class PatientController {
     private static final DateTimeFormatter MOIS = DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.FRENCH);
 
     private final PatientService patientService;
+    private final JournalAuditService journalAuditService;
 
-    public PatientController(PatientService patientService) {
+    public PatientController(PatientService patientService,
+                             JournalAuditService journalAuditService) {
         this.patientService = patientService;
+        this.journalAuditService = journalAuditService;
     }
 
     @ModelAttribute("sexes")
@@ -278,6 +282,12 @@ public class PatientController {
                           Model model) {
         Dossier dossier = patientService.dossier(id);
         Patient patient = dossier.patient();
+
+        // BNF-S5 : toute ouverture de dossier est journalisée (auteur,
+        // cible) — sans recopier le contenu clinique de la fiche.
+        journalAuditService.tracer(principal == null ? null : principal.getId(),
+                JournalAuditService.CONSULTATION_DOSSIER, "Patient", id,
+                "Ouverture du dossier patient n° " + id + ".");
 
         model.addAttribute("patient", patient);
         model.addAttribute("depuisLe", patient.getDateCreation() == null ? "—"

@@ -40,4 +40,12 @@ public interface ConsultationRepository extends JpaRepository<Consultation, Long
             + "join fetch c.patient join fetch c.praticien join fetch c.rendezVous "
             + "where c.id = :id")
     Optional<Consultation> parIdComplet(@Param("id") Long id);
+
+    /**
+     * Tableau de bord (BF-50) : RDV du jour déjà transformés en
+     * consultation — une seule requête pour la liste affichée (pas de N+1).
+     * Lignes {@code [rendezVousId, consultationId]}.
+     */
+    @Query("select c.rendezVous.id, c.id from Consultation c where c.rendezVous.id in :ids")
+    List<Object[]> consultationsParRendezVous(@Param("ids") List<Long> ids);
 }

@@ -224,7 +224,7 @@ public class RendezVousController {
             return vueFormulaire(model, false, cible, principal);
         }
         try {
-            rendezVousService.modifier(id, form);
+            rendezVousService.modifier(id, form, principal.getId());
             redirect.addFlashAttribute("message", "Rendez-vous mis à jour (report possible, BF-22).");
             return "redirect:/rendez-vous/" + id + "/modifier";
         } catch (RendezVousException e) {
@@ -237,9 +237,10 @@ public class RendezVousController {
     @PostMapping("/{id}/annuler")
     public String annuler(@PathVariable Long id,
                           @RequestParam(defaultValue = "") String motifAnnulation,
+                          @AuthenticationPrincipal UtilisateurDetails principal,
                           RedirectAttributes redirect) {
         try {
-            rendezVousService.annuler(id, motifAnnulation);
+            rendezVousService.annuler(id, motifAnnulation, principal.getId());
             redirect.addFlashAttribute("message",
                     "Rendez-vous annulé (BF-23) — le créneau est de nouveau libre (RG2).");
         } catch (RendezVousException e) {
@@ -252,9 +253,10 @@ public class RendezVousController {
     @PostMapping("/{id}/statut")
     public String marquer(@PathVariable Long id,
                           @RequestParam StatutRdv statut,
+                          @AuthenticationPrincipal UtilisateurDetails principal,
                           RedirectAttributes redirect) {
         try {
-            rendezVousService.marquer(id, statut);
+            rendezVousService.marquer(id, statut, principal.getId());
             redirect.addFlashAttribute("message", "Statut mis à jour : " + statut.getLibelle() + ".");
         } catch (RendezVousException e) {
             redirect.addFlashAttribute("erreur", e.getMessage());

@@ -6,6 +6,7 @@ import com.dentalsoft.domain.Role;
 import com.dentalsoft.domain.StatutRdv;
 import com.dentalsoft.domain.Utilisateur;
 import com.dentalsoft.exception.RendezVousException;
+import com.dentalsoft.repository.JournalAuditRepository;
 import com.dentalsoft.repository.PatientRepository;
 import com.dentalsoft.repository.RendezVousRepository;
 import com.dentalsoft.repository.UtilisateurRepository;
@@ -44,13 +45,16 @@ public class RendezVousService {
     private final RendezVousRepository rendezVousRepository;
     private final PatientRepository patientRepository;
     private final UtilisateurRepository utilisateurRepository;
+    private final JournalAuditRepository journalAuditRepository;
 
     public RendezVousService(RendezVousRepository rendezVousRepository,
                              PatientRepository patientRepository,
-                             UtilisateurRepository utilisateurRepository) {
+                             UtilisateurRepository utilisateurRepository,
+                             JournalAuditRepository journalAuditRepository) {
         this.rendezVousRepository = rendezVousRepository;
         this.patientRepository = patientRepository;
         this.utilisateurRepository = utilisateurRepository;
+        this.journalAuditRepository = journalAuditRepository;
     }
 
     // ---------------------------------------------------------- écritures
@@ -60,8 +64,7 @@ public class RendezVousService {
     public RendezVous creer(RendezVousForm form, Long auteurId) {
         Patient patient = patientActif(form.getPatientId());
         Utilisateur praticien = praticienValide(form.getPraticienId());
-        Utilisateur auteur = utilisateurRepository.findById(auteurId)
-                .orElseThrow(() -> new RendezVousException("Compte auteur introuvable."));
+        Utilisateur auteur = auteur(auteurId);
         LocalDateTime debut = horaire(form.getDate(), form.getDebut());
         LocalDateTime fin = horaire(form.getDate(), form.getFin());
         verifierPeriode(debut, fin);
@@ -75,12 +78,19 @@ public class RendezVousService {
         rdv.setFin(fin);
         rdv.setMotif(nullSiVide(form.getMotif()));
         rdv.setStatut(StatutRdv.PLANIFIE); // BF-20 : « Enregistrer en Planifié »
-        return rendezVousRepository.save(rdv);
+        rendezVousRepository.save(rdv);
+        audit(auteur, JournalAuditService.RDV_CREATION, rdv,
+                "Rendez-vous n° " + rdv.getId() + " créé pour "
+                        + patient.getPrenom() + " " + patient.getNom() + " avec "
+                        + nomPraticien(praticien) + ", le " + JOUR.format(debut)
+                        + " à " + HEURE.format(debut) + ".");
+        return rdv;
     }
 
     /** BF-22 : modification / report — mêmes contrôles, hors le RDV lui-même. */
     @Transactional
-    public RendezVous modifier(Long id, RendezVousForm form) {
+    public RendezVous modifier(Long id, RendezVousForm form, Long auteurId) {
+        Utilisateur auteur = auteur(auteurId);
         RendezVous rdv = parId(id);
         Patient patient = patientActif(form.getPatientId());
         Utilisateur praticien = praticienValide(form.getPraticienId());
@@ -94,7 +104,15 @@ public class RendezVousService {
         rdv.setDebut(debut);
         rdv.setFin(fin);
         rdv.setMotif(nullSiVide(form.getMotif()));
-        return rendezVousRepository.save(rdv);
+        rendezVousRepository.save(rdv);
+        // BNF-S5 : le contenu du motif n'est pas recopié (pas de contenu
+        // clinique inutile dans le journal) — la cible et l'horaire suffisent.
+        audit(auteur, JournalAuditService.RDV_MODIFICATION, rdv,
+                "Rendez-vous n° " + rdv.getId() + " modifié pour "
+                        + patient.getPrenom() + " " + patient.getNom() + " avec "
+                        + nomPraticien(praticien) + ", le " + JOUR.format(debut)
+                        + " à " + HEURE.format(debut) + ".");
+        return rdv;
     }
 
     /**
@@ -102,7 +120,8 @@ public class RendezVousService {
      * base (jamais de suppression) et libère son créneau (RG2).
      */
     @Transactional
-    public void annuler(Long id, String motif) {
+    public void annuler(Long id, String motif, Long auteurId) {
+        Utilisateur auteur = auteur(auteurId);
         RendezVous rdv = parId(id);
         if (rdv.getStatut() == StatutRdv.ANNULE) {
             throw new RendezVousException("Ce rendez-vous est déjà annulé.");
@@ -113,6 +132,8 @@ public class RendezVousService {
         rdv.setStatut(StatutRdv.ANNULE);
         rdv.setMotifAnnulation(motif.trim());
         rendezVousRepository.save(rdv);
+        audit(auteur, JournalAuditService.RDV_ANNULATION, rdv,
+                "Rendez-vous n° " + rdv.getId() + " annulé — motif : " + motif.trim() + ".");
     }
 
     /**
@@ -121,11 +142,12 @@ public class RendezVousService {
      * le contrôle d'URL est dans SecurityConfig, ici on valide la cible.
      */
     @Transactional
-    public void marquer(Long id, StatutRdv statut) {
+    public void marquer(Long id, StatutRdv statut, Long auteurId) {
         if (statut != StatutRdv.HONORE && statut != StatutRdv.ABSENT) {
             throw new RendezVousException("Seuls les statuts « Honoré » et « Absent » "
                     + "peuvent être appliqués ici (BF-24).");
         }
+        Utilisateur auteur = auteur(auteurId);
         RendezVous rdv = parId(id);
         if (rdv.getStatut() == StatutRdv.ANNULE) {
             throw new RendezVousException(
@@ -133,6 +155,9 @@ public class RendezVousService {
         }
         rdv.setStatut(statut);
         rendezVousRepository.save(rdv);
+        audit(auteur, JournalAuditService.RDV_STATUT, rdv,
+                "Rendez-vous n° " + rdv.getId() + " — statut passé à "
+                        + statut.getLibelle() + ".");
     }
 
     /**
@@ -308,5 +333,26 @@ public class RendezVousService {
                 .stream()
                 .filter(r -> idExclu == null || !r.getId().equals(idExclu))
                 .findFirst();
+    }
+
+    // ------------------------------------------------------- audit (BNF-S5)
+
+    private Utilisateur auteur(Long auteurId) {
+        if (auteurId == null) {
+            throw new RendezVousException("Compte auteur introuvable.");
+        }
+        return utilisateurRepository.findById(auteurId)
+                .orElseThrow(() -> new RendezVousException("Compte auteur introuvable."));
+    }
+
+    /** Trace l'action dans la même transaction que l'écriture du RDV. */
+    private void audit(Utilisateur auteur, String action, RendezVous rdv, String details) {
+        com.dentalsoft.domain.JournalAudit ligne = new com.dentalsoft.domain.JournalAudit();
+        ligne.setUtilisateur(auteur);
+        ligne.setAction(action);
+        ligne.setEntite("RendezVous");
+        ligne.setEntiteId(rdv.getId());
+        ligne.setDetails(details);
+        journalAuditRepository.save(ligne);
     }
 }

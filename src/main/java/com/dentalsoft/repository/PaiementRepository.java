@@ -19,4 +19,11 @@ public interface PaiementRepository extends JpaRepository<Paiement, Long> {
      */
     @Query("select sum(p.montant) from Paiement p where p.facture.id = :factureId")
     BigDecimal sommeParFacture(@Param("factureId") Long factureId);
+
+    /**
+     * BF-51 : Σ encaissée par facture en une requête (pas de N+1 sur le
+     * tableau de bord) — lignes {@code [factureId, somme]}.
+     */
+    @Query("select p.facture.id, sum(p.montant) from Paiement p group by p.facture.id")
+    List<Object[]> sommesParFacture();
 }

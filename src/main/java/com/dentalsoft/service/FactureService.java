@@ -69,6 +69,7 @@ public class FactureService {
     static final String AUDIT_EMISSION = "EMISSION_FACTURE";
     static final String AUDIT_ANNULATION = "ANNULATION_FACTURE";
     static final String AUDIT_REMBOURSEMENT = "REMBOURSEMENT";
+    static final String AUDIT_PAIEMENT = "PAIEMENT";
 
     /** L'entité auditée est toujours la facture (colonnes entite/entite_id). */
     private static final String ENTITE = "Facture";
@@ -265,7 +266,7 @@ public class FactureService {
         // Table paiement sans colonne d'auteur (schéma) : le rôle du déclencheur
         // est contrôlé par SecurityConfig (BF-43, matrice des droits) ; on vérifie
         // ici que le compte existe toujours (aucune écriture sans compte valide).
-        auteur(auteurId);
+        Utilisateur auteur = auteur(auteurId);
         Facture facture = verrou(factureId);
         if (facture.getStatut() == StatutFacture.ANNULEE) {
             throw new FactureException(
@@ -306,8 +307,18 @@ public class FactureService {
         paiementRepository.save(paiement);
 
         // BF-44 : statut recalculé depuis les paiements, verrou toujours tenu.
-        majStatut(facture, encaisse(factureId));
-        return factureRepository.save(facture);
+        BigDecimal totalEncaisse = encaisse(factureId);
+        majStatut(facture, totalEncaisse);
+        facture = factureRepository.save(facture);
+
+        // BNF-S5 : tout encaissement est tracé (mode et montant, sans
+        // référence bancaire complète — pas de donnée sensible au journal).
+        audit(auteur, AUDIT_PAIEMENT, facture,
+                "Paiement de " + Montants.format(montant) + " (" + mode.getLibelle()
+                        + ") sur la facture " + facture.getNumero() + " — encaissé "
+                        + Montants.format(totalEncaisse) + " / total "
+                        + Montants.format(facture.getMontantTotal()) + ".");
+        return facture;
     }
 
     // --------------------------------------------- BF-45 / BF-47 : administration
