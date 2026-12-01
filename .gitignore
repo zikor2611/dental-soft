@@ -1,0 +1,9 @@
+.idea/
+.vscode/
+*.iml
+**/target/
+**/dist/
+.env
+.env.*
+!.env.example
+/application.properties
