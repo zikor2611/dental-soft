@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>DentalSoft — Dossier patient</title>
+<link rel="stylesheet" href="assets/app.css">
+<style>
+  .idgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px 26px; }
+  .idt { font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--ink-3); font-weight:650; }
+  .idv { font-size:14px; margin-top:3px; font-weight:550; }
+  .clin { background:var(--primary-tint); border:1px solid #CBE2E6; border-radius:var(--r); padding:14px 16px; }
+  .clin h3 { font-size:12px; text-transform:uppercase; letter-spacing:.07em; color:var(--primary-dark); margin-bottom:8px; }
+  .clin p { font-size:13.5px; line-height:1.6; color:var(--ink-2); }
+  .timeline { position:relative; padding-left:22px; }
+  .timeline::before { content:""; position:absolute; left:5px; top:6px; bottom:6px; width:2px; background:var(--line); }
+  .tl-item { position:relative; padding-bottom:16px; }
+  .tl-item::before { content:""; position:absolute; left:-22px; top:5px; width:10px; height:10px; border-radius:50%;
+                     background:var(--surface); border:2px solid var(--primary); }
+  .tl-date { font-size:11.5px; color:var(--ink-3); font-family:var(--mono); }
+</style>
+</head>
+<body data-nav="pat" data-crumb="Patients › Marchand, Sophie">
+<div id="shell"></div>
+
+<div id="page">
+
+  <div class="page-head">
+    <div class="grow">
+      <div class="row" style="gap:10px">
+        <h1>Marchand, Sophie</h1>
+        <span class="badge b-plain" style="background:var(--ok-bg);color:var(--ok)">Actif</span>
+      </div>
+      <p class="hint">Dossier n° 1042 · née le 14/03/1988 (38 ans) · CIN 84 221 907 · ouvert le 12/01/2021</p>
+    </div>
+    <div class="row">
+      <button class="btn btn-ghost">Modifier la fiche</button>
+      <button class="btn btn-ghost">Archiver</button>
+      <button class="btn btn-primary">+ Nouveau rendez-vous</button>
+    </div>
+  </div>
+
+  <!-- Lecture obligatoire avant soin : allergies / antécédents (UC30) -->
+  <div class="alert alert-danger">
+    <span style="font-size:15px">⚕</span>
+    <div><b>Allergies déclarées : pénicilline, latex.</b>
+      Antécédents : hypertension traitée (2019), tabagisme arrêté.
+      <span class="muted">Ces deux champs sont lus par le dentiste avant toute saisie clinique (BF-30, UC30 include UC12).</span></div>
+  </div>
+
+  <div class="card">
+    <div class="tabs">
+      <span class="tab is-on">Dossier complet</span>
+      <span class="tab">Rendez-vous <b class="mono">(14)</b></span>
+      <span class="tab">Consultations <b class="mono">(6)</b></span>
+      <span class="tab">Factures <b class="mono">(5)</b></span>
+      <span class="tab">Paiements</span>
+    </div>
+
+    <div class="card-body">
+      <div class="idgrid">
+        <div><div class="idt">Nom</div><div class="idv">MARCHAND</div></div>
+        <div><div class="idt">Prénom</div><div class="idv">Sophie</div></div>
+        <div><div class="idt">Sexe</div><div class="idv">F</div></div>
+        <div><div class="idt">Date de naissance</div><div class="idv">14 mars 1988</div></div>
+        <div><div class="idt">Téléphone</div><div class="idv mono">06 12 44 78 09</div></div>
+        <div><div class="idt">E-mail</div><div class="idv">s.marchand@mail.fr</div></div>
+        <div><div class="idt">CIN</div><div class="idv mono">84 221 907</div></div>
+        <div><div class="idt">Groupe sanguin</div><div class="idv">A+</div></div>
+        <div><div class="idt">Adresse</div><div class="idv">18 rue des Lilas, 13006 Marseille</div></div>
+      </div>
+
+      <div class="grid-2" style="margin-top:22px">
+        <div class="clin">
+          <h3>Antécédents</h3>
+          <p>Hypertension artérielle traitée depuis 2019. Tabagisme arrêté en 2022.
+             Interven­tion chirurgicale maxillaire (2016).</p>
+        </div>
+        <div class="clin" style="background:#FFF6F6;border-color:#F3C6C6">
+          <h3 style="color:var(--danger)">Allergies</h3>
+          <p><b>Pénicilline</b> — réaction cutanée documentée.<br><b>Latex</b> — urticaire de contact.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="align-items:start">
+    <!-- BF-13 : historique chronologique -->
+    <div class="card">
+      <div class="card-head"><div class="grow"><h2>Historique clinique</h2></div>
+        <span class="chip is-on">Chronologique</span></div>
+      <div class="card-body">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-date">30/10/2026 · 09:15</div>
+            <div class="cell-primary">Consultation — Dr Nguyen</div>
+            <div class="cell-secondary">Diagnostic : carie dent 26 · observations + prescription</div>
+            <div style="margin-top:6px"><span class="badge b-honore">Honoré</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">12/05/2026 · 14:00</div>
+            <div class="cell-primary">Consultation — Dr Rossi</div>
+            <div class="cell-secondary">Détartrage + contrôle · 2 lignes d’actes · 90,00 €</div>
+            <div style="margin-top:6px"><span class="badge b-payee">Payée</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">03/11/2025 · 10:30</div>
+            <div class="cell-primary">Consultation — Dr Rossi</div>
+            <div class="cell-secondary">Pose couronne dent 36 · facture FA-2025-000984</div>
+            <div style="margin-top:6px"><span class="badge b-impayee">Impayée</span></div>
+          </div>
+          <div class="tl-item" style="padding-bottom:0">
+            <div class="tl-date">12/01/2021</div>
+            <div class="cell-primary">Création de la fiche patient</div>
+            <div class="cell-secondary">Par Marie Lambert (Secrétaire)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="grow"><h2>Prochains rendez-vous</h2></div></div>
+      <div class="card-body tight">
+        <div class="rdvs">
+          <div class="rdv-row">
+            <div class="rdv-time">14:00<small>30/10</small></div>
+            <div>
+              <div class="cell-primary">Contrôle + détartrage</div>
+              <div class="cell-secondary">Dr Nguyen · 30 min</div>
+            </div>
+            <span class="badge b-confirme">Confirmé</span>
+          </div>
+          <div class="rdv-row">
+            <div class="rdv-time">09:30<small>18/11</small></div>
+            <div>
+              <div class="cell-primary">Pose onlay dent 26</div>
+              <div class="cell-secondary">Dr Nguyen · 60 min</div>
+            </div>
+            <span class="badge b-planifie">Planifié</span>
+          </div>
+          <div class="rdv-row" style="background:var(--st-annule-bg)">
+            <div class="rdv-time">11:00<small>02/10</small></div>
+            <div>
+              <div class="cell-primary">Radiographie</div>
+              <div class="cell-secondary">Motif d’annulation : rendez-vous reporté par le cabinet</div>
+            </div>
+            <span class="badge b-annule">Annulé</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="assets/_shell.js"></script>
+</body>
+</html>

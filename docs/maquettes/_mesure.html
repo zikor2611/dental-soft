@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>mesure</title>
+<link rel="stylesheet" href="assets/app.css">
+<style>body{padding:30px;font-size:22px;line-height:2.2}span{font-family:var(--mono);font-weight:700;color:#B91C1C}</style>
+</head>
+<body>
+<div id="shell"></div>
+<div style="padding:30px">
+<div><button class="btn btn-primary">btn</button> hauteur = <span id="a"></span> px</div>
+<div><button class="btn btn-ghost btn-sm">btn-sm</button> hauteur = <span id="b"></span> px</div>
+<div><input class="input" value="x"> hauteur = <span id="c"></span> px</div>
+<div><select class="select"><option>x</option></select> hauteur = <span id="d"></span> px</div>
+<div><textarea class="textarea">x</textarea> hauteur = <span id="e"></span> px</div>
+<div><span class="badge b-honore">Honoré</span> hauteur = <span id="f"></span> px</div>
+<div>sidebar largeur = <span id="g"></span> px &nbsp;|&nbsp; topbar hauteur = <span id="h"></span> px</div>
+</div>
+<script src="assets/_shell.js"></script>
+<script>
+function box(sel,prop){ var e=document.querySelector(sel); if(!e) return 'n/a';
+  var r=e.getBoundingClientRect(); var v=(prop==='w'?r.width:r.height); return (Math.round(v*10)/10); }
+document.getElementById('a').textContent = box('.btn','h');
+document.getElementById('b').textContent = box('.btn-sm','h');
+document.getElementById('c').textContent = box('.input','h');
+document.getElementById('d').textContent = box('.select','h');
+document.getElementById('e').textContent = box('.textarea','h');
+document.getElementById('f').textContent = box('.badge','h');
+document.getElementById('g').textContent = box('.sidebar','w');
+document.getElementById('h').textContent = box('.topbar','h');
+</script>
+</body>
+</html>

@@ -1,12 +1,12 @@
 # Travailler en binôme avec Git
 
-Le dépôt Git est le dossier parent `dental-soft`. Le projet évalué est
+Le dépôt Git est le dossier parent (`dental` sur le poste de Zakaria). Le projet évalué est
 `DentalSoft-Desktop`. Exécuter les commandes Git depuis la racine du dépôt,
 et les commandes Maven depuis `DentalSoft-Desktop`.
 
 ## État de départ
 
-Ce dépôt contient le projet Desktop, sans l'ancien projet web. L'ajout du projet
+Le dépôt complet contient le projet web et le projet Desktop. L'ajout du projet
 Desktop constitue une base de travail commune ; il ne prouve pas une
 répartition passée entre les étudiants. Chaque contribution future doit
 correspondre à une modification réellement réalisée, comprise et vérifiée.

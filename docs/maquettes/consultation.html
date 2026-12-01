@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>DentalSoft — Consultation</title>
+<link rel="stylesheet" href="assets/app.css">
+<style>
+  .odonto { max-width: 100%; }
+  .quad-label { font-size: 10.5px; letter-spacing:.08em; text-transform:uppercase;
+                color: var(--ink-3); font-weight:650; margin-top:4px; }
+  .tooth { cursor: default; }
+  .la-edit { font-size:12.5px; color:var(--primary); font-weight:650; }
+</style>
+</head>
+<body data-nav="con" data-crumb="Consultations › Marchand, Sophie">
+<div id="shell"></div>
+
+<div id="page">
+
+  <div class="page-head">
+    <div class="grow">
+      <div class="row" style="gap:10px">
+        <h1>Consultation — 30/10/2026, 09:15</h1>
+        <span class="badge b-honore">RDV honoré</span>
+      </div>
+      <p class="hint">
+        <b>Sophie Marchand</b> · Dr Nguyen · consultation n° 6 ·
+        <a href="patient-fiche.html">ouvrir le dossier complet</a>
+      </p>
+    </div>
+    <div class="row">
+      <button class="btn btn-ghost">Enregistrer et quitter</button>
+      <button class="btn btn-primary">Émettre la facture</button>
+    </div>
+  </div>
+
+  <!-- UC30 include UC12 : allergie lue avant saisie -->
+  <div class="alert alert-danger">
+    <span style="font-size:15px">⚕</span>
+    <div><b>Allergies : pénicilline, latex.</b> Antécédents : hypertension traitée, tabagisme arrêté.
+      <span class="muted">Rappel automatique — le dentiste confirme la lecture (UC30 include UC12).</span></div>
+  </div>
+
+  <div class="grid-2" style="align-items:start;grid-template-columns:1.05fr 1fr">
+
+    <!-- BF-31 -->
+    <div class="card">
+      <div class="card-head"><div class="grow"><h2>Compte-rendu clinique</h2></div>
+        <span class="muted" style="font-size:12.5px">Écriture réservée au dentiste</span></div>
+      <div class="card-body">
+        <div class="field">
+          <label class="label" for="m">Motif</label>
+          <textarea class="textarea" id="m" style="min-height:56px">Douleur molaire supérieure droite à la mastication, depuis 5 jours.</textarea>
+        </div>
+        <div class="field">
+          <label class="label" for="d">Diagnostic</label>
+          <textarea class="textarea" id="d" style="min-height:56px">Carie profonde dent 26 (FDI), atteinte pulpaire non confirmée.</textarea>
+        </div>
+        <div class="field">
+          <label class="label" for="o">Observations</label>
+          <textarea class="textarea" id="o" style="min-height:56px">Sondage négatif sur 25 et 27. Occlusion stable. RC non douloureuse au froid.</textarea>
+        </div>
+        <div class="field">
+          <label class="label" for="p">Prescription (texte libre)</label>
+          <textarea class="textarea" id="p" style="min-height:56px">Ibuprofène 400 mg — 3 × / jour pendant 3 jours si douleur.</textarea>
+          <p class="field-hint">V1 : texte libre, pas de catalogue de médicaments ni d’interaction automatique.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <!-- BF-32 : dent en notation FDI -->
+      <div class="card">
+        <div class="card-head"><div class="grow"><h2>Dents concernées</h2></div>
+          <span class="muted" style="font-size:12.5px">Notation FDI</span></div>
+        <div class="card-body">
+          <div class="odonto">
+            <div class="quad-label">Haut — quadrants 1 puis 2 (du droit du patient vers sa gauche)</div>
+            <div class="odonto-row">
+              <div class="odonto-q">
+                <div class="tooth">18</div><div class="tooth">17</div><div class="tooth is-sel">16</div>
+                <div class="tooth">15</div><div class="tooth">14</div><div class="tooth">13</div>
+                <div class="tooth">12</div><div class="tooth">11</div>
+              </div>
+              <div class="odonto-q">
+                <div class="tooth">21</div><div class="tooth">22</div><div class="tooth">23</div>
+                <div class="tooth">24</div><div class="tooth">25</div><div class="tooth is-sel">26</div>
+                <div class="tooth">27</div><div class="tooth">28</div>
+              </div>
+            </div>
+
+            <div class="quad-label">Bas — quadrants 4 puis 3 (l’arcade basse est symétrique à l’arcade haute)</div>
+            <div class="odonto-row">
+              <div class="odonto-q">
+                <div class="tooth">48</div><div class="tooth">47</div><div class="tooth">46</div>
+                <div class="tooth">45</div><div class="tooth">44</div><div class="tooth">43</div>
+                <div class="tooth">42</div><div class="tooth">41</div>
+              </div>
+              <div class="odonto-q">
+                <div class="tooth">31</div><div class="tooth">32</div><div class="tooth">33</div>
+                <div class="tooth">34</div><div class="tooth">35</div><div class="tooth">36</div>
+                <div class="tooth">37</div><div class="tooth">38</div>
+              </div>
+            </div>
+          </div>
+          <div class="odonto-legend">
+            <span><b style="color:var(--primary)">■</b> dents sélectionnées : 16, 26</span>
+            <span>Dent facultative pour les actes globaux (détartrage)</span>
+          </div>
+          <p class="field-hint" style="margin-top:10px">
+            La dent n’est qu’une <b>valeur VARCHAR(2) sur la ligne d’acte</b> — pas de schéma 3D (§1.5, BF-32).
+          </p>
+        </div>
+      </div>
+
+      <!-- BF-32 / BF-33 -->
+      <div class="card">
+        <div class="card-head"><div class="grow"><h2>Actes réalisés</h2></div>
+          <button class="btn btn-ghost btn-sm">+ Ajouter un acte</button></div>
+        <div class="card-body tight">
+          <table class="tbl">
+            <thead>
+              <tr><th>Acte</th><th>Dent</th><th class="right">Qté</th><th class="right">P.U.</th>
+                  <th class="right">Montant</th><th></th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="cell-primary">Détartrage complet, deux arcades</div>
+                    <div class="cell-secondary mono">A-001 · Hygiène</div></td>
+                <td class="mono muted">—</td>
+                <td class="right num">1</td><td class="right num">60,00 €</td>
+                <td class="right num">60,00 €</td>
+                <td class="right"><span class="la-edit">Modifier</span></td>
+              </tr>
+              <tr>
+                <td><div class="cell-primary">Composite esthétique, 2 faces</div>
+                    <div class="cell-secondary mono">A-014 · Restauration</div></td>
+                <td class="mono"><b>26</b></td>
+                <td class="right num">1</td><td class="right num">85,00 €</td>
+                <td class="right num">85,00 €</td>
+                <td class="right"><span class="la-edit">Modifier</span></td>
+              </tr>
+              <tr>
+                <td><div class="cell-primary">Anesthésie locale, kartage</div>
+                    <div class="cell-secondary mono">A-022 · Acte technique</div></td>
+                <td class="mono muted">—</td>
+                <td class="right num">1</td><td class="right num">25,00 €</td>
+                <td class="right num">25,00 €</td>
+                <td class="right"><span class="la-edit">Modifier</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- BF-33 : recalcul automatique -->
+          <div class="la-total">
+            <div>
+              Montant prévisionnel de la consultation
+              <div class="muted" style="font-weight:500;font-size:12px">
+                Recalculé à chaque ajout/modification de ligne (BF-33)</div>
+            </div>
+            <div class="amount">170,00 €</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="assets/_shell.js"></script>
+</body>
+</html>

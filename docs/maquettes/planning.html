@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>DentalSoft — Planning</title>
+<link rel="stylesheet" href="assets/app.css">
+<style>
+  .cal-head.is-today { background:var(--primary-light); color:var(--primary-dark); }
+  .cal-cell.is-today { background:#FCFEFE; }
+</style>
+</head>
+<body data-nav="rdv" data-crumb="Planning">
+<div id="shell"></div>
+
+<div id="page">
+
+  <div class="page-head">
+    <div class="grow">
+      <h1>Planning — semaine du 26 au 30 octobre 2026</h1>
+      <p class="hint">Vue <b>semaine</b> · fuseau unique du cabinet · créneaux de 30 min.</p>
+    </div>
+    <div class="row">
+      <div class="row" style="gap:0">
+        <button class="btn btn-ghost">‹</button>
+        <button class="btn btn-ghost">Semaine</button>
+        <button class="btn btn-ghost">Jour</button>
+        <button class="btn btn-ghost">›</button>
+      </div>
+      <button class="btn btn-primary">+ Nouveau rendez-vous</button>
+    </div>
+  </div>
+
+  <!-- BF-25 praticien + BF-26 filtre par statut -->
+  <div class="row wrap" style="justify-content:space-between">
+    <div class="filters">
+      <span class="chip is-on">Tous praticiens</span>
+      <span class="chip">Dr Nguyen</span>
+      <span class="chip">Dr Rossi</span>
+    </div>
+    <div class="filters">
+      <span class="muted" style="font-size:12.5px">Statut :</span>
+      <span class="chip is-on">Planifié</span>
+      <span class="chip is-on">Confirmé</span>
+      <span class="chip is-on">Honoré</span>
+      <span class="chip is-on">Absent</span>
+      <span class="chip">Annulé</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body tight" style="padding:0">
+      <div class="cal">
+        <div class="cal-head"></div>
+        <div class="cal-head">Lundi<small>26/10</small></div>
+        <div class="cal-head">Mardi<small>27/10</small></div>
+        <div class="cal-head">Mercredi<small>28/10</small></div>
+        <div class="cal-head">Jeudi<small>29/10</small></div>
+        <div class="cal-head is-today">Vendredi<small>30/10 — aujourd’hui</small></div>
+
+        <div class="cal-time">08:00</div>
+        <div class="cal-cell"><div class="ev ev-honore"><b>Amel Benali</b>Contrôle · Dr N.</div></div>
+        <div class="cal-cell"></div>
+        <div class="cal-cell"><div class="ev ev-planifie"><b>Y. Moreau</b>Détartrage · Dr R.</div></div>
+        <div class="cal-cell"></div>
+        <div class="cal-cell is-today"><div class="ev ev-honore"><b>Amel Benali</b>Contrôle · Dr N.</div></div>
+
+        <div class="cal-time">09:00</div>
+        <div class="cal-cell"><div class="ev ev-confirme"><b>Julie Perrin</b>Onlay 26 · Dr N.</div></div>
+        <div class="cal-cell"><div class="ev ev-annule"><b>M. Delaunay</b>Annulé</div></div>
+        <div class="cal-cell"></div>
+        <div class="cal-cell"><div class="ev ev-honore"><b>S. Marchand</b>Soins · Dr N.</div></div>
+        <div class="cal-cell is-today"><div class="ev ev-honore"><b>T. Rivière</b>Soins dent 26 · Dr N.</div></div>
+
+        <div class="cal-time">10:00</div>
+        <div class="cal-cell"></div>
+        <div class="cal-cell"><div class="ev ev-planifie"><b>K. Haddad</b>Couronne 36 · Dr R.</div></div>
+        <div class="cal-cell"><div class="ev ev-confirme"><b>L. Fontaine</b>Contrôle · Dr N.</div></div>
+        <div class="cal-cell"></div>
+        <div class="cal-cell is-today"><div class="ev ev-absent"><b>S. Marchand</b>Absent</div></div>
+
+        <div class="cal-time">11:00</div>
+        <div class="cal-cell"><div class="ev ev-planifie"><b>A. Benali</b>Suivi · Dr N.</div></div>
+        <div class="cal-cell"></div>
+        <div class="cal-cell"></div>
+        <div class="cal-cell"><div class="ev ev-confirme"><b>K. Haddad</b>Couronne 36 · Dr R.</div></div>
+        <div class="cal-cell is-today"><div class="ev ev-confirme"><b>K. Haddad</b>Couronne 36 · Dr R.</div></div>
+
+        <div class="cal-time">12:00</div>
+        <div class="cal-cell is-past" style="background:#F4F6F8"></div>
+        <div class="cal-cell is-past" style="background:#F4F6F8"></div>
+        <div class="cal-cell is-past" style="background:#F4F6F8"></div>
+        <div class="cal-cell is-past" style="background:#F4F6F8"></div>
+        <div class="cal-cell is-past is-today" style="background:#F1F4F6"></div>
+
+        <div class="cal-time">14:00</div>
+        <div class="cal-cell"><div class="ev ev-planifie"><b>C. Vasseur</b>Extraction 48 · Dr R.</div></div>
+        <div class="cal-cell"><div class="ev ev-confirme"><b>J. Perrin</b>Prothèse · Dr R.</div></div>
+        <div class="cal-cell"></div>
+        <div class="cal-cell"><div class="ev ev-planifie"><b>Y. Moreau</b>Contrôle · Dr N.</div></div>
+        <div class="cal-cell is-today"><div class="ev ev-planifie"><b>L. Fontaine</b>Détartrage · Dr N.</div></div>
+
+        <div class="cal-time">15:00</div>
+        <div class="cal-cell"></div>
+        <div class="cal-cell"><div class="ev ev-honore"><b>A. Benali</b>Soins · Dr N.</div></div>
+        <div class="cal-cell"><div class="ev ev-planifie"><b>T. Rivière</b>Contrôle · Dr N.</div></div>
+        <div class="cal-cell"></div>
+        <div class="cal-cell is-today"></div>
+
+        <div class="cal-time">16:00</div>
+        <div class="cal-cell"><div class="ev ev-confirme"><b>M. Delaunay</b>Extraction 48 · Dr R.</div></div>
+        <div class="cal-cell"></div>
+        <div class="cal-cell"><div class="ev ev-planifie"><b>S. Marchand</b>Radiographie · Dr N.</div></div>
+        <div class="cal-cell"></div>
+        <div class="cal-cell is-today"><div class="ev ev-planifie"><b>M. Delaunay</b>Extraction 48 · Dr R.</div></div>
+
+        <div class="cal-time">17:00</div>
+        <div class="cal-cell"></div>
+        <div class="cal-cell"></div>
+        <div class="cal-cell"></div>
+        <div class="cal-cell"></div>
+        <div class="cal-cell is-today"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BF-21 : un RDV annulé ne bloque plus le créneau -->
+  <div class="alert alert-info">
+    <span style="font-size:15px">ℹ</span>
+    <div><b>Règle de conflit (BF-21).</b> Un créneau est refusé s’il chevauche un RDV
+      <b>non annulé</b> du <b>même praticien</b>. Le RDV annulé du mardi 09:00 libère donc le créneau.
+      Le contrôle est appliqué dans <span class="mono">RendezVousService</span>, en transaction (§2.5.1).</div>
+  </div>
+
+</div>
+
+<script src="assets/_shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head(${titrePage})}"></head>
+<body>
+<div class="shell">
+  <div th:replace="~{fragments/shell :: sidebar('admin')}"></div>
+  <div class="main">
+    <div th:replace="~{fragments/shell :: topbar(${fil})}"></div>
+
+    <div class="content" style="max-width:720px">
+
+      <div class="page-head">
+        <div class="grow">
+          <h1 th:text="${titrePage}">Titre</h1>
+          <p class="hint" th:if="${!creation and cible != null}"
+             th:text="${cible.code + ' — ' + cible.libelle}">Code — libellé</p>
+          <p class="hint" th:if="${creation}">BF-35 — code unique, prix décimal,
+            durée en minutes, drapeau actif.</p>
+        </div>
+      </div>
+
+      <div class="alert alert-warn" th:if="${erreurGeneral != null}"
+           th:text="${erreurGeneral}">Erreur</div>
+
+      <div class="card">
+        <div class="card-body">
+          <form th:action="${creation} ? @{/admin/catalogue} : @{/admin/catalogue/{id}(id=${cible.id})}"
+                method="post" th:object="${acteForm}">
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <div class="field">
+                <label class="label" for="code">Code <span class="req">*</span></label>
+                <input class="input mono" id="code" th:field="*{code}" type="text" maxlength="20"
+                       placeholder="A-001"
+                       th:classappend="${#fields.hasErrors('code')} ? ' is-error'">
+                <p class="field-hint" th:if="${#fields.hasErrors('code')}" th:errors="*{code}">Erreur</p>
+                <p class="field-hint" th:unless="${#fields.hasErrors('code')}">
+                  Unique dans le catalogue, normalisé en majuscules (RG6).</p>
+              </div>
+              <div class="field">
+                <label class="label" for="categorie">Catégorie</label>
+                <input class="input" id="categorie" th:field="*{categorie}" type="text"
+                       maxlength="80" placeholder="Hygiène, Restauration…">
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="libelle">Libellé <span class="req">*</span></label>
+              <input class="input" id="libelle" th:field="*{libelle}" type="text" maxlength="160"
+                     placeholder="Détartrage complet, deux arcades"
+                     th:classappend="${#fields.hasErrors('libelle')} ? ' is-error'">
+              <p class="field-hint" th:if="${#fields.hasErrors('libelle')}" th:errors="*{libelle}">Erreur</p>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <div class="field">
+                <label class="label" for="prixUnitaire">Prix unitaire (€) <span class="req">*</span></label>
+                <input class="input" id="prixUnitaire" th:field="*{prixUnitaire}" type="text"
+                       inputmode="decimal" placeholder="60,00"
+                       th:classappend="${#fields.hasErrors('prixUnitaire')} ? ' is-error'">
+                <p class="field-hint" th:if="${#fields.hasErrors('prixUnitaire')}" th:errors="*{prixUnitaire}">Erreur</p>
+                <p class="field-hint" th:unless="${#fields.hasErrors('prixUnitaire')}">
+                  Virgule ou point accepté — stocké en décimal (RG5, ck_acte_prix ≥ 0).</p>
+              </div>
+              <div class="field">
+                <label class="label" for="dureeEstimeeMin">Durée estimée (min) <span class="req">*</span></label>
+                <input class="input" id="dureeEstimeeMin" th:field="*{dureeEstimeeMin}"
+                       type="number" min="0" step="5"
+                       th:classappend="${#fields.hasErrors('dureeEstimeeMin')} ? ' is-error'">
+                <p class="field-hint" th:if="${#fields.hasErrors('dureeEstimeeMin')}"
+                   th:errors="*{dureeEstimeeMin}">Erreur</p>
+                <p class="field-hint" th:unless="${#fields.hasErrors('dureeEstimeeMin')}">
+                  Utilisée pour l’estimation du planning.</p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" style="display:flex;align-items:center;gap:8px;cursor:pointer">
+                <input type="checkbox" th:field="*{actif}" style="width:auto">
+                Actif — visible dans les choix de saisie d’actes (BF-32)
+              </label>
+              <p class="field-hint">Décoché, l’acte n’est plus proposé aux nouvelles
+                lignes ; les lignes existantes et les factures le conservent.</p>
+            </div>
+
+            <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px">
+              <a class="btn btn-ghost" th:href="@{/admin/catalogue}">Annuler</a>
+              <button class="btn btn-primary" type="submit"
+                      th:text="${creation} ? 'Créer l’acte' : 'Enregistrer'">Enregistrer</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>DentalSoft — Nouveau rendez-vous</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-nav="rdv" data-crumb="Planning › Nouveau rendez-vous">
+<div id="shell"></div>
+
+<div id="page">
+
+  <div class="page-head">
+    <div class="grow">
+      <h1>Nouveau rendez-vous</h1>
+      <p class="hint">UC20 — scénario nominal du secrétariat : patient → praticien → créneau → motif.</p>
+    </div>
+    <button class="btn btn-ghost">Annuler</button>
+  </div>
+
+  <!-- BNF-E3 : message d'erreur explicite, le formulaire est conservé -->
+  <div class="alert alert-danger">
+    <span style="font-size:15px">✕</span>
+    <div><b>Créneau déjà occupé.</b> Le Dr Nguyen a un rendez-vous de 10:00 à 10:45
+      (Karim Haddad). Choisissez une autre heure — votre saisie est conservée ci-dessous.</div>
+  </div>
+
+  <div class="grid-2" style="align-items:start;grid-template-columns:1.5fr 1fr">
+
+    <div class="card">
+      <div class="card-head"><div class="grow"><h2>Renseigner le rendez-vous</h2></div>
+        <span class="muted" style="font-size:12.5px"><span class="req" style="color:var(--danger)">*</span> obligatoire</span></div>
+
+      <div class="card-body">
+        <!-- BF-12 / UC20 include UC11 : on n'ouvre pas de RDV sans patient identifié -->
+        <div class="field">
+          <label class="label" for="pat">Patient <span class="req">*</span></label>
+          <input class="input" id="pat" value="Marchand, Sophie — née le 14/03/1988 — CIN 84 221 907">
+          <p class="field-hint">Recherche par nom, prénom, téléphone ou CIN. Pas de fiche trouvée ?
+            <a href="patients.html">Créer la fiche d’abord (BF-10)</a>.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="label" for="pra">Praticien <span class="req">*</span></label>
+            <select class="select" id="pra">
+              <option>Dr Nguyen (chirurgie-dentiste)</option>
+              <option>Dr Rossi (implantologie)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="dat">Date <span class="req">*</span></label>
+            <!-- valeur JJ/MM/AAAA écrite en dur : un champ natif type=date s'affiche
+                 selon la locale du navigateur (11/04/2026 côté US) et contredirait
+                 la carte « Créneau demandé ». -->
+            <input class="input" id="dat" type="text" value="04/11/2026" readonly>
+            <p class="field-hint">Sélecteur de date — pas de saisie libre (BNF-E4).</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <!-- Heures en 24 h, comme sur tout le reste de l'application (planning, cartes) -->
+          <div class="field">
+            <label class="label" for="deb">Début <span class="req">*</span></label>
+            <input class="input is-error" id="deb" type="text" value="10:00">
+          </div>
+          <div class="field">
+            <label class="label" for="fin">Fin <span class="req">*</span></label>
+            <input class="input is-error" id="fin" type="text" value="10:45">
+            <p class="field-error">Chevauchement détecté sur ce praticien.</p>
+          </div>
+          <div class="field">
+            <label class="label" for="dur">Durée</label>
+            <input class="input" id="dur" value="45 min" readonly style="background:var(--bg);color:var(--ink-3)">
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="mot">Motif de consultation</label>
+          <textarea class="textarea" id="mot" placeholder="Ex. : douleur molaire inférieure droite, depuis 3 jours">Pose onlay dent 26 — contrôle préalable</textarea>
+          <p class="field-hint">Visible sur le planning et repris comme point de départ de la consultation (BF-31).</p>
+        </div>
+
+        <div class="row" style="justify-content:flex-end;margin-top:18px">
+          <button class="btn btn-ghost">Réinitialiser</button>
+          <button class="btn btn-ghost">Voir le créneau suivant libre</button>
+          <button class="btn btn-primary">Enregistrer en « Planifié »</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <!-- Aperçu du créneau : cohérence avec le planning -->
+      <div class="card">
+        <div class="card-head"><div class="grow"><h2>Créneau demandé</h2></div></div>
+        <div class="card-body">
+          <div class="row" style="justify-content:space-between;align-items:flex-start">
+            <div>
+              <div class="mono" style="font-size:23px;font-weight:750;letter-spacing:-.02em">10:00 – 10:45</div>
+              <div class="muted" style="font-size:13px;margin-top:2px">Mercredi 4 novembre 2026</div>
+            </div>
+            <span class="badge b-planifie">Planifié</span>
+          </div>
+          <hr style="border:0;border-top:1px solid var(--line-soft);margin:14px 0">
+          <div class="stack" style="gap:9px;font-size:13.5px">
+            <div class="row" style="justify-content:space-between"><span class="muted">Praticien</span><b>Dr Nguyen</b></div>
+            <div class="row" style="justify-content:space-between"><span class="muted">Patient</span><b>Sophie Marchand</b></div>
+            <div class="row" style="justify-content:space-between"><span class="muted">Salle</span><b>Cabinet 1</b></div>
+            <div class="row" style="justify-content:space-between"><span class="muted">Créé par</span><b>Marie Lambert</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="grow"><h2>Occupation du praticien</h2></div></div>
+        <div class="card-body tight">
+          <table class="tbl">
+            <thead><tr><th>Heure</th><th>Patient</th><th>Statut</th></tr></thead>
+            <tbody>
+              <tr><td class="num">09:00 – 09:45</td><td>Julie Perrin</td><td><span class="badge b-confirme">Confirmé</span></td></tr>
+              <tr style="background:#FFF6F6"><td class="num">10:00 – 10:45</td><td class="cell-primary">Karim Haddad</td><td><span class="badge b-annule">Conflit</span></td></tr>
+              <tr><td class="num">11:00 – 11:30</td><td>Amel Benali</td><td><span class="badge b-planifie">Planifié</span></td></tr>
+              <tr><td class="num">14:00 – 14:30</td><td>Léa Fontaine</td><td><span class="badge b-planifie">Planifié</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="assets/_shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head('Planning')}"></head>
+<body>
+<div class="shell">
+  <div th:replace="~{fragments/shell :: sidebar('rdv')}"></div>
+  <div class="main">
+    <div th:replace="~{fragments/shell :: topbar('Planning')}"></div>
+
+    <div class="content">
+
+      <div class="page-head">
+        <div class="grow">
+          <h1 th:text="${titre}">Planning</h1>
+          <p class="hint">
+            Vue <b th:text="${vue}">semaine</b> · fuseau unique du cabinet ·
+            créneaux de 30 min · BF-25.
+          </p>
+        </div>
+        <div class="row">
+          <div class="row" style="gap:0">
+            <a class="btn btn-ghost" th:href="${urlPrecedent}" title="Période précédente">‹</a>
+            <a class="btn btn-ghost" th:href="${urlSemaine}"
+               th:styleappend="${vue == 'semaine'} ? 'background:var(--primary-light);color:var(--primary-dark);font-weight:650'">Semaine</a>
+            <a class="btn btn-ghost" th:href="${urlJour}"
+               th:styleappend="${vue == 'jour'} ? 'background:var(--primary-light);color:var(--primary-dark);font-weight:650'">Jour</a>
+            <a class="btn btn-ghost" th:href="${urlSuivant}" title="Période suivante">›</a>
+          </div>
+          <a class="btn btn-primary" th:href="@{/rendez-vous/nouveau}">+ Nouveau rendez-vous</a>
+        </div>
+      </div>
+
+      <div class="alert alert-ok" th:if="${message != null}" th:text="${message}">Message</div>
+      <div class="alert alert-warn" th:if="${erreur != null}" th:text="${erreur}">Erreur</div>
+
+      <!-- BF-25 praticien + BF-26 filtre par statut -->
+      <div class="row wrap" style="justify-content:space-between">
+        <div class="filters">
+          <a class="chip" th:each="c : ${chipsPraticiens}"
+             th:classappend="${c.actif} ? ' is-on'"
+             th:href="${c.url}" th:text="${c.texte}">Praticien</a>
+        </div>
+        <div class="filters">
+          <span class="muted" style="font-size:12.5px">Statut :</span>
+          <a class="chip" th:each="c : ${chipsStatuts}"
+             th:classappend="${c.actif} ? ' is-on'"
+             th:href="${c.url}" th:text="${c.texte}">Statut</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body tight" style="padding:0">
+          <div class="cal" th:classappend="${vue == 'jour'} ? ' is-jour'">
+
+            <div class="cal-head"></div>
+            <div class="cal-head" th:each="j : ${jours}"
+                 th:classappend="${j.aujourdhui} ? ' is-today'">
+              <span th:text="${j.jourSemaine}">Lundi</span>
+              <small th:text="${j.dateTexte}">26/10</small>
+            </div>
+
+            <th:block th:each="h : ${heures}">
+              <div class="cal-time" th:text="${h.texte}">08:00</div>
+              <div class="cal-cell" th:each="j : ${jours}"
+                   th:classappend="${j.aujourdhui} ? ' is-today'"
+                   th:styleappend="${j.heuresPause.contains(h.heure) ? 'background:#F4F6F8'
+                                    : (j.heuresPassees.contains(h.heure) ? 'background:#FBFCFD' : '')}">
+                <a class="ev" th:each="e : ${j.parHeure.get(h.heure)}"
+                   th:classappend="${e.cssStatut}"
+                   th:href="@{/rendez-vous/{id}/modifier(id=${e.id})}"
+                   th:title="${e.info}">
+                  <b th:text="${e.patientLibelle}">Patient</b><span th:text="${e.resume}">Motif · Dr X.</span>
+                </a>
+              </div>
+            </th:block>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- BF-21 : un RDV annulé ne bloque plus le créneau. -->
+      <div class="alert alert-info">
+        <span style="font-size:15px">ℹ</span>
+        <div><b>Règle de conflit (BF-21 / RG2).</b> Un créneau est refusé s’il chevauche un RDV
+          <b>non annulé</b> du <b>même praticien</b> — intervalle [début, fin). Le contrôle est
+          appliqué dans <span class="mono">RendezVousService</span>, en transaction. Cliquez sur un
+          rendez-vous pour le modifier, l’annuler (BF-23) ou le marquer honoré / absent (BF-24).</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

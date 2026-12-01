@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<!-- BF-46 : vue imprimable / export PDF du navigateur. Feuille isolée, sans
+     navigation : seule la facture est imprimée (le CSS masque .no-print). -->
+<head th:replace="~{fragments/shell :: head(${titrePage})}"></head>
+<body>
+
+<div style="max-width:820px;margin:24px auto;padding:0 16px">
+
+  <div class="row no-print" style="margin-bottom:14px">
+    <a class="btn btn-ghost" th:href="@{/factures/{id}(id=${facture.id})}">← Retour à la facture</a>
+    <span class="grow"></span>
+    <button class="btn btn-primary" type="button" onclick="window.print()">Imprimer</button>
+  </div>
+
+  <div class="card">
+    <div class="invoice-head">
+      <div>
+        <img th:src="@{/logo.svg}" width="190" alt="DentalSoft" style="margin-bottom:14px">
+        <div style="font-size:13.5px;line-height:1.7;color:var(--ink-2)">
+          <b style="color:var(--ink)" th:text="${cabinetNom}">Cabinet Dentaire Marseille Centre</b><br>
+          <span th:text="${cabinetAdresse}">42 boulevard Baille, 13005 Marseille</span><br>
+          <span th:text="${cabinetContact}">Tél. · SIRET</span>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div class="invoice-no" th:text="${facture.numero}">FA-2026-000125</div>
+        <div class="muted" style="font-size:13px;margin-top:4px"
+             th:text="'Date d’émission : ' + ${dateEmissionLongue}">Date d’émission</div>
+        <div class="muted" style="font-size:13px"
+             th:text="'Émise par ' + ${emisePar}">Émise par</div>
+        <div style="margin-top:12px">
+          <span class="badge b-emise" th:if="${facture.statut.name() == 'EMISE'}"
+                th:text="${facture.statut.libelle}">Émise</span>
+          <span class="badge b-partielle" th:if="${facture.statut.name() == 'PARTIELLEMENT_PAYEE'}"
+                th:text="${facture.statut.libelle}">Partiellement payée</span>
+          <span class="badge b-payee" th:if="${facture.statut.name() == 'PAYEE'}"
+                th:text="${facture.statut.libelle}">Payée</span>
+          <span class="badge b-annule" th:if="${facture.statut.name() == 'ANNULEE'}"
+                th:text="${facture.statut.libelle}">Annulée</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-body" style="padding-top:0">
+      <div class="grid-2" style="margin-bottom:22px">
+        <div>
+          <div class="idt" style="font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);font-weight:650">Patient</div>
+          <div style="font-size:14.5px;font-weight:650;margin-top:4px" th:text="${patientNom}">Sophie Marchand</div>
+          <div class="muted" style="font-size:13px">
+            <span th:if="${patientAdresse != null}" th:text="${patientAdresse}">Adresse</span>
+            <span th:if="${patientAdresse != null}"><br></span>
+            <span th:text="${patientCoords}">CIN · dossier n°</span>
+          </div>
+        </div>
+        <div>
+          <div class="idt" style="font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);font-weight:650">Consultation facturée</div>
+          <div style="font-size:14.5px;font-weight:650;margin-top:4px"
+               th:text="${consultationDate + ' — ' + praticienLibelle}">30/10/2026 — Dr Nguyen</div>
+          <div class="muted" style="font-size:13px">
+            <span th:if="${consultationMotif != null}" th:text="'Motif : ' + ${consultationMotif}">Motif</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BF-40 : lignes figées au moment de l'émission. -->
+      <table class="tbl">
+        <thead>
+          <tr><th>Désignation</th><th>Dent</th><th class="right">Quantité</th>
+              <th class="right">Prix unitaire</th><th class="right">Montant</th></tr>
+        </thead>
+        <tbody>
+          <tr th:each="l : ${lignes}">
+            <td><div class="cell-primary" th:text="${l.designation}">Détartrage complet</div></td>
+            <td class="mono" th:text="${l.dentTexte}">—</td>
+            <td class="right num" th:text="${l.quantiteTexte}">1</td>
+            <td class="right num" th:text="${l.prixTexte}">0,00 €</td>
+            <td class="right num" th:text="${l.montantTexte}">0,00 €</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="row" style="align-items:flex-start;margin-top:20px;gap:40px">
+        <div class="grow">
+          <div class="alert alert-info" style="max-width:520px">
+            <span style="font-size:15px">ℹ</span>
+            <div><b>Pas de TVA appliquée</b> dans cette V1 (périmètre §1.3) — à valider avant
+              toute mise en production.</div>
+          </div>
+        </div>
+        <div class="totals">
+          <div class="t-row"><span>Total facture</span>
+            <span class="mono" th:text="${totalTexte}">0,00 €</span></div>
+          <div class="t-row"><span>Total encaissé</span>
+            <span class="mono" style="color:var(--ok);font-weight:650"
+                  th:text="${encaisseTexte}">0,00 €</span></div>
+          <div class="t-grand"><span>Solde restant</span>
+            <span class="amount" th:style="${soldeStyle}" th:text="${soldeTexte}">0,00 €</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BF-43 / BF-44 : historique des encaissements (papier et PDF). -->
+  <div class="card" style="margin-top:14px">
+    <div class="card-head"><div class="grow"><h2>Paiements enregistrés</h2></div></div>
+    <div class="card-body tight">
+      <table class="tbl">
+        <thead>
+          <tr><th>Date</th><th>Mode</th><th>Référence</th><th class="right">Montant</th></tr>
+        </thead>
+        <tbody>
+          <tr th:each="p : ${paiements}">
+            <td class="num" th:text="${p.dateTexte}">30/10/2026 10:04</td>
+            <td th:text="${p.modeLibelle}">Carte</td>
+            <td class="mono muted" th:text="${p.referenceTexte}">—</td>
+            <td class="right num" style="font-weight:650" th:text="${p.montantTexte}">0,00 €</td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(paiements)}">
+            <td colspan="4" class="muted">Aucun paiement enregistré à la date d’édition (BF-44).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="muted" style="font-size:12px;margin-top:14px"
+     th:text="'DentalSoft — vue imprimable (BF-46) · document généré le ' + ${genereLe}">DentalSoft</p>
+
+</div>
+
+</body>
+</html>

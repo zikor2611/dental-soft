@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head(${titrePage})}"></head>
+<body>
+<div class="shell">
+  <div th:replace="~{fragments/shell :: sidebar('rdv')}"></div>
+  <div class="main">
+    <div th:replace="~{fragments/shell :: topbar(${fil})}"></div>
+
+    <div class="content" style="max-width:1280px">
+
+      <!-- En-tête (maquette) : date, badge RDV honoré, patient, praticien. -->
+      <div class="page-head">
+        <div class="grow">
+          <div class="row" style="gap:10px">
+            <h1 th:text="${titrePage}">Consultation</h1>
+            <span class="badge b-honore">RDV honoré</span>
+          </div>
+          <p class="hint">
+            <b th:text="${patientLibelle}">Sophie Marchand</b>
+            · <span th:text="${praticienLibelle}">Dr Nguyen</span>
+            <span th:if="${!creation}"
+                  th:text="' · consultation n° ' + ${consultation.id}"> · consultation n° 6</span>
+            <span th:if="${creation}"
+                  th:text="' · RDV du ' + ${dateTexte}"> · RDV du 30/10/2026, 09:15</span>
+            · <a th:href="@{/patients/{id}(id=${patientId})}">ouvrir le dossier complet</a>
+          </p>
+        </div>
+        <div class="row" style="gap:10px">
+          <!-- BF-31 : écriture réservée au dentiste (SecurityConfig POST). -->
+          <button class="btn btn-ghost" type="submit" form="consultationForm"
+                  th:disabled="${!estDentiste}"
+                  th:title="${estDentiste} ? null : 'Écriture réservée au dentiste (BF-31).'">Enregistrer et quitter</button>
+          <!-- BF-40 / UC40 : émission de la facture depuis la consultation —
+               Den., Sec., Adm. (matrice des droits). Une facture active
+               remplace le bouton par son lien ; sinon un bouton désactivé
+               motivé (jamais de lien mort). -->
+          <a class="btn btn-primary" th:if="${factureEmise != null}"
+             th:href="@{/factures/{id}(id=${factureEmise.id})}"
+             th:text="'Voir la facture ' + ${factureEmise.numero}">Voir la facture</a>
+          <form th:if="${factureEmise == null and peutFacturer}"
+                th:action="@{/factures/consultation/{id}(id=${consultation.id})}"
+                method="post">
+            <button class="btn btn-primary" type="submit">Émettre la facture</button>
+          </form>
+          <button class="btn btn-primary" type="button"
+                  th:if="${factureEmise == null and !peutFacturer}" disabled
+                  th:title="${factureMotifRefus}">Émettre la facture</button>
+        </div>
+      </div>
+
+      <div class="alert alert-ok" th:if="${message != null}" th:text="${message}">Message</div>
+      <div class="alert alert-warn" th:if="${erreur != null}" th:text="${erreur}">Erreur</div>
+
+      <!-- UC30 inclut UC12 : allergies et antécédents lus avant saisie. -->
+      <div class="alert alert-danger"
+           th:if="${patient.allergies != null or patient.antecedents != null}">
+        <span style="font-size:15px">⚕</span>
+        <div>
+          <b th:if="${patient.allergies != null}"
+             th:text="'Allergies : ' + ${patient.allergies}">Allergies</b>
+          <span th:if="${patient.allergies != null and patient.antecedents != null}"> · </span>
+          <span th:if="${patient.antecedents != null}"
+                th:text="'Antécédents : ' + ${patient.antecedents}">Antécédents</span>
+          <span class="muted">Rappel automatique — le dentiste confirme la lecture (UC30 include UC12).</span>
+        </div>
+      </div>
+      <div class="alert alert-info" th:if="${patient.allergies == null and patient.antecedents == null}">
+        <span style="font-size:15px">ℹ</span>
+        <div><b>Aucune allergie ni antécédent renseigné.</b>
+          À vérifier lors de l’examen (UC30 include UC12).</div>
+      </div>
+
+      <!-- Le formulaire unique couvre les deux cartes (BF-31 et BF-32). -->
+      <form id="consultationForm" class="grid-2" style="align-items:start;grid-template-columns:1.05fr 1fr"
+            th:object="${form}"
+            th:action="${creation} ? @{/consultations/rendez-vous/{rdvId}(rdvId=${rdvId})}
+                                 : @{/consultations/{id}(id=${consultation.id})}"
+            method="post">
+
+        <!-- BF-31 : compte-rendu clinique. -->
+        <div class="card">
+          <div class="card-head">
+            <div class="grow"><h2>Compte-rendu clinique</h2></div>
+            <span class="muted" style="font-size:12.5px">Écriture réservée au dentiste</span>
+          </div>
+          <div class="card-body">
+            <div class="field">
+              <label class="label" for="m">Motif</label>
+              <textarea class="textarea" id="m" style="min-height:56px" rows="2"
+                        th:field="*{motif}" th:disabled="${!estDentiste}"
+                        placeholder="Douleur, contrôle, soin en cours…"></textarea>
+            </div>
+            <div class="field">
+              <label class="label" for="d">Diagnostic</label>
+              <textarea class="textarea" id="d" style="min-height:56px" rows="2"
+                        th:field="*{diagnostic}" th:disabled="${!estDentiste}"
+                        placeholder="Ex. : carie profonde dent 26 (FDI)"></textarea>
+            </div>
+            <div class="field">
+              <label class="label" for="o">Observations</label>
+              <textarea class="textarea" id="o" style="min-height:56px" rows="2"
+                        th:field="*{observations}" th:disabled="${!estDentiste}"
+                        placeholder="Sondages, occlusion, examens complémentaires…"></textarea>
+            </div>
+            <div class="field">
+              <label class="label" for="p">Prescription (texte libre)</label>
+              <textarea class="textarea" id="p" style="min-height:56px" rows="2"
+                        th:field="*{prescription}" th:disabled="${!estDentiste}"
+                        placeholder="Ex. : Ibuprofène 400 mg — 3 × / jour pendant 3 jours"></textarea>
+              <p class="field-hint">V1 : texte libre, pas de catalogue de médicaments
+                ni d’interaction automatique.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack">
+          <!-- BF-32 : dent en notation FDI — lecture seule, reflet des lignes. -->
+          <div class="card">
+            <div class="card-head">
+              <div class="grow"><h2>Dents concernées</h2></div>
+              <span class="muted" style="font-size:12.5px">Notation FDI</span>
+            </div>
+            <div class="card-body">
+              <div class="odonto">
+                <div class="quad-label">Haut — quadrants 1 puis 2 (du droit du patient vers sa gauche)</div>
+                <div class="odonto-row">
+                  <div class="odonto-q">
+                    <div class="tooth" th:each="d : ${quadrant1}"
+                         th:classappend="${dents.contains(d)} ? ' is-sel'" th:text="${d}">18</div>
+                  </div>
+                  <div class="odonto-q">
+                    <div class="tooth" th:each="d : ${quadrant2}"
+                         th:classappend="${dents.contains(d)} ? ' is-sel'" th:text="${d}">21</div>
+                  </div>
+                </div>
+                <div class="quad-label">Bas — quadrants 4 puis 3 (l’arcade basse est symétrique à l’arcade haute)</div>
+                <div class="odonto-row">
+                  <div class="odonto-q">
+                    <div class="tooth" th:each="d : ${quadrant4}"
+                         th:classappend="${dents.contains(d)} ? ' is-sel'" th:text="${d}">48</div>
+                  </div>
+                  <div class="odonto-q">
+                    <div class="tooth" th:each="d : ${quadrant3}"
+                         th:classappend="${dents.contains(d)} ? ' is-sel'" th:text="${d}">31</div>
+                  </div>
+                </div>
+              </div>
+              <div class="odonto-legend">
+                <span><b style="color:var(--primary)">■</b> dents sélectionnées :
+                  <span id="dentsTexte" th:text="${dentsTexte}">aucune</span></span>
+                <span>Dent facultative pour les actes globaux (détartrage)</span>
+              </div>
+              <p class="field-hint" style="margin-top:10px">
+                La dent n’est qu’une <b>valeur VARCHAR(2) sur la ligne d’acte</b> —
+                pas de schéma 3D (§1.5, BF-32).
+              </p>
+            </div>
+          </div>
+
+          <!-- BF-32 / BF-33 : lignes d'actes et total recalculé côté serveur. -->
+          <div class="card">
+            <div class="card-head">
+              <div class="grow"><h2>Actes réalisés</h2></div>
+              <button class="btn btn-ghost btn-sm" type="button" th:if="${estDentiste}"
+                      onclick="dentisteAjouterLigne()">+ Ajouter un acte</button>
+            </div>
+            <div class="card-body tight">
+              <table class="tbl">
+                <thead>
+                  <tr><th>Acte</th><th>Dent</th><th class="right">Qté</th>
+                      <th class="right">P.U.</th><th class="right">Montant</th><th></th></tr>
+                </thead>
+                <tbody id="lignes">
+                  <tr th:each="montant, it : ${montants}" data-ligne>
+                    <td>
+                      <select class="select" th:field="*{lignes[__${it.index}__].acteId}"
+                              th:disabled="${!estDentiste}">
+                        <option value="">— Choisir —</option>
+                        <option th:each="a : ${actes}" th:value="${a.id}"
+                                th:text="${a.actif ? a.libelle : a.libelle + ' (inactif)'}">Acte</option>
+                      </select>
+                    </td>
+                    <td>
+                      <input class="input mono" style="width:66px;text-align:center"
+                             th:field="*{lignes[__${it.index}__].dent}" maxlength="2"
+                             inputmode="numeric" placeholder="—" th:disabled="${!estDentiste}">
+                    </td>
+                    <td class="right">
+                      <input class="input" type="number" min="1" step="1"
+                             style="width:70px;text-align:right"
+                             th:field="*{lignes[__${it.index}__].quantite}"
+                             th:disabled="${!estDentiste}">
+                    </td>
+                    <td class="right">
+                      <input class="input" inputmode="decimal" style="width:92px;text-align:right"
+                             th:field="*{lignes[__${it.index}__].prixUnitaire}"
+                             th:disabled="${!estDentiste}">
+                    </td>
+                    <td class="right num" data-montant th:text="${montant}">—</td>
+                    <td class="right">
+                      <button type="button" class="la-edit" th:if="${estDentiste}"
+                              onclick="dentisteRetirerLigne(this)">Retirer</button>
+                    </td>
+                  </tr>
+                  <tr th:if="${#lists.isEmpty(form.lignes)}" data-vide>
+                    <td colspan="6" class="cell-secondary">
+                      Aucun acte — « + Ajouter un acte » pour démarrer (BF-32).</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- BF-33 : montant recalculé à chaque modification de ligne. -->
+              <div class="la-total">
+                <div>
+                  Montant prévisionnel de la consultation
+                  <div class="muted" style="font-weight:500;font-size:12px">
+                    Recalculé à chaque ajout/modification de ligne (BF-33)</div>
+                </div>
+                <div class="amount" id="total" th:text="${total}">0,00 €</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <!-- Choix d'actes pour les lignes ajoutées côté client (BF-32) :
+           prix préformaté en français, servi par le serveur. -->
+      <select id="acteModele" hidden aria-hidden="true">
+        <option th:each="a : ${actes}" th:value="${a.id}" th:text="${a.libelle}"
+                th:attr="data-prix=${a.prix}">Acte</option>
+      </select>
+
+    </div>
+  </div>
+</div>
+
+<!-- Ajout/retrait de lignes : le serveur reste l'arbitre (BF-33) — ce
+     script ne fait que refléter le calcul côté serveur pendant la saisie. -->
+<script>
+(function () {
+  var corps = document.getElementById('lignes');
+  var modele = document.getElementById('acteModele');
+  if (!corps || !modele) { return; }
+
+  function decimal(v) {
+    if (v == null) { return NaN; }
+    return parseFloat(String(v).replace(/\s|€/g, '').replace(',', '.'));
+  }
+
+  function euros(v) {
+    return v.toFixed(2).replace('.', ',') + ' €';
+  }
+
+  function rangees() {
+    return corps.querySelectorAll('tr[data-ligne]');
+  }
+
+  // Noms de champs renumérotés après un retrait : jamais d'index dupliqué.
+  function reindexer() {
+    var rang = 0;
+    Array.prototype.forEach.call(rangees(), function (tr) {
+      Array.prototype.forEach.call(tr.querySelectorAll('[name]'), function (champ) {
+        champ.name = champ.name.replace(/lignes\[\d+\]/, 'lignes[' + rang + ']');
+      });
+      rang++;
+    });
+  }
+
+  function recalculer() {
+    var total = 0;
+    var dents = [];
+    Array.prototype.forEach.call(rangees(), function (tr) {
+      var select = tr.querySelector('select');
+      var qte = tr.querySelector('input[name$=".quantite"]');
+      var prix = tr.querySelector('input[name$=".prixUnitaire"]');
+      var dent = tr.querySelector('input[name$=".dent"]');
+      var montant = tr.querySelector('[data-montant]');
+      var valeur = NaN;
+      if (select && select.value && qte && prix
+          && decimal(qte.value) >= 1 && !isNaN(decimal(prix.value))) {
+        valeur = decimal(qte.value) * decimal(prix.value);
+        total += valeur;
+      }
+      if (montant) { montant.textContent = isNaN(valeur) ? '—' : euros(valeur); }
+      if (dent && dent.value.trim()) { dents.push(dent.value.trim()); }
+    });
+
+    var affiche = document.getElementById('total');
+    if (affiche) { affiche.textContent = euros(total); }
+
+    var legende = document.getElementById('dentsTexte');
+    if (legende) { legende.textContent = dents.length ? dents.join(', ') : 'aucune'; }
+    Array.prototype.forEach.call(document.querySelectorAll('.tooth'), function (dent) {
+      var code = dent.textContent.trim();
+      var selectionnee = dents.indexOf(code) !== -1;
+      if (selectionnee) { dent.classList.add('is-sel'); }
+      else { dent.classList.remove('is-sel'); }
+    });
+  }
+
+  function optionsActes(select) {
+    var vide = document.createElement('option');
+    vide.value = '';
+    vide.textContent = '— Choisir —';
+    select.appendChild(vide);
+    Array.prototype.forEach.call(modele.options, function (option) {
+      select.appendChild(option.cloneNode(true));
+    });
+  }
+
+  window.dentisteAjouterLigne = function () {
+    var vide = corps.querySelector('tr[data-vide]');
+    if (vide) { vide.parentNode.removeChild(vide); }
+    var rang = rangees().length;
+    var tr = document.createElement('tr');
+    tr.setAttribute('data-ligne', '');
+    tr.innerHTML =
+      '<td><select class="select" name="lignes[' + rang + '].acteId"></select></td>' +
+      '<td><input class="input mono" name="lignes[' + rang + '].dent" maxlength="2"' +
+      ' inputmode="numeric" placeholder="—" style="width:66px;text-align:center"></td>' +
+      '<td class="right"><input class="input" type="number" min="1" step="1" value="1"' +
+      ' name="lignes[' + rang + '].quantite" style="width:70px;text-align:right"></td>' +
+      '<td class="right"><input class="input" name="lignes[' + rang + '].prixUnitaire"' +
+      ' inputmode="decimal" placeholder="0,00" style="width:92px;text-align:right"></td>' +
+      '<td class="right num" data-montant>—</td>' +
+      '<td class="right"><button type="button" class="la-edit"' +
+      ' onclick="dentisteRetirerLigne(this)">Retirer</button></td>';
+    optionsActes(tr.querySelector('select'));
+    corps.appendChild(tr);
+    reindexer();
+    recalculer();
+  };
+
+  window.dentisteRetirerLigne = function (bouton) {
+    var tr = bouton.closest('tr');
+    if (tr && tr.parentNode) { tr.parentNode.removeChild(tr); }
+    reindexer();
+    recalculer();
+  };
+
+  // Préremplissage du prix au choix de l'acte (tarif du catalogue).
+  corps.addEventListener('change', function (evenement) {
+    var select = evenement.target;
+    if (select.tagName !== 'SELECT') { return; }
+    var option = select.options[select.selectedIndex];
+    var prix = option ? option.getAttribute('data-prix') : null;
+    var champ = select.closest('tr').querySelector('input[name$=".prixUnitaire"]');
+    if (prix && champ && !champ.value) { champ.value = prix; }
+    recalculer();
+  });
+  corps.addEventListener('input', recalculer);
+})();
+</script>
+</body>
+</html>

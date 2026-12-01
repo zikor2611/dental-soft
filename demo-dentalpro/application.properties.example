@@ -1,0 +1,28 @@
+# ————————————————————————————————————————————————————————————————————————————————————————————————
+# Les Composants de l'application ————————————————————————————————————————————————————————————————
+# Module Patient de base
+dao.patientDao                  = ma.dentalPro.repository.mySql.patient.PatientRepoImpl
+dao.antecedentDao              = ma.dentalPro.repository.mySql.patient.AntecedentRepoImpl
+dao.dossierMedicalDao          = ma.dentalPro.repository.mySql.patient.DossierMedicalRepoImpl
+service.patient                 = ma.dentalPro.service.patient.impl.PatientServiceImpl
+service.antecedent              = ma.dentalPro.service.patient.impl.AntecedentServiceImpl
+service.dossierMedical          = ma.dentalPro.service.patient.impl.DossierMedicalServiceImpl
+service.patientRegistration     = ma.dentalPro.service.patient.impl.PatientRegistrationServiceImpl
+service.patientFormValidator    = ma.dentalPro.service.patient.impl.PatientFormValidatorImpl
+controller.patientController    = ma.dentalPro.ui.modules.patient.controller.impl.PatientControllerImpl
+# ————————————————————————————————————————————————————————————————————————————————————————————————
+# Module Authentification
+dao.userDao                     = ma.dentalPro.repository.mySql.security.UserRepoImpl
+dao.roleDao                     = ma.dentalPro.repository.mySql.security.RoleRepoImpl
+service.loginFormValidator      = ma.dentalPro.service.security.authentication.impl.LoginFormValidatorImpl
+service.passwordEncoder         = ma.dentalPro.service.security.authentication.impl.BCryptPasswordEncoder
+service.authService             = ma.dentalPro.service.security.authentication.impl.AuthServiceImpl
+controller.loginController      = ma.dentalPro.ui.modules.authentication.controller.impl.LoginControllerImpl
+# ————————————————————————————————————————————————————————————————————————————————————————————————
+# Connexion JDBC MySQL ———————————————————————————————————————————————————————————————————————————
+dataSource.driver               = com.mysql.cj.jdbc.Driver
+# Chaine de connexion ————————————————————————————————————————————————————————————————————————————
+dataSource.url                  =jdbc:mysql://localhost:3306/dentalpro_demo_binome
+dataSource.user                 =dentalpro_demo
+dataSource.pass=CHANGE_ME
+# ————————————————————————————————————————————————————————————————————————————————————————————————

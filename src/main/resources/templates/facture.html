@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head(${titrePage})}"></head>
+<body>
+<div class="shell">
+  <div th:replace="~{fragments/shell :: sidebar('fac')}"></div>
+  <div class="main">
+    <div th:replace="~{fragments/shell :: topbar(${fil})}"></div>
+
+    <div class="content" style="max-width:1180px">
+
+      <div class="page-head no-print">
+        <div class="grow">
+          <div class="row" style="gap:10px">
+            <h1>Facture <span class="mono" th:text="${facture.numero}">FA-2026-000125</span></h1>
+            <span class="badge b-emise" th:if="${facture.statut.name() == 'EMISE'}"
+                  th:text="${facture.statut.libelle}">Émise</span>
+            <span class="badge b-partielle" th:if="${facture.statut.name() == 'PARTIELLEMENT_PAYEE'}"
+                  th:text="${facture.statut.libelle}">Partiellement payée</span>
+            <span class="badge b-payee" th:if="${facture.statut.name() == 'PAYEE'}"
+                  th:text="${facture.statut.libelle}">Payée</span>
+            <span class="badge b-annule" th:if="${facture.statut.name() == 'ANNULEE'}"
+                  th:text="${facture.statut.libelle}">Annulée</span>
+          </div>
+          <p class="hint"
+             th:text="'Émise le ' + ${dateEmissionLongue} + ' par ' + ${emisePar}
+                      + ' · liée à la consultation du ' + ${consultationDate}
+                      + ' (' + ${praticienLibelle} + ').'">Émise le 30/10/2026 par Marie Lambert.</p>
+        </div>
+        <div class="row">
+          <!-- BF-45 : annulation réservée à l'administrateur — sinon bouton
+               désactivé avec le motif (jamais de lien mort). -->
+          <a class="btn btn-ghost" th:if="${annulationRefus == null}" href="#annulation">Annuler la facture</a>
+          <button class="btn btn-ghost" type="button"
+                  th:if="${annulationRefus != null}" disabled
+                  th:title="${annulationRefus}">Annuler la facture</button>
+
+          <!-- BF-46 : vue imprimable — Secrétaire et Administrateur. -->
+          <a class="btn btn-ghost" th:if="${impressionRefus == null}"
+             th:href="@{/factures/{id}/imprimer(id=${facture.id})}">Imprimer / PDF</a>
+          <button class="btn btn-ghost" type="button"
+                  th:if="${impressionRefus != null}" disabled
+                  th:title="${impressionRefus}">Imprimer / PDF</button>
+
+          <!-- BF-43 : encaissement — Secrétaire et Administrateur ; le bouton
+               soumet le formulaire de la carte « Paiements enregistrés ». -->
+          <button class="btn btn-primary" type="submit" form="paiementForm"
+                  th:if="${paiementRefus == null}">+ Enregistrer un paiement</button>
+          <button class="btn btn-primary" type="button"
+                  th:if="${paiementRefus != null}" disabled
+                  th:title="${paiementRefus}">+ Enregistrer un paiement</button>
+        </div>
+      </div>
+
+      <div class="alert alert-ok" th:if="${message != null}" th:text="${message}">Message</div>
+      <div class="alert alert-warn" th:if="${erreur != null}" th:text="${erreur}">Erreur</div>
+
+      <!-- Facture (maquette facture.html). La maquette affiche une échéance :
+           aucune colonne au schéma ni règle au cahier des charges (§2.2) —
+           non reprise, décision documentée (pas de règle inventée). -->
+      <div class="card">
+        <div class="invoice-head">
+          <div>
+            <img th:src="@{/logo.svg}" width="190" alt="DentalSoft" style="margin-bottom:14px">
+            <div style="font-size:13.5px;line-height:1.7;color:var(--ink-2)">
+              <b style="color:var(--ink)" th:text="${cabinetNom}">Cabinet Dentaire Marseille Centre</b><br>
+              <span th:text="${cabinetAdresse}">42 boulevard Baille, 13005 Marseille</span><br>
+              <span th:text="${cabinetContact}">Tél. · SIRET</span>
+            </div>
+          </div>
+
+          <div style="text-align:right">
+            <div class="invoice-no" th:text="${facture.numero}">FA-2026-000125</div>
+            <div class="muted" style="font-size:13px;margin-top:4px"
+                 th:text="'Date d’émission : ' + ${dateEmissionLongue}">Date d’émission</div>
+            <div class="muted" style="font-size:13px"
+                 th:text="'Émise par ' + ${emisePar}">Émise par</div>
+            <div style="margin-top:12px">
+              <span class="badge b-emise" th:if="${facture.statut.name() == 'EMISE'}"
+                    th:text="${facture.statut.libelle}">Émise</span>
+              <span class="badge b-partielle" th:if="${facture.statut.name() == 'PARTIELLEMENT_PAYEE'}"
+                    th:text="${facture.statut.libelle}">Partiellement payée</span>
+              <span class="badge b-payee" th:if="${facture.statut.name() == 'PAYEE'}"
+                    th:text="${facture.statut.libelle}">Payée</span>
+              <span class="badge b-annule" th:if="${facture.statut.name() == 'ANNULEE'}"
+                    th:text="${facture.statut.libelle}">Annulée</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-body" style="padding-top:0">
+          <div class="grid-2" style="margin-bottom:22px">
+            <div>
+              <div class="idt" style="font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);font-weight:650">Patient</div>
+              <div style="font-size:14.5px;font-weight:650;margin-top:4px"
+                   th:text="${patientNom}">Sophie Marchand</div>
+              <div class="muted" style="font-size:13px">
+                <span th:if="${patientAdresse != null}" th:text="${patientAdresse}">Adresse</span>
+                <span th:if="${patientAdresse != null}"><br></span>
+                <span th:text="${patientCoords}">CIN · dossier n°</span>
+              </div>
+            </div>
+            <div>
+              <div class="idt" style="font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);font-weight:650">Consultation facturée</div>
+              <div style="font-size:14.5px;font-weight:650;margin-top:4px"
+                   th:text="${consultationDate + ' — ' + praticienLibelle}">30/10/2026 — Dr Nguyen</div>
+              <div class="muted" style="font-size:13px">
+                <span th:if="${consultationMotif != null}"
+                      th:text="'Motif : ' + ${consultationMotif}">Motif</span>
+                <!-- BF-30 : le compte-rendu ne s'ouvre qu'en Den./Adm. (matrice). -->
+                <span th:if="${peutConsulter}"> · <a
+                      th:href="@{/consultations/{id}(id=${consultationId})}">voir le compte-rendu</a></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- BF-40 : lignes figées, copiées au moment de l'émission. -->
+          <table class="tbl">
+            <thead>
+              <tr><th>Désignation</th><th>Dent</th><th class="right">Quantité</th>
+                  <th class="right">Prix unitaire</th><th class="right">Montant</th></tr>
+            </thead>
+            <tbody>
+              <tr th:each="l : ${lignes}">
+                <td>
+                  <div class="cell-primary" th:text="${l.designation}">Détartrage complet</div>
+                  <div class="cell-secondary">Prix figé à l’émission — indépendant du catalogue</div>
+                </td>
+                <td class="mono" th:classappend="${l.dentTexte == '—'} ? ' muted'"
+                    th:text="${l.dentTexte}">—</td>
+                <td class="right num" th:text="${l.quantiteTexte}">1</td>
+                <td class="right num" th:text="${l.prixTexte}">0,00 €</td>
+                <td class="right num" th:text="${l.montantTexte}">0,00 €</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="row" style="align-items:flex-start;margin-top:20px;gap:40px">
+            <div class="grow">
+              <div class="alert alert-info" style="max-width:560px">
+                <span style="font-size:15px">ℹ</span>
+                <div><b>Pas de TVA appliquée</b> dans cette V1 : le sujet ne spécifie ni taux ni
+                  régime de facturation nationale (exclu du périmètre §1.3). À valider avant toute
+                  mise en production.</div>
+              </div>
+            </div>
+
+            <!-- BF-44 : total, encaissé, solde — calculés côté serveur. -->
+            <div class="totals">
+              <div class="t-row"><span>Total facture</span>
+                <span class="mono" th:text="${totalTexte}">0,00 €</span></div>
+              <div class="t-row"><span>Total encaissé</span>
+                <span class="mono" style="color:var(--ok);font-weight:650"
+                      th:text="${encaisseTexte}">0,00 €</span></div>
+              <div class="t-grand"><span>Solde restant</span>
+                <span class="amount" th:style="${soldeStyle}" th:text="${soldeTexte}">0,00 €</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="align-items:start">
+
+        <!-- BF-43 : paiements partiels, historique conservé. -->
+        <div class="card">
+          <div class="card-head"><div class="grow"><h2>Paiements enregistrés</h2></div></div>
+          <div class="card-body tight">
+            <table class="tbl">
+              <thead>
+                <tr><th>Date</th><th>Mode</th><th>Référence</th><th class="right">Montant</th></tr>
+              </thead>
+              <tbody>
+                <tr th:each="p : ${paiements}">
+                  <td class="num" th:text="${p.dateTexte}">30/10/2026 10:04</td>
+                  <td><span class="badge b-plain"
+                            style="background:var(--slate-bg);color:var(--ink-2)"
+                            th:text="${p.modeLibelle}">Carte</span></td>
+                  <td class="mono muted" th:text="${p.referenceTexte}">—</td>
+                  <td class="right num" style="font-weight:650" th:text="${p.montantTexte}">0,00 €</td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(paiements)}">
+                  <td class="num">—</td>
+                  <td colspan="2" class="muted"
+                      th:text="${annulee}
+                               ? 'Facture annulée : aucun encaissement à attendre (BF-45).'
+                               : 'Aucun paiement enregistré — la facture reste due (BF-44).'">—</td>
+                  <td class="right muted">—</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="pager">
+              <span class="muted" style="font-size:12.5px">Contrainte : Σ paiements ≤ montant total (§2.4)</span>
+            </div>
+
+            <!-- BF-43 : encaissement (Secrétaire, Administrateur) — le service
+                 verrouille la facture et refuse tout dépassement du solde. -->
+            <form id="paiementForm" th:if="${paiementRefus == null}" th:object="${paiementForm}"
+                  th:action="@{/factures/{id}/paiements(id=${facture.id})}" method="post"
+                  style="padding:14px 18px;border-top:1px solid var(--line)">
+              <div class="row" style="gap:10px;align-items:flex-end;flex-wrap:wrap">
+                <div class="field" style="margin-bottom:0;width:130px">
+                  <label class="label" for="montant">Montant</label>
+                  <input class="input mono" id="montant" th:field="*{montant}"
+                         inputmode="decimal" placeholder="0,00" maxlength="12">
+                  <p class="field-hint" th:if="${#fields.hasErrors('montant')}"
+                     th:errors="*{montant}">Erreur</p>
+                </div>
+                <div class="field" style="margin-bottom:0;width:150px">
+                  <label class="label" for="mode">Mode</label>
+                  <select class="select" id="mode" th:field="*{mode}">
+                    <option value="">— Choisir —</option>
+                    <option th:each="m : ${modes}" th:value="${m}"
+                            th:text="${m.libelle}">Carte</option>
+                  </select>
+                  <p class="field-hint" th:if="${#fields.hasErrors('mode')}"
+                     th:errors="*{mode}">Erreur</p>
+                </div>
+                <div class="field grow" style="margin-bottom:0">
+                  <label class="label" for="reference">Référence (facultatif)</label>
+                  <input class="input" id="reference" th:field="*{reference}"
+                         placeholder="CB •••• 4417, n° de chèque…" maxlength="80">
+                  <p class="field-hint" th:if="${#fields.hasErrors('reference')}"
+                     th:errors="*{reference}">Erreur</p>
+                </div>
+                <button class="btn btn-primary" type="submit">Enregistrer</button>
+              </div>
+            </form>
+            <p class="muted" th:if="${paiementRefus != null}"
+               style="padding:14px 18px" th:text="${paiementRefus}">—</p>
+          </div>
+        </div>
+
+        <div class="stack">
+
+          <!-- BF-44 : solde et transition automatique de statut. -->
+          <div class="alert alert-warn" th:if="${!annulee and soldePositif}">
+            <span style="font-size:15px">⚠</span>
+            <div><b th:text="'Solde de ' + ${soldeTexte} + ' attendu.'">Solde attendu.</b>
+              Le statut passe automatiquement à <span class="mono">PAYEE</span> lorsque la somme
+              des paiements atteint <span class="mono" th:text="${totalTexte}">0,00 €</span>
+              (BF-44).</div>
+          </div>
+          <div class="alert alert-ok" th:if="${!annulee and !soldePositif}">
+            <span style="font-size:15px">✓</span>
+            <div><b>Facture soldée.</b> La somme des paiements atteint le total facturé
+              (BF-44).</div>
+          </div>
+
+          <!-- BF-45 : annulation conservée, historique intact. -->
+          <div class="alert alert-warn" th:if="${annulee}">
+            <span style="font-size:15px">⚠</span>
+            <div><b>Facture annulée (BF-45).</b> Elle n’est jamais supprimée : le motif et
+              l’auteur sont portés au journal d’audit, et la consultation redevient facturable.
+              Les paiements déjà reçus ne constituent pas un remboursement (§2.4).</div>
+          </div>
+
+          <!-- BF-47 : anomalie contrôlée tant que la régularisation n'est pas tracée. -->
+          <div class="alert alert-danger" th:if="${anomalie}">
+            <span style="font-size:15px">⚠</span>
+            <div><b>Anomalie contrôlée :</b> <span th:text="${encaisseTexte}">0,00 €</span>
+              reçus avant l’annulation et aucune régularisation tracée. Le dossier reste en
+              anomalie contrôlée jusqu’à l’enregistrement de la régularisation (BF-47, §2.4).</div>
+          </div>
+          <div class="alert alert-ok" th:if="${regularisee}">
+            <span style="font-size:15px">✓</span>
+            <div><b>Régularisation tracée</b> au journal d’audit — le paiement initial est
+              conservé, jamais modifié (BF-47).</div>
+          </div>
+
+          <!-- BF-42 (maquette) : une consultation, une facture non annulée. -->
+          <div class="alert alert-info" th:if="${!annulee}">
+            <span style="font-size:15px">ℹ</span>
+            <div><b>Une consultation ne peut avoir qu’une facture non annulée</b> (BF-42).
+              En cas d’erreur, la facture se <b>annule</b> sans être supprimée : le compte-rendu
+              reste traçable et la consultation redevient facturable (BF-45).</div>
+          </div>
+
+          <!-- BF-45 : formulaire d'annulation (Administrateur seul). -->
+          <div class="card" id="annulation" th:if="${annulationRefus == null}">
+            <div class="card-head"><div class="grow"><h2>Annuler la facture</h2></div></div>
+            <div class="card-body">
+              <form th:object="${annulationForm}"
+                    th:action="@{/factures/{id}/annuler(id=${facture.id})}" method="post">
+                <div class="field">
+                  <label class="label" for="motifAnnulation">Motif (obligatoire)</label>
+                  <textarea class="textarea" id="motifAnnulation" th:field="*{motif}" rows="2"
+                            maxlength="255"
+                            placeholder="Erreur de saisie, double facturation, acte non réalisé…"></textarea>
+                  <p class="field-hint" th:if="${#fields.hasErrors('motif')}"
+                     th:errors="*{motif}">Erreur</p>
+                  <p class="field-hint">Le motif et l’auteur sont tracés au journal d’audit ;
+                    la facture n’est pas supprimée.</p>
+                </div>
+                <button class="btn btn-ghost" type="submit"
+                        onclick="return confirm('Annuler cette facture ? Elle est conservée et tracée (BF-45).')">Confirmer l’annulation</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- BF-47 : régularisation tracée après annulation (Administrateur seul). -->
+          <div class="card" id="regularisation" th:if="${anomalie and regularisationRefus == null}">
+            <div class="card-head"><div class="grow"><h2>Enregistrer la régularisation</h2></div></div>
+            <div class="card-body">
+              <form th:object="${regularisationForm}"
+                    th:action="@{/factures/{id}/regulariser(id=${facture.id})}" method="post">
+                <div class="field">
+                  <label class="label" for="motifRegularisation">Motif (obligatoire)</label>
+                  <textarea class="textarea" id="motifRegularisation" th:field="*{motif}" rows="2"
+                            maxlength="255"
+                            placeholder="Remboursement au patient, avoir, correction…"></textarea>
+                  <p class="field-hint" th:if="${#fields.hasErrors('motif')}"
+                     th:errors="*{motif}">Erreur</p>
+                  <p class="field-hint">Trace d’audit uniquement : les paiements initiaux restent
+                    en base, non modifiés (BF-47).</p>
+                </div>
+                <button class="btn btn-primary" type="submit">Tracer la régularisation</button>
+              </form>
+            </div>
+          </div>
+          <p class="muted" th:if="${anomalie and regularisationRefus != null}"
+             th:text="${regularisationRefus}">—</p>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

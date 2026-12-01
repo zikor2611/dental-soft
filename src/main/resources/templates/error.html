@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DentalSoft — Erreur</title>
+<link rel="stylesheet" th:href="@{/css/app.css}">
+<style>
+  /* Page autonome : elle ne dépend ni du gabarit commun ni des attributs
+     de session — elle doit s'afficher même si l'utilisateur n'est plus
+     authentifié (BNF-E1). */
+  body { background: var(--primary-dark); }
+  .oops { min-height: 100vh; display: grid; place-items: center; padding: 40px; }
+  .oops-panel {
+    width: 100%; max-width: 520px; background: var(--surface);
+    border: 1px solid var(--line); border-radius: var(--r-lg);
+    box-shadow: var(--shadow-lg); padding: 34px;
+  }
+  .oops-mark { margin-bottom: 26px; }
+  .oops-code {
+    font-family: var(--mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+    font-size: 13px; font-weight: 700; letter-spacing: .08em;
+    color: var(--danger); text-transform: uppercase;
+  }
+  .oops-panel h1 { font-size: 24px; letter-spacing: -.02em; margin-top: 6px; }
+  .oops-panel p { color: var(--ink-2); font-size: 13.5px; line-height: 1.62; margin-top: 12px; }
+  .oops-path {
+    font-family: var(--mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+    font-size: 12.5px; color: var(--ink-3); background: var(--bg);
+    border: 1px solid var(--line-soft); border-radius: var(--r);
+    padding: 8px 11px; margin-top: 16px; overflow-wrap: anywhere;
+  }
+  .oops-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .oops-foot { color: var(--ink-3); font-size: 12px; margin-top: 22px; }
+</style>
+</head>
+<body>
+<main class="oops">
+  <div class="oops-panel">
+    <div class="oops-mark">
+      <img th:src="@{/logo.svg}" width="160" alt="DentalSoft">
+    </div>
+
+    <div class="oops-code" th:text="${status != null ? 'Erreur ' + status : 'Erreur'}">Erreur 404</div>
+
+    <!-- BNF-E3 : message explicite, sans détail technique ni trace interne. -->
+    <div th:if="${status == 403}">
+      <h1>Accès refusé</h1>
+      <p>Votre rôle ne permet pas d’ouvrir cette page. Les droits sont
+        contrôlés côté serveur (BNF-S2) ; si vous pensez qu’il s’agit d’une
+        erreur, contactez l’administrateur du cabinet.</p>
+    </div>
+
+    <div th:if="${status == 404}">
+      <h1>Page introuvable</h1>
+      <p>La page demandée n’existe pas ou a été déplacée. Vérifiez l’adresse
+        ou repartez de la recherche patient du bandeau supérieur.</p>
+    </div>
+
+    <div th:if="${status == 500}">
+      <h1>Erreur du serveur</h1>
+      <p>La demande n’a pas pu aboutir. Aucune donnée n’a été modifiée ;
+        réessayez dans un instant. Si le problème persiste, signalez-le à
+        l’administrateur du cabinet.</p>
+    </div>
+
+    <div th:if="${status == null or (status != 403 and status != 404 and status != 500)}">
+      <h1>La demande n’a pas abouti</h1>
+      <p>Une erreur inattendue s’est produite. Revenez au tableau de bord ;
+        si le problème persiste, signalez-le à l’administrateur du cabinet.</p>
+    </div>
+
+    <p class="oops-path" th:if="${path != null}" th:text="${path}">/chemin</p>
+
+    <div class="oops-actions">
+      <a class="btn btn-primary" th:href="@{/}">Retour au tableau de bord</a>
+      <a class="btn btn-ghost" th:href="@{/login}">Se reconnecter</a>
+    </div>
+
+    <p class="oops-foot">DentalSoft V1 — usage intranet, accès réservé au personnel.</p>
+  </div>
+</main>
+</body>
+</html>

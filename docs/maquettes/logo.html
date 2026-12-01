@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>DentalSoft — Logo</title>
+<link rel="stylesheet" href="assets/app.css">
+<style>
+  body { margin:0; padding:40px; background:#F6F8FA; }
+  .sheet { max-width:920px; margin:0 auto; display:flex; flex-direction:column; gap:26px; }
+  .box { background:#fff; border:1px solid var(--line); border-radius:12px; padding:26px; }
+  .cap { font-size:11px; text-transform:uppercase; letter-spacing:.09em; color:var(--ink-3); font-weight:650; margin-bottom:18px; }
+  .variants { display:flex; gap:34px; align-items:center; flex-wrap:wrap; }
+  .swatch-dark { background:var(--primary-dark); border-radius:10px; padding:22px 26px; }
+  .sizes { display:flex; align-items:flex-end; gap:30px; }
+  .sz { text-align:center; font-size:11px; color:var(--ink-3); font-family:var(--mono); }
+  .rowend { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; }
+  .slogan { font-size:19px; font-weight:600; color:var(--primary-dark); letter-spacing:-.02em; }
+  .slogan span { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="box">
+    <div class="cap">1 — Logo principal (horizontal)</div>
+    <div class="rowend">
+      <img src="assets/logo.svg" alt="DentalSoft" width="320">
+      <div style="text-align:right">
+        <div class="slogan">Du rendez&#8209;vous au règlement, <span>sans rupture.</span></div>
+        <div class="muted" style="font-size:12.5px;margin-top:6px">Signature officielle — chapitre 3</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="cap">2 — Déclinaisons</div>
+    <div class="variants">
+      <img src="assets/logo.svg" alt="" width="210">
+      <div class="swatch-dark"><img src="assets/logo.svg" alt="" width="210" style="filter:brightness(0) invert(1)"></div>
+      <div style="border:1px dashed var(--line);border-radius:10px;padding:20px 24px">
+        <img src="assets/logo.svg" alt="" width="210" style="filter:grayscale(1) contrast(.35) brightness(1.35)">
+      </div>
+    </div>
+    <div class="muted" style="font-size:12.5px;margin-top:16px">
+      Fond clair (standard) &middot; fond sombre (variable blanche) &middot; monochrome (fax, tampon, impression N&amp;B).
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="cap">3 — Lisibilité en petite taille (barre latérale : 32 px)</div>
+    <div class="sizes">
+      <div class="sz"><img src="assets/logo.svg" width="170" alt=""><br>170 px</div>
+      <div class="sz"><img src="assets/logo.svg" width="120" alt=""><br>120 px</div>
+      <div class="sz"><img src="assets/logo.svg" width="76"  alt=""><br>76 px</div>
+      <div class="sz">
+        <div style="background:var(--primary-dark);border-radius:8px;padding:9px 11px;display:inline-block">
+          <img src="assets/logo.svg" width="140" alt="" style="filter:brightness(0) invert(1)">
+        </div><br>sidebar
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

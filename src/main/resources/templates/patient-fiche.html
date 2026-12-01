@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head('Dossier patient')}"></head>
+<body>
+<div class="shell">
+  <div th:replace="~{fragments/shell :: sidebar('pat')}"></div>
+  <div class="main">
+    <div th:replace="~{fragments/shell :: topbar('Patients › ' + ${patient.prenom + ' ' + patient.nom})}"></div>
+
+    <div class="content" style="max-width:1180px">
+
+      <div class="page-head">
+        <div class="grow">
+          <div class="row" style="gap:10px">
+            <h1 th:text="${patient.nom + ', ' + patient.prenom}">Patient</h1>
+            <span class="badge b-plain" style="background:var(--ok-bg);color:var(--ok)"
+                  th:if="${patient.actif}">Actif</span>
+            <span class="badge b-plain" style="background:var(--slate-bg);color:var(--ink-2)"
+                  th:unless="${patient.actif}">Archivé</span>
+          </div>
+          <p class="hint">
+            <span th:text="'Dossier n° ' + ${patient.id}">Dossier n° 1</span>
+            <span th:if="${patient.dateNaissance != null}"
+                  th:text="' · née le ' + ${naissanceLongue} + ' (' + ${age} + ')'"> · née le …</span>
+            <span th:text="' · CIN ' + (${patient.cin != null} ? ${patient.cin} : '—')"> · CIN</span>
+            <span th:text="' · fiche créée le ' + ${depuisLe}"> · créée le …</span>
+            <span th:if="${patient.dateModification != null and patient.dateCreation != null
+                           and patient.dateModification.toLocalDate() != patient.dateCreation.toLocalDate()}"
+                  th:text="' · modifiée le ' + ${modifieLe}"> · modifiée le …</span>
+          </p>
+        </div>
+        <div class="row">
+          <a class="btn btn-ghost" th:href="@{/patients/{id}/modifier(id=${patient.id})}">Modifier la fiche</a>
+          <!-- BF-15 : archivage = ADMIN ou SECRETAIRE (contrôle serveur, SecurityConfig). -->
+          <form th:if="${patient.actif}"
+                th:action="@{/patients/{id}/archiver(id=${patient.id})}" method="post"
+                onsubmit="return confirm('Archiver ce dossier ? L’historique est conservé et la CIN libérée (BF-15).')">
+            <button class="btn btn-ghost" type="submit">Archiver</button>
+          </form>
+          <!-- BF-20 : création de RDV depuis le dossier (Sp3 livré) — inactif
+               si le patient est archivé (hypothèse BF-15 : pas de RDV sur un
+               dossier inactif), toujours sans lien mort. -->
+          <a class="btn btn-primary" th:if="${patient.actif}"
+             th:href="@{/rendez-vous/nouveau(patientId=${patient.id})}">+ Nouveau rendez-vous</a>
+          <button class="btn btn-primary" type="button" th:unless="${patient.actif}" disabled
+                  title="Patient archivé : aucun nouveau rendez-vous (BF-15)"
+                  style="opacity:.5;cursor:not-allowed">+ Nouveau rendez-vous</button>
+        </div>
+      </div>
+
+      <div class="alert alert-ok" th:if="${message != null}" th:text="${message}">Message</div>
+      <div class="alert alert-warn" th:if="${erreur != null}" th:text="${erreur}">Erreur</div>
+
+      <!-- Lecture obligatoire avant soin : allergies / antécédents (UC30). -->
+      <div class="alert alert-danger" th:if="${patient.allergies != null or patient.antecedents != null}">
+        <span style="font-size:15px">⚕</span>
+        <div>
+          <b th:if="${patient.allergies != null}"
+             th:text="'Allergies déclarées : ' + ${patient.allergies}">Allergies</b>
+          <span th:if="${patient.allergies != null and patient.antecedents != null}"> · </span>
+          <span th:if="${patient.antecedents != null}"
+                th:text="'Antécédents : ' + ${patient.antecedents}">Antécédents</span>
+          <div class="muted">Ces deux champs sont lus par le dentiste avant toute saisie clinique (BF-30).</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="grow"><h2>Identité</h2></div>
+          <span class="chip" th:if="${!patient.actif}">Dossier archivé</span>
+        </div>
+        <div class="card-body">
+          <div class="idgrid">
+            <div><div class="idt">Nom</div><div class="idv" th:text="${patient.nom}">Nom</div></div>
+            <div><div class="idt">Prénom</div><div class="idv" th:text="${patient.prenom}">Prénom</div></div>
+            <div><div class="idt">Sexe</div><div class="idv" th:text="${patient.sexe.libelle}">Sexe</div></div>
+            <div><div class="idt">Date de naissance</div>
+                 <div class="idv" th:text="${patient.dateNaissance != null} ? ${naissanceLongue} : '—'">—</div></div>
+            <div><div class="idt">Téléphone</div>
+                 <div class="idv mono" th:text="${patient.telephone != null} ? ${patient.telephone} : '—'">—</div></div>
+            <div><div class="idt">E-mail</div>
+                 <div class="idv" th:text="${patient.email != null} ? ${patient.email} : '—'">—</div></div>
+            <div><div class="idt">CIN</div>
+                 <div class="idv mono" th:text="${patient.cin != null} ? ${patient.cin} : '—'">—</div></div>
+            <div><div class="idt">Groupe sanguin</div>
+                 <div class="idv" th:text="${patient.groupeSanguin != null} ? ${patient.groupeSanguin} : '—'">—</div></div>
+            <div><div class="idt">Adresse</div>
+                 <div class="idv" th:text="${patient.adresse != null} ? ${patient.adresse} : '—'">—</div></div>
+          </div>
+
+          <div class="grid-2" style="margin-top:22px">
+            <div class="clin">
+              <h3>Antécédents</h3>
+              <p th:if="${patient.antecedents != null}" th:text="${patient.antecedents}">—</p>
+              <p class="muted" th:if="${patient.antecedents == null}">Aucun antécédent renseigné.</p>
+            </div>
+            <div class="clin" style="background:#FFF6F6;border-color:#F3C6C6">
+              <h3 style="color:var(--danger)">Allergies</h3>
+              <p th:if="${patient.allergies != null}" th:text="${patient.allergies}">—</p>
+              <p class="muted" th:if="${patient.allergies == null}">Aucune allergie déclarée.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="align-items:start">
+
+        <!-- BF-13 : historique chronologique des consultations. -->
+        <div class="card">
+          <div class="card-head">
+            <div class="grow"><h2>Historique clinique</h2></div>
+            <span class="chip is-on" th:text="'Chronologique (' + ${#lists.size(consultations)} + ')'">Chronologique</span>
+          </div>
+          <div class="card-body">
+            <div class="timeline">
+              <div class="tl-item" th:each="c, it : ${consultations}" th:styleappend="${it.last} ? 'padding-bottom:0'">
+                <div class="tl-date" th:text="${c.date + ' · ' + c.heure}">01/01/2026 · 09:00</div>
+                <!-- BF-30 : ouverture de la consultation — Den. et Adm. ;
+                     la secrétaire voit l'entrée sans lien (pas de lien mort). -->
+                <div class="cell-primary">
+                  <a th:if="${peutConsulter}"
+                     th:href="@{/consultations/{id}(id=${c.consultation.id})}"
+                     th:text="'Consultation — ' + ${c.libelle}">Consultation</a>
+                  <span th:unless="${peutConsulter}"
+                        th:text="'Consultation — ' + ${c.libelle}">Consultation</span>
+                </div>
+                <div class="cell-secondary">
+                  <span th:if="${c.consultation.diagnostic != null}"
+                        th:text="'Diagnostic : ' + ${c.consultation.diagnostic}">Diagnostic</span>
+                  <span th:if="${c.facture != null}">
+                    <span> · facture </span><a th:href="@{/factures/{id}(id=${c.facture.id})}"
+                         th:text="${c.facture.numero}">FA-2026-000001</a><span
+                         th:text="' · ' + ${c.factureMontantTexte}"> · 0,00 €</span>
+                  </span>
+                </div>
+                <div style="margin-top:6px" th:if="${c.facture != null}">
+                  <span class="badge b-emise" th:if="${c.facture.statut.name() == 'EMISE'}"
+                        th:text="${c.facture.statut.libelle}">Émise</span>
+                  <span class="badge b-partielle" th:if="${c.facture.statut.name() == 'PARTIELLEMENT_PAYEE'}"
+                        th:text="${c.facture.statut.libelle}">Partiellement payée</span>
+                  <span class="badge b-payee" th:if="${c.facture.statut.name() == 'PAYEE'}"
+                        th:text="${c.facture.statut.libelle}">Payée</span>
+                  <span class="badge b-annule" th:if="${c.facture.statut.name() == 'ANNULEE'}"
+                        th:text="${c.facture.statut.libelle}">Annulée</span>
+                </div>
+                <!-- BF-40 : émission depuis la fiche — le dentiste pour ses
+                     consultations, Sec./Adm. pour toute consultation ; la
+                     secrétaire n'a pas accès aux écrans /consultations/**. -->
+                <div style="margin-top:6px" th:if="${c.emissible}">
+                  <form th:action="@{/factures/consultation/{id}(id=${c.consultation.id})}"
+                        method="post">
+                    <button class="btn btn-ghost btn-sm" type="submit">Émettre la facture</button>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Fin de timeline : création de la fiche (pas de « créateur » en base, cf. note). -->
+              <div class="tl-item" th:styleappend="${#lists.isEmpty(consultations)} ? 'padding-bottom:0'"
+                   style="padding-bottom:0">
+                <div class="tl-date" th:text="${depuisLe}">01/01/2021</div>
+                <div class="cell-primary">Création de la fiche patient</div>
+              </div>
+
+              <p class="muted" th:if="${#lists.isEmpty(consultations)}" style="margin-top:10px">
+                Aucune consultation enregistrée — elle s’ouvre depuis un
+                rendez-vous honoré (BF-30, UC30).</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <!-- BF-13 : prochains rendez-vous (Sp3 remplira le module RDV). -->
+          <div class="card">
+            <div class="card-head">
+              <div class="grow"><h2>Prochains rendez-vous</h2></div>
+              <span class="chip" th:text="${nbRdv} + ' au total'">0</span>
+            </div>
+            <div class="card-body tight">
+              <div class="rdvs">
+                <div class="rdv-row" th:each="r : ${prochainsRdv}">
+                  <div class="rdv-time">
+                  <span th:text="${r.heure}">09:00</span>
+                  <small th:text="${r.jourCourt}">30/10</small>
+                </div>
+                  <div>
+                    <div class="cell-primary" th:text="${r.rdv.motif != null} ? ${r.rdv.motif} : 'Rendez-vous'">Motif</div>
+                    <div class="cell-secondary"
+                         th:text="'Dr ' + ${r.rdv.praticien.prenom + ' ' + r.rdv.praticien.nom} + ' · ' + ${r.dureeMinutes} + ' min'">Praticien</div>
+                  </div>
+                  <span class="badge b-planifie" th:if="${r.rdv.statut.name() == 'PLANIFIE'}"
+                        th:text="${r.rdv.statut.libelle}">Planifié</span>
+                  <span class="badge b-confirme" th:if="${r.rdv.statut.name() == 'CONFIRME'}"
+                        th:text="${r.rdv.statut.libelle}">Confirmé</span>
+                </div>
+                <div class="rdv-row" th:if="${#lists.isEmpty(prochainsRdv)}">
+                  <div>
+                    <div class="cell-secondary">Aucun rendez-vous à venir — planifiez-en un depuis le
+                      <a th:href="@{/rendez-vous}">planning</a> (BF-20).</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BF-13 : factures du patient — lien croisé avec la page Factures (Sp5). -->
+          <div class="card" style="margin-top:14px">
+            <div class="card-head">
+              <div class="grow"><h2>Factures</h2></div>
+              <a class="btn btn-ghost btn-sm" th:href="@{/factures}">Toutes les factures</a>
+            </div>
+            <div class="card-body tight">
+              <table class="tbl" th:if="${!#lists.isEmpty(factures)}">
+                <thead>
+                  <tr><th>Numéro</th><th>Émise le</th><th>Statut</th><th class="right">Total</th></tr>
+                </thead>
+                <tbody>
+                  <tr th:each="f : ${factures}">
+                    <td class="num"><a th:href="@{/factures/{id}(id=${f.facture.id})}"
+                                       th:text="${f.facture.numero}">FA-2026-000001</a></td>
+                    <td class="num" th:text="${f.dateTexte}">01/01/2026</td>
+                    <td>
+                      <span class="badge b-emise" th:if="${f.facture.statut.name() == 'EMISE'}"
+                            th:text="${f.facture.statut.libelle}">Émise</span>
+                      <span class="badge b-partielle" th:if="${f.facture.statut.name() == 'PARTIELLEMENT_PAYEE'}"
+                            th:text="${f.facture.statut.libelle}">Partiellement payée</span>
+                      <span class="badge b-payee" th:if="${f.facture.statut.name() == 'PAYEE'}"
+                            th:text="${f.facture.statut.libelle}">Payée</span>
+                      <span class="badge b-annule" th:if="${f.facture.statut.name() == 'ANNULEE'}"
+                            th:text="${f.facture.statut.libelle}">Annulée</span>
+                    </td>
+                    <td class="num right" th:text="${f.montantTexte}">0,00 €</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="muted" th:if="${#lists.isEmpty(factures)}" style="padding:16px">
+                Aucune facture — émettez-en une depuis une consultation (BF-40).</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <p style="margin-top:4px">
+        <a class="btn btn-ghost" th:href="${retourListe}">← Retour à la liste des patients</a>
+      </p>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>
