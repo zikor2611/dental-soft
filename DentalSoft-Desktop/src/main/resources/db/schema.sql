@@ -1,0 +1,1 @@
+-- Exécuter db/01-auth-patients.sql puis db/02-cabinet.sql dans une base vide.

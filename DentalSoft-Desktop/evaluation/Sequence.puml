@@ -1,0 +1,31 @@
+@startuml
+actor Secrétaire
+actor Médecin
+participant "WorkspaceFrame" as Vue
+participant "PracticeService" as Service
+participant "JdbcCabinetRepository" as DAO
+database MySQL
+Secrétaire -> Vue : Créer une fiche
+Vue -> Service : execute(PATIENT, formulaire)
+Service -> DAO : transaction, droits, patient et dossier
+DAO -> MySQL : INSERT patient et dossier / COMMIT
+Secrétaire -> Vue : Réserver un créneau
+Vue -> Service : execute(BOOK, créneau)
+Service -> DAO : verrou médecin et recherche d'intersection
+alt créneau occupé
+ DAO --> Service : conflit
+ Service --> Vue : refus / rollback
+else créneau disponible
+ DAO -> MySQL : INSERT rdv / COMMIT
+end
+Médecin -> Vue : Ouvrir, intervenir et clôturer
+Vue -> Service : execute(VISIT), execute(CARE), execute(CLOSE)
+Service -> DAO : vérifier le rôle, le dossier et l'état
+DAO -> MySQL : enregistrer les actes et le prix appliqué
+Secrétaire -> Vue : Émettre, valider et encaisser
+Vue -> Service : execute(BILL), execute(VALIDATE), execute(PAY)
+Service -> DAO : verrou facture et contrôle du solde
+DAO -> MySQL : INSERT paiement / COMMIT
+Vue -> Service : document(ENCAISSEMENTS, id)
+Service --> Vue : reçu pour aperçu et impression
+@enduml
